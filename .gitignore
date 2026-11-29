@@ -6,11 +6,22 @@ web/.next/
 web/.wrangler/
 web/dist/
 web/dist-pages/
+web/dist-pages-*/
 web/tsconfig.tsbuildinfo
+
+# Local research, course submission staging, and agent logs
+docs/
+PROGRESS.md
+submission/
+.workbuddy/
+field-review/building-refinement/
+field-review/field-review/
+*.blend1
 
 # Local runtime output
 output/*.log
 output/*.blend1
+output/xr-validation.json
 scripts/__pycache__/
 .local/npm-cache/
 .local/model-tools/

@@ -5,16 +5,16 @@
     {
       "id": "00",
       "name": "00 Terrain and roads",
-      "url": "models/shared/00-guanghua-merged-photo.glb",
-      "revision": "30a1761b99cd",
-      "bytes": 3431884
+      "url": "models/shared/00-surroundings-refined.glb",
+      "revision": "e63fdbfdf8c3",
+      "bytes": 3413476
     },
     {
       "id": "01",
       "name": "01 Historic courtyards",
-      "url": "models/shared/01-hanbing-v14.glb",
-      "revision": "f0ebd998b524",
-      "bytes": 2492436
+      "url": "models/shared/01-hanbing-v14-refined.glb",
+      "revision": "25bbd51f8d8e",
+      "bytes": 2438816
     },
     {
       "id": "02",
@@ -40,9 +40,9 @@
     {
       "id": "05",
       "name": "05 Landscape",
-      "url": "models/shared/05-guanghua-closeout-photo.glb",
-      "revision": "22814ea822d5",
-      "bytes": 5511748
+      "url": "models/shared/05-surroundings-refined.glb",
+      "revision": "68662116032b",
+      "bytes": 4302936
     },
     {
       "id": "guanghua-landscape",
@@ -117,6 +117,22 @@
           82.08000183105469
         ]
       }
+    },
+    {
+      "id": "surroundings-guanghua-wne",
+      "name": "光华楼西·北·东侧周边景观",
+      "url": "models/landscape/surroundings-guanghua-wne.glb",
+      "revision": "5ca7bac4ef7b",
+      "bytes": 1181540,
+      "editableSource": "field-review/building-refinement/surroundings/surroundings-guanghua-wne.blend"
+    },
+    {
+      "id": "surroundings-xianghui-zibin",
+      "name": "相辉堂与子彬院周边景观",
+      "url": "models/landscape/surroundings-xianghui-zibin.glb",
+      "revision": "f4f404ea3d32",
+      "bytes": 1562348,
+      "editableSource": "field-review/building-refinement/surroundings/surroundings-xianghui-zibin.blend"
     }
   ],
   "buildings": [
@@ -415,13 +431,13 @@
     {
       "id": "27",
       "name": "光华楼",
-      "url": "models/buildings/27-closeout.glb",
-      "revision": "7729b2cea51e",
-      "bytes": 3178560,
+      "url": "models/buildings/27-refined.glb",
+      "revision": "67fe55387bcc",
+      "bytes": 12526784,
       "overview": {
-        "url": "models/buildings/27-closeout.glb",
-        "revision": "7729b2cea51e",
-        "bytes": 3178560
+        "url": "models/buildings/27-refined.glb",
+        "revision": "67fe55387bcc",
+        "bytes": 12526784
       },
       "position": [
         131.20000000000002,
@@ -436,23 +452,32 @@
       "orientationBaked": true,
       "bounds": {
         "min": [
-          -62.849992752075195,
+          -64.9000015258789,
           0,
-          -16
+          -15.789999961853027
         ],
         "max": [
-          62.85000419616699,
-          79.55000305175781,
-          20.049999237060547
+          65.4000015258789,
+          99.5999984741211,
+          20.04949951171875
         ]
       },
       "labelPosition": [
         131.20000000000002,
-        81.6,
+        97.5,
         -224.8
       ],
       "loadDistance": 240,
-      "overviewMode": "full"
+      "overviewMode": "full",
+      "editableSource": "field-review/building-refinement/27-guanghua/refinement-v9/27-pbr-v9-merged.blend",
+      "facadeCorrection": {
+        "version": 9,
+        "source": "光华楼_面向正立面_全景.jpg + 光华楼_面向正立面_左立面.jpg + 27_ROOF-PLAN_fig4-east_fig5-west.gif",
+        "outerShellOnly": true,
+        "mergedMeshObjects": 6,
+        "refinementV9": "Widened outer 5F wings overlapping outermost column of 8F inner windows, inner 8F 1F dual pillar pairs + central passway + flanking solid walls + consolidated mesh buckets",
+        "userDirected": true
+      }
     },
     {
       "id": "42",
@@ -643,7 +668,7 @@
       "bounds": {
         "min": [
           -25.716190338134766,
-          -2.3841858265427618e-8,
+          -2.3841858265427618e-08,
           -30.033784866333008
         ],
         "max": [
@@ -684,7 +709,7 @@
       "bounds": {
         "min": [
           -23.225475311279297,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           20.934595108032227
         ],
         "max": [
@@ -705,6 +730,150 @@
       },
       "overviewMode": "full",
       "loadDistance": 240
+    },
+    {
+      "id": "29",
+      "name": "相辉堂",
+      "url": "models/buildings/29.glb",
+      "revision": "696df350f8a6",
+      "bytes": 7570248,
+      "overview": {
+        "url": "models/buildings/29.glb",
+        "revision": "696df350f8a6",
+        "bytes": 7570248
+      },
+      "position": [
+        -308.8,
+        0,
+        -176.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -14.109999656677246,
+          0,
+          -37.619998931884766
+        ],
+        "max": [
+          13.380000114440918,
+          7.340000152587891,
+          8.312000274658203
+        ]
+      },
+      "labelPosition": [
+        -308.8,
+        9.2,
+        -176.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "field-review/building-refinement/29-xianghui/29-campus-fit-v31-merged.blend",
+      "registrationCorrection": {
+        "horizontalScale": [
+          0.5,
+          0.5
+        ],
+        "verticalScale": 0.5,
+        "isotropic": true,
+        "counterclockwiseRotationFromV26Degrees": 90,
+        "totalBlenderRotationDegrees": 0,
+        "stairsFace": "south",
+        "userDirected": true
+      },
+      "refinementV28": {
+        "version": 28,
+        "mergedMeshObjects": 3,
+        "pbrUpgrade": "Separated lime plaster, concrete fins, and 1024px ceramic panel textures; darkened tile roof; added auditorium HVAC & planted terrace"
+      },
+      "refinementV29": {
+        "version": 29,
+        "mergedMeshObjects": 3,
+        "pbrUpgrade": "Restored 0.50 Z isotropic CAD proportions, asymmetric East portal & West 1F-only wall, South ∧-gable + 4 hui vents + pilasters + red fascia, open North concrete fin colonnade & East canopy"
+      },
+      "refinementV30": {
+        "version": 30,
+        "mergedMeshObjects": 3,
+        "geometryBase": "South Hall genuine recessed reveals + 8 vertical pilaster grooves & downpipes + zigzag stairs (inner->outer lower, bastion w/ 4 pierced 回 screens, outer->inner upper, 2F balcony coping) + flat-crested 相辉堂 spine + E/W sunken Dutch-gablet roofs (歇山)",
+        "pbrUpgrade": "5-col 9-row Art-Deco strip muntins + tripartite 2F doors, East portal 3D sign + fluted twin corner stacks, West 5x1F+2x2F facade + splitline + trench + AC fence, full-height 19-rib skylit Glass Link, two-tone ceramic/anodized-aluminum Stage Tower + alternating concrete fins + NE wing + 8 HVAC & L-green roofs"
+      },
+      "refinementV31": {
+        "version": 31,
+        "mergedMeshObjects": 1,
+        "geometryBase": "South Hall symmetric roof (raised sunken Dutch-gablet on both West & East) + zigzag stairs + 2F balcony coping + flat-crested 相辉堂 spine + Stage Tower + NE wing",
+        "pbrUpgrade": "Symmetric 9-slat West & East gablet crimson louvers + bargeboards + existing Art-Deco strips, East portal, West 5x1F+2x2F facade, Glass Link & Stage fins + single consolidated mesh"
+      }
+    },
+    {
+      "id": "43",
+      "name": "子彬院",
+      "url": "models/buildings/43.glb",
+      "revision": "9160753d6db7",
+      "bytes": 7375668,
+      "overview": {
+        "url": "models/buildings/43.glb",
+        "revision": "9160753d6db7",
+        "bytes": 7375668
+      },
+      "position": [
+        -255.2,
+        0,
+        -144.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -21.58205795288086,
+          -0.32093337178230286,
+          -19.850000381469727
+        ],
+        "max": [
+          21.58205795288086,
+          16.049999237060547,
+          15.479999542236328
+        ]
+      },
+      "labelPosition": [
+        -255.2,
+        17.2,
+        -144.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "field-review/building-refinement/43-zibin/refinement-v17/43-geometry-v17-merged.blend",
+      "refinementV14": {
+        "version": 14,
+        "mergedMeshObjects": 5,
+        "geometryBase": "v13-E multi-wing OSM footprint + straight front roof + side openings",
+        "pbrUpgrade": "Weathered grey stone porch, cool slate-grey window joinery, PBR brownish-red front & wing eaves"
+      },
+      "refinementV15": {
+        "version": 15,
+        "mergedMeshObjects": 5,
+        "geometryBase": "Interlocking Beaux-Arts front slate roof + flush central pediment + flanking 3F hip dormers + bell-scroll end dormers + OSM/satellite rear courtyard compound",
+        "pbrUpgrade": "12-flute Ionic porch columns, curved entablature dentils, outer side & courtyard triangular dormers, painted downspouts & 5-point star hoppers"
+      },
+      "refinementV16": {
+        "version": 16,
+        "mergedMeshObjects": 5,
+        "geometryBase": "Front triangle+notched backing trapezoid slate roof + sunken 3F loggia & aligned 2F + flanking inner-side attics + End Pavilion T/L hip ridges + blind/windowed courtyard openings + cruciform North Hall + projecting limestone rectangular North portico",
+        "pbrUpgrade": "Unburied bell-scroll/outer/back-of-front dormers, mitered chevron pediments, unburied 3-bay North Gallery courtyard attic frames, sunlit limestone North portico + fluted columns + star downspouts"
+      },
+      "refinementV17": {
+        "version": 17,
+        "mergedMeshObjects": 1,
+        "geometryBase": "Widened 2-set dual-window front End Pavilions aligned flush with 1F-2F Central Bay (Y=-11.00) + symmetric 44.9deg opening-side roofs + matching Recessed Wings + widened front backing trapezoid + unburied attics + projecting limestone North portico",
+        "pbrUpgrade": "Alpha-cutout procedural creeping ivy (爬山虎) across North back facade & NE/NW return walls + single consolidated mesh"
+      }
     }
   ]
 }

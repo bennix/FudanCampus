@@ -21,6 +21,7 @@ export class CampusLod {
  private loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  private stopped=false;
  private active=0;
+ private camPos=new THREE.Vector3();
  private slowUntil=0;
  private constrained(){
   const connection=(globalThis.navigator as Navigator & {connection?:{effectiveType?:string;saveData?:boolean}})?.connection;
@@ -60,7 +61,9 @@ export class CampusLod {
 
  update(camera:THREE.Camera){
   if(this.stopped)return;
-  const items=this.entries.map(e=>({id:e.asset.id,distance:e.box.distanceToPoint(camera.position),priority:e.box.distanceToPoint(camera.position)+e.box.getSize(new THREE.Vector3()).length()*.075,current:e.current,nearDistance:e.asset.nearDistance,mediumDistance:e.asset.mediumDistance,triangles:e.asset.tiers.map(t=>t.triangles)}));
+  camera.updateMatrixWorld();
+  const camPos=camera.getWorldPosition(this.camPos);
+  const items=this.entries.map(e=>({id:e.asset.id,distance:e.box.distanceToPoint(camPos),priority:e.box.distanceToPoint(camPos)+e.box.getSize(new THREE.Vector3()).length()*.075,current:e.current,nearDistance:e.asset.nearDistance,mediumDistance:e.asset.mediumDistance,triangles:e.asset.tiers.map(t=>t.triangles)}));
   const limited=this.constrained();
   const targets=allocateTiers(items,this.mobile||!!limited);
   for(const e of this.entries){
@@ -89,6 +92,15 @@ export class CampusLod {
    }).catch(error=>{if(!request.signal.aborted&&!this.stopped){console.warn('LOD detail unavailable; overview retained',e.asset.id,error);e.failures++;e.retryAt=performance.now()+Math.min(60000,5000*2**e.failures);}}).finally(()=>{if(e.request===request)e.request=undefined;this.pending.delete(request);this.active--;this.report();});
   }
   this.report();
+ }
+ stats(){
+  let ready=0,far=0,medium=0,near=0,triangles=0;
+  for(const e of this.entries){
+   if(e.ready)ready++;
+   if(e.current===2)near++;else if(e.current===1)medium++;else far++;
+   triangles+=e.asset.tiers[e.current]?.triangles??0;
+  }
+  return {total:this.entries.length,ready,far,medium,near,triangles};
  }
  dispose(){this.stopped=true;this.pending.forEach(r=>r.abort());for(const e of this.entries){this.root.remove(e.far);disposeGroup(e.far);if(e.detail){this.root.remove(e.detail);disposeGroup(e.detail);}}this.entries=[];}
 }

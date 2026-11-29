@@ -11,7 +11,7 @@
       "file": "models/lod/shared-01-far.glb",
       "before": 4808,
       "after": 0,
-      "protectedMeshes": 11
+      "protectedMeshes": 8
     }
   ],
   "landingPreserved": true,
