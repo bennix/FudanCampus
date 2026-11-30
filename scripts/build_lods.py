@@ -8,15 +8,15 @@ ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=ROOT/'web/public'
 
 def build_lods(only=None):
-    source=json.loads((PUBLIC/'campus-manifest.json').read_text())
+    source=json.loads((PUBLIC/'campus-manifest.json').read_text(encoding='utf-8'))
     output=PUBLIC/'campus-lod.json'
-    result=json.loads(output.read_text()) if only and output.exists() else {'version':1,'assets':[]}
+    result=json.loads(output.read_text(encoding='utf-8')) if only and output.exists() else {'version':1,'assets':[]}
     for category in ['shared','buildings']:
         for asset in source[category]:
             key=category+'-'+asset['id']
             if asset['id']=='guanghua-landscape':continue
             if only and key!=only:continue
-            bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
+            bpy.ops.wm.read_factory_settings(use_empty=True)
             bpy.ops.import_scene.gltf(filepath=str(PUBLIC/asset['url']))
             meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
             corners=[o.matrix_world@Vector(c) for o in meshes for c in o.bound_box]
@@ -47,11 +47,12 @@ def build_lods(only=None):
                 import struct
                 n=struct.unpack_from('<I',data,12)[0];gltf=json.loads(data[20:20+n])
                 triangles=sum(gltf['accessors'][p['indices']]['count']//3 for m in gltf.get('meshes',[]) for p in m['primitives'] if 'indices' in p)
-                tiers.append({'url':str(path.relative_to(PUBLIC)),'revision':hashlib.sha256(data).hexdigest()[:12],'bytes':len(data),'triangles':triangles})
-            result['assets']=[a for a in result['assets'] if a['id']!=key]
-            result['assets'].append({'id':key,'name':asset['name'],'sourceRevision':asset['revision'],'labelPosition':asset.get('labelPosition'),'position':position,'rotation':asset.get('rotation',[0,0,0]),'bounds':bounds,'nearDistance':0 if key=='shared-00' else 35 if asset['id']=='58' else 100,'mediumDistance':0 if key=='shared-00' else 140 if asset['id']=='58' else 340,'tiers':tiers})
+                tiers.append({'url':path.relative_to(PUBLIC).as_posix(),'revision':hashlib.sha256(data).hexdigest()[:12],'bytes':len(data),'triangles':triangles})
+            updated={'id':key,'name':asset['name'],'sourceRevision':asset['revision'],'labelPosition':asset.get('labelPosition'),'position':position,'rotation':asset.get('rotation',[0,0,0]),'bounds':bounds,'nearDistance':0 if key=='shared-00' else 35 if asset['id']=='58' else 100,'mediumDistance':0 if key=='shared-00' else 140 if asset['id']=='58' else 340,'tiers':tiers}
+            index=next((i for i,a in enumerate(result['assets']) if a['id']==key),len(result['assets']))
+            result['assets'][index:index+1]=[updated]
             print('LOD_ASSET',key,[(t['bytes'],t['triangles']) for t in tiers],flush=True)
-    output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     print('LOD_COMPLETE',len(result['assets']),sum(a['tiers'][0]['bytes'] for a in result['assets']),flush=True)
 
 if __name__=='__main__':

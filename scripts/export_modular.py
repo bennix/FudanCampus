@@ -11,13 +11,14 @@ from asset_protection import assert_export_allowed
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'web/public'
 IDS = ['3', '5', '7', '14', '16', '17', '20', '27', '51', '55', '56', '65']
+TARGET_IDS = IDS + ['38']
 
 
 def read_json(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def export_modular(only_bid=None):
+def export_modular(only_bid=None, *, local_scene=False, source=None):
     assert_export_allowed(only_bid)
     records = {r['id']: r for r in json.loads((ROOT / 'references/buildings.json').read_text(encoding='utf-8-sig'))}
     labels = {r['id']: r for r in json.loads((PUBLIC / 'buildings.json').read_text(encoding='utf-8-sig'))['buildings']}
@@ -58,19 +59,34 @@ def export_modular(only_bid=None):
         if not objects: raise RuntimeError('Missing building ' + bid)
         r = records.get(bid, {'x':1150,'y':992})
         x,y = (r['x']-1200)*.8, (1000-r['y'])*.8
-        asset = save(objects, f'models/buildings/{bid}.glb', (x,y,0), None if only_bid else ROOT / f'assets/buildings/{bid}.blend')
-        corners = [o.matrix_world @ Vector(c) for o in objects for c in o.bound_box]
+        prior = next((entry for entry in manifest['buildings'] if entry['id'] == bid), {})
+        position = prior.get('position', [x, 0, -y])
+        origin = (0, 0, 0) if local_scene else (x, y, 0)
+        # Keep the published predecessor used by the Guanghua baseline validator.
+        url = 'models/buildings/16-course.glb' if bid == '16' and local_scene else f'models/buildings/{bid}.glb'
+        asset = save(objects, url, origin,
+                     None if only_bid else ROOT / f'assets/buildings/{bid}.blend')
+        corners = [o.matrix_world @ Vector(c) - Vector(origin) for o in objects for c in o.bound_box]
         low = [min(v[i] for v in corners) for i in range(3)]
         high = [max(v[i] for v in corners) for i in range(3)]
         # These material batches contain many disconnected boxes and thin surfaces.
         # A global collapse ratio destroys walls/roofs, even if bounds still match.
         # Reuse intact geometry until a separately reviewed LOD is available.
         overview = dict(asset)
-        manifest['buildings'] = [entry for entry in manifest['buildings'] if entry['id'] != bid]
-        manifest['buildings'].append({'id':bid, 'name':labels[bid]['name'], **asset,
-            'overview':overview, 'overviewMode':'full', 'position':[x,0,-y], 'rotation':[0,0,0],
-            'orientationBaked': True, 'bounds':{'min':[low[0]-x,low[2],y-high[1]],'max':[high[0]-x,high[2],y-low[1]]},
-            'labelPosition':labels[bid]['position'], 'loadDistance':240})
+        label = prior.get('labelPosition', labels[bid]['position'])
+        if source:
+            label = [position[0], round(position[1] + high[2] + 1, 2), position[2]]
+        updated = {**prior, 'id': bid, 'name': labels[bid]['name'], **asset,
+                   'overview': overview, 'overviewMode': 'full', 'position': position,
+                   'rotation': [0, 0, 0], 'orientationBaked': True,
+                   'bounds': {'min': [low[0], low[2], -high[1]], 'max': [high[0], high[2], -low[1]]},
+                   'labelPosition': label, 'loadDistance': prior.get('loadDistance', 240)}
+        if source:
+            updated['source'] = source
+        if prior:
+            manifest['buildings'][manifest['buildings'].index(prior)] = updated
+        else:
+            manifest['buildings'].append(updated)
     if not only_bid:
         statue = [o for o in meshes if identity(o) == '58']
         if statue:
@@ -80,7 +96,8 @@ def export_modular(only_bid=None):
         if objects:
             key = collection.name[:2]
             manifest['shared'].append({'id':key,'name':collection.name, **save(objects,f'models/shared/{key}.glb')})
-    manifest['buildings'].sort(key=lambda entry: int(entry['id']))
+    if not only_bid:
+        manifest['buildings'].sort(key=lambda entry: int(entry['id']))
     (PUBLIC / 'campus-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
     print('MODULAR_EXPORT_COMPLETE',len(manifest['buildings']),len(manifest['shared']))
 
@@ -88,18 +105,17 @@ if __name__ == '__main__':
     import sys
     args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
     if args:
-        if len(args) != 2 or args[0] != '--building' or args[1] not in IDS:
-            raise ValueError('Expected -- --building ID (' + ','.join(IDS) + ')')
+        if len(args) != 2 or args[0] != '--building' or args[1] not in TARGET_IDS:
+            raise ValueError('Expected -- --building ID (' + ','.join(TARGET_IDS) + ')')
         bid = args[1]
         assert_export_allowed(bid)
-        manifest = json.loads((PUBLIC / 'campus-manifest.json').read_text(encoding='utf-8-sig'))
-        entry = next(item for item in manifest['buildings'] if item['id'] == bid)
-        x,z,minus_y = entry['position']
         for obj in bpy.context.scene.objects:
             if obj.type == 'MESH':
-                obj.location += Vector((x,-minus_y,z))
                 obj['building_id'] = bid
+        if bid in {'16', '38'}:
+            from course_geometry import batch_details
+            batch_details(bid, '逸夫楼' if bid == '16' else '校医院')
         bpy.context.view_layer.update()
-        export_modular(bid)
+        export_modular(bid, local_scene=True)
     else:
         export_modular()

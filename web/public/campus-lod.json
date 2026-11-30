@@ -54,7 +54,7 @@
     {
       "id": "shared-01",
       "name": "01 Historic courtyards",
-      "sourceRevision": "25bbd51f8d8e",
+      "sourceRevision": "e3650bd88449",
       "labelPosition": null,
       "position": [
         0,
@@ -83,21 +83,21 @@
       "tiers": [
         {
           "url": "models/lod/shared-01-far.glb",
-          "revision": "6d0a09e41316",
-          "bytes": 484964,
-          "triangles": 35612
+          "revision": "1cf2db7de087",
+          "bytes": 464752,
+          "triangles": 33992
         },
         {
           "url": "models/lod/shared-01-medium.glb",
-          "revision": "6d0a09e41316",
-          "bytes": 484964,
-          "triangles": 35612
+          "revision": "1cf2db7de087",
+          "bytes": 464752,
+          "triangles": 33992
         },
         {
-          "url": "models/shared/01-hanbing-v14-refined.glb",
-          "revision": "25bbd51f8d8e",
-          "bytes": 2438816,
-          "triangles": 35612
+          "url": "models/shared/01-course-38.glb",
+          "revision": "e3650bd88449",
+          "bytes": 2842124,
+          "triangles": 33992
         }
       ]
     },
@@ -520,10 +520,10 @@
     {
       "id": "buildings-16",
       "name": "逸夫楼",
-      "sourceRevision": "31da9550a24f",
+      "sourceRevision": "51de6e83b733",
       "labelPosition": [
         -120,
-        24.5,
+        25.2,
         -255.20000000000002
       ],
       "position": [
@@ -538,14 +538,14 @@
       ],
       "bounds": {
         "min": [
-          -135.0030059814453,
+          -135.38000011444092,
           0,
-          -266.2000152587891
+          -267.8999998092652
         ],
         "max": [
-          -103.80000305175781,
+          -103.79999923706055,
           24.200000762939453,
-          -243.00000305175783
+          -242.49500007629396
         ]
       },
       "nearDistance": 100,
@@ -553,21 +553,21 @@
       "tiers": [
         {
           "url": "models/lod/buildings-16-far.glb",
-          "revision": "25ee8a29325c",
-          "bytes": 471964,
-          "triangles": 36283
+          "revision": "04d38391f0f3",
+          "bytes": 228272,
+          "triangles": 17397
         },
         {
           "url": "models/lod/buildings-16-medium.glb",
-          "revision": "2af70172908a",
-          "bytes": 472996,
-          "triangles": 36386
+          "revision": "a65e960b4e47",
+          "bytes": 231176,
+          "triangles": 17823
         },
         {
-          "url": "models/buildings/16.glb",
-          "revision": "31da9550a24f",
-          "bytes": 1963724,
-          "triangles": 36456
+          "url": "models/buildings/16-course.glb",
+          "revision": "51de6e83b733",
+          "bytes": 884144,
+          "triangles": 17900
         }
       ]
     },
@@ -10361,6 +10361,60 @@
           "revision": "9160753d6db7",
           "bytes": 7375668,
           "triangles": 44680
+        }
+      ]
+    },
+    {
+      "id": "buildings-38",
+      "name": "校医院",
+      "sourceRevision": "b01f1b9f5ca4",
+      "labelPosition": [
+        -311.20000000000005,
+        16.13,
+        -56
+      ],
+      "position": [
+        -311.20000000000005,
+        0,
+        -56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -320.16350002288823,
+          -0.10000000149011612,
+          -64.89500045776367
+        ],
+        "max": [
+          -302.4049999237061,
+          15.130000114440918,
+          -45.25
+        ]
+      },
+      "nearDistance": 100,
+      "mediumDistance": 340,
+      "tiers": [
+        {
+          "url": "models/lod/buildings-38-far.glb",
+          "revision": "6b8821fb5c0f",
+          "bytes": 205488,
+          "triangles": 11594
+        },
+        {
+          "url": "models/lod/buildings-38-medium.glb",
+          "revision": "2e3ce160a148",
+          "bytes": 212368,
+          "triangles": 11594
+        },
+        {
+          "url": "models/buildings/38.glb",
+          "revision": "b01f1b9f5ca4",
+          "bytes": 669708,
+          "triangles": 11594
         }
       ]
     }

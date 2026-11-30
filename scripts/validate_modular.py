@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 public = root / 'web/public'
 m = json.loads((public / 'campus-manifest.json').read_text(encoding='utf-8'))
 verify_protected_sources()
-ids = {'3','5','7','14','16','17','20','27','42','51','55','56','65'}
+ids = {'3','5','7','14','16','17','20','27','29','38','42','43','46','51','55','56','65'}
 assert {b['id'] for b in m['buildings']} == ids
 
 def read(asset):
@@ -28,18 +28,26 @@ def read(asset):
     length,kind = struct.unpack_from('<II',data,12)
     assert kind == 0x4e4f534a
     return json.loads(data[20:20+length])
+shared_exceptions = {
+    'models/shared/01-course-38.glb': {'46'},
+    'models/shared/02.glb': {'7'},
+    'models/shared/02-teaching4.glb': {'7'},
+    'models/shared/02-teaching4-photo.glb': {'7'},
+    'models/shared/03.glb': {'3', '5'},
+}
 for asset in m['shared']:
     gltf = read(asset)
     for node in gltf['nodes']:
         extras = node.get('extras',{})
         node_id = str(extras.get('building_id',extras.get('landmark_id','')))
-        assert node_id not in ids or (asset['url'] == 'models/shared/03.glb' and node_id in {'3', '5'}) or (asset['url'] in {'models/shared/02.glb', 'models/shared/02-teaching4.glb', 'models/shared/02-teaching4-photo.glb'} and node_id == '7')  # Hidden legacy north blocks
-blend_optional = {'3', '5', '7'}
+        assert node_id not in ids or node_id in shared_exceptions.get(asset['url'], set()), (asset['url'], node_id)
+# The map-review components and archived landmark sources ship as web assets.
+blend_optional = {'3', '5', '7', '27', '29', '43', '46'}
 for b in m['buildings']:
     assert b['id'] in blend_optional or (root / b.get('editableSource', f"assets/buildings/{b['id']}.blend")).exists()
     gltf = read(b); read(b['overview'])
     tagged = [n.get('extras',{}) for n in gltf['nodes'] if 'mesh' in n]
-    assert tagged and all(str(n.get('building_id',n.get('landmark_id',''))) == b['id'] for n in tagged)
+    assert tagged and all(str(n.get('building_id',n.get('landmark_id',''))) == b['id'] for n in tagged), b['id']
     assert b['rotation'] == [0,0,0]
     assert all(a <= c for a,c in zip(b['bounds']['min'],b['bounds']['max']))
 print(f'PASS: {len(ids)} building modules, shared membership, GLB structure, hashes and protected sources')

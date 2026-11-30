@@ -2,8 +2,8 @@
 import json, hashlib, struct
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]/'web/public'
-m=json.loads((root/'campus-manifest.json').read_text())
-lod=json.loads((root/'campus-lod.json').read_text())
+m=json.loads((root/'campus-manifest.json').read_text(encoding='utf-8'))
+lod=json.loads((root/'campus-lod.json').read_text(encoding='utf-8'))
 sources={category+'-'+a['id']:a for category in ['shared','buildings'] for a in m[category]}
 assert {a.get('sourceId',a['id']) for a in lod['assets']}==set(sources)
 for a in lod['assets']:

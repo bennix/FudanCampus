@@ -2,10 +2,17 @@
 import json
 from pathlib import Path
 from shapely.geometry import Polygon
-from shapely.ops import unary_union
+from shapely import union_all
+from shapely.errors import GEOSException
 R=Path(__file__).resolve().parents[1]
 triangles=json.loads((R/'field-review/campus-photo-integration/walk-roofs.json').read_text())
-u=unary_union([Polygon(t) for t in triangles]).buffer(.06).simplify(.025,preserve_topology=True)
+faces = [Polygon(t) for t in triangles]
+try:
+    union = union_all(faces)
+except GEOSException:
+    # Match the fixed collision mesh's millimeter precision at intersecting edges.
+    union = union_all(faces, grid_size=.001)
+u=union.buffer(.06).simplify(.025,preserve_topology=True)
 polys=list(u.geoms) if hasattr(u,'geoms') else [u]
 result=[]
 for p in polys:
