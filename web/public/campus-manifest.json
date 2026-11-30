@@ -12,9 +12,9 @@
     {
       "id": "01",
       "name": "01 Historic courtyards",
-      "url": "models/shared/01-hanbing-v14-refined.glb",
-      "revision": "25bbd51f8d8e",
-      "bytes": 2438816
+      "url": "models/shared/01-course-38.glb",
+      "revision": "e3650bd88449",
+      "bytes": 2842124
     },
     {
       "id": "02",
@@ -304,13 +304,13 @@
     {
       "id": "16",
       "name": "逸夫楼",
-      "url": "models/buildings/16.glb",
-      "revision": "31da9550a24f",
-      "bytes": 1963724,
+      "url": "models/buildings/16-course.glb",
+      "revision": "51de6e83b733",
+      "bytes": 884144,
       "overview": {
-        "url": "models/buildings/16.glb",
-        "revision": "31da9550a24f",
-        "bytes": 1963724
+        "url": "models/buildings/16-course.glb",
+        "revision": "51de6e83b733",
+        "bytes": 884144
       },
       "position": [
         -120,
@@ -325,23 +325,24 @@
       "orientationBaked": true,
       "bounds": {
         "min": [
-          -15.003005981445312,
+          -15.380000114440918,
           0,
-          -11.000012207031233
+          -12.699999809265137
         ],
         "max": [
-          16.199996948242188,
+          16.200000762939453,
           24.200000762939453,
-          12.200000000000017
+          12.704999923706055
         ]
       },
       "labelPosition": [
         -120,
-        24.5,
+        25.2,
         -255.20000000000002
       ],
       "loadDistance": 240,
-      "overviewMode": "full"
+      "overviewMode": "full",
+      "source": "IMG_5807–5817; normalized map; rear elevations inferred"
     },
     {
       "id": "17",
@@ -874,6 +875,49 @@
         "geometryBase": "Widened 2-set dual-window front End Pavilions aligned flush with 1F-2F Central Bay (Y=-11.00) + symmetric 44.9deg opening-side roofs + matching Recessed Wings + widened front backing trapezoid + unburied attics + projecting limestone North portico",
         "pbrUpgrade": "Alpha-cutout procedural creeping ivy (爬山虎) across North back facade & NE/NW return walls + single consolidated mesh"
       }
+    },
+    {
+      "id": "38",
+      "name": "校医院",
+      "url": "models/buildings/38.glb",
+      "revision": "b01f1b9f5ca4",
+      "bytes": 669708,
+      "overview": {
+        "url": "models/buildings/38.glb",
+        "revision": "b01f1b9f5ca4",
+        "bytes": 669708
+      },
+      "overviewMode": "full",
+      "position": [
+        -311.20000000000005,
+        0,
+        -56
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -8.963500022888184,
+          -0.10000000149011612,
+          -8.895000457763672
+        ],
+        "max": [
+          8.795000076293945,
+          15.130000114440918,
+          10.75
+        ]
+      },
+      "labelPosition": [
+        -311.20000000000005,
+        16.13,
+        -56
+      ],
+      "loadDistance": 240,
+      "source": "IMG_5797–5806; normalized map; concealed elevations inferred"
     }
   ]
 }

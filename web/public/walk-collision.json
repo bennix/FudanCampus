@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "triangles": 569288,
-  "bytes": 20494368,
-  "sha256": "a5749b1584751fb65a77927666f1d34e18666cf9086bd01158768b94f48434b9",
+  "triangles": 578433,
+  "bytes": 20823588,
+  "sha256": "7d72720f8ce27d24d62e7336727be38836e9b315d8d9ab31f81a33325f243252",
   "sourceRevisions": [
     [
       "shared-00",
@@ -10,7 +10,7 @@
     ],
     [
       "shared-01",
-      "6d0a09e41316"
+      "1cf2db7de087"
     ],
     [
       "shared-03",
@@ -46,7 +46,7 @@
     ],
     [
       "buildings-16",
-      "25ee8a29325c"
+      "04d38391f0f3"
     ],
     [
       "buildings-20",
@@ -827,6 +827,10 @@
     [
       "buildings-43",
       "0c47dfeb125a"
+    ],
+    [
+      "buildings-38",
+      "6b8821fb5c0f"
     ]
   ]
 }

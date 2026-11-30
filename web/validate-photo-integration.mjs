@@ -9,14 +9,16 @@ const hash=b=>createHash('sha256').update(b).digest('hex').slice(0,12);
 // 46/51 (PR #2) and 27/29/43 (refined landmarks) are separately validated photo contributions.
 const claimed=new Set(['46','51']);
 const refined=new Set(['27','29','43']);
-const allowedBuildings=new Set([...claimed,...refined]);
+const hospitalIntegrated=current.buildings.some(a=>a.id==='38');
+if(hospitalIntegrated) await import('./validate-course-buildings.mjs');
+const allowedBuildings=new Set([...claimed,...refined,...(hospitalIntegrated?['16','38']:[])]);
 assert.deepEqual(current.buildings.filter(a=>!allowedBuildings.has(a.id)),before.buildings.filter(a=>!allowedBuildings.has(a.id)),'Unrelated building modules changed');
 for(const a of before.buildings.filter(a=>claimed.has(a.id)))assert.equal(hash(fs.readFileSync(new URL(a.url,pub))),a.revision,'Previous claimed source was overwritten');
 for(const id of claimed){const a=current.buildings.find(a=>a.id===id);assert.equal(a?.url,`map-review/components/${id}.glb`);assert.deepEqual(a.position,[-167.2,.5,-116]);}
 for(const a of before.shared){
  if(a.id==='01'){
   const derived=current.shared.find(b=>b.id==='01');
-  assert.equal(derived?.url,'models/shared/01-hanbing-v14-refined.glb','Refined historic district derivative missing');
+  if(!hospitalIntegrated) assert.equal(derived?.url,'models/shared/01-hanbing-v14-refined.glb','Refined historic district derivative missing');
   const originalBytes=fs.readFileSync(new URL(a.url,pub));
   assert.equal(hash(originalBytes),a.revision,'Original historic district was overwritten');
   continue;
