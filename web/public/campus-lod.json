@@ -4,7 +4,7 @@
     {
       "id": "shared-00",
       "name": "00 Terrain and roads",
-      "sourceRevision": "30a1761b99cd",
+      "sourceRevision": "e63fdbfdf8c3",
       "labelPosition": null,
       "position": [
         0,
@@ -32,29 +32,29 @@
       "mediumDistance": 0,
       "tiers": [
         {
-          "url": "models/lod/shared-00-far-photo.glb",
-          "revision": "b7e65d8f3d0e",
-          "bytes": 147332,
-          "triangles": 2278
+          "url": "models/lod/shared-00-far.glb",
+          "revision": "7e9ec57d68bb",
+          "bytes": 140120,
+          "triangles": 2275
         },
         {
-          "url": "models/lod/shared-00-medium-photo.glb",
-          "revision": "aedde5ccd618",
-          "bytes": 701528,
-          "triangles": 2286
+          "url": "models/lod/shared-00-medium.glb",
+          "revision": "1500a2e516ad",
+          "bytes": 694312,
+          "triangles": 2283
         },
         {
-          "url": "models/shared/00-guanghua-merged-photo.glb",
-          "revision": "30a1761b99cd",
-          "bytes": 3431884,
-          "triangles": 4340
+          "url": "models/shared/00-surroundings-refined.glb",
+          "revision": "e63fdbfdf8c3",
+          "bytes": 3413476,
+          "triangles": 4374
         }
       ]
     },
     {
       "id": "shared-01",
       "name": "01 Historic courtyards",
-      "sourceRevision": "f0ebd998b524",
+      "sourceRevision": "25bbd51f8d8e",
       "labelPosition": null,
       "position": [
         0,
@@ -70,7 +70,7 @@
         "min": [
           -375.5249938964844,
           0,
-          -183.4499969482422
+          -183.125
         ],
         "max": [
           -130.14999389648438,
@@ -83,21 +83,21 @@
       "tiers": [
         {
           "url": "models/lod/shared-01-far.glb",
-          "revision": "57b951ecef7f",
-          "bytes": 548444,
-          "triangles": 40368
+          "revision": "6d0a09e41316",
+          "bytes": 484964,
+          "triangles": 35612
         },
         {
           "url": "models/lod/shared-01-medium.glb",
-          "revision": "57b951ecef7f",
-          "bytes": 548444,
-          "triangles": 40368
+          "revision": "6d0a09e41316",
+          "bytes": 484964,
+          "triangles": 35612
         },
         {
-          "url": "models/shared/01-hanbing-v14.glb",
-          "revision": "f0ebd998b524",
-          "bytes": 2492436,
-          "triangles": 40368
+          "url": "models/shared/01-hanbing-v14-refined.glb",
+          "revision": "25bbd51f8d8e",
+          "bytes": 2438816,
+          "triangles": 35612
         }
       ]
     },
@@ -204,7 +204,7 @@
     {
       "id": "shared-05",
       "name": "05 Landscape",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "labelPosition": null,
       "position": [
         0,
@@ -232,22 +232,22 @@
       "mediumDistance": 340,
       "tiers": [
         {
-          "url": "models/lod/shared-05-trunks-photo.glb",
-          "bytes": 89344,
-          "revision": "5763f35fa404",
-          "triangles": 6334
+          "url": "models/lod/shared-05-trunks.glb",
+          "bytes": 65864,
+          "revision": "aeba1ef6c9bb",
+          "triangles": 6118
         },
         {
-          "url": "models/lod/shared-05-trunks-photo.glb",
-          "bytes": 89344,
-          "revision": "5763f35fa404",
-          "triangles": 6334
+          "url": "models/lod/shared-05-trunks.glb",
+          "bytes": 65864,
+          "revision": "aeba1ef6c9bb",
+          "triangles": 6118
         },
         {
-          "url": "models/lod/shared-05-trunks-photo.glb",
-          "bytes": 89344,
-          "revision": "5763f35fa404",
-          "triangles": 6334
+          "url": "models/lod/shared-05-trunks.glb",
+          "bytes": 65864,
+          "revision": "aeba1ef6c9bb",
+          "triangles": 6118
         }
       ]
     },
@@ -628,10 +628,10 @@
     {
       "id": "buildings-27",
       "name": "光华楼",
-      "sourceRevision": "7729b2cea51e",
+      "sourceRevision": "67fe55387bcc",
       "labelPosition": [
         131.20000000000002,
-        81.6,
+        97.5,
         -224.8
       ],
       "position": [
@@ -646,14 +646,14 @@
       ],
       "bounds": {
         "min": [
-          68.35000915527345,
+          66.29999847412111,
           0,
-          -240.8
+          -240.58999996185304
         ],
         "max": [
-          194.05000610351564,
-          79.55000305175781,
-          -204.75000076293946
+          196.60000152587892,
+          99.5999984741211,
+          -204.75050048828126
         ]
       },
       "nearDistance": 100,
@@ -661,21 +661,21 @@
       "tiers": [
         {
           "url": "models/lod/buildings-27-far.glb",
-          "revision": "2fba4901629f",
-          "bytes": 968888,
-          "triangles": 52492
+          "revision": "272c8e7b63c6",
+          "bytes": 905756,
+          "triangles": 40066
         },
         {
           "url": "models/lod/buildings-27-medium.glb",
-          "revision": "2fba4901629f",
-          "bytes": 968888,
-          "triangles": 52492
+          "revision": "70dcb96d3879",
+          "bytes": 4680672,
+          "triangles": 88988
         },
         {
-          "url": "models/buildings/27-closeout.glb",
-          "revision": "7729b2cea51e",
-          "bytes": 3178560,
-          "triangles": 52492
+          "url": "models/buildings/27-refined.glb",
+          "revision": "67fe55387bcc",
+          "bytes": 12526784,
+          "triangles": 89132
         }
       ]
     },
@@ -4148,7 +4148,7 @@
       "id": "campus-tree--5_-4",
       "sourceId": "shared-05",
       "name": "校园树木 -5_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4161,14 +4161,14 @@
       ],
       "bounds": {
         "min": [
-          -390.0634460449219,
-          0.5295801758766174,
-          -314.9607849121094
+          -389.964599609375,
+          0.7243284583091736,
+          -315.00177001953125
         ],
         "max": [
-          -317.5004577636719,
-          8.135566711425781,
-          -242.70423889160156
+          -317.69207763671875,
+          8.04455280303955,
+          -242.81153869628906
         ]
       },
       "nearDistance": 80,
@@ -4176,21 +4176,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--5_-4-far.glb",
-          "bytes": 66144,
+          "bytes": 66124,
           "triangles": 2816,
-          "revision": "266737b7db59"
+          "revision": "50bafc8c51a2"
         },
         {
           "url": "models/lod/campus-tree--5_-4-middle.glb",
-          "bytes": 140556,
+          "bytes": 140568,
           "triangles": 6336,
-          "revision": "89b6da4624b9"
+          "revision": "8b95449919be"
         },
         {
           "url": "models/lod/campus-tree--5_-4-near.glb",
-          "bytes": 244860,
+          "bytes": 244884,
           "triangles": 11264,
-          "revision": "e4c6585a2e3e"
+          "revision": "b92bae837a65"
         }
       ]
     },
@@ -4198,7 +4198,7 @@
       "id": "campus-tree--4_-4",
       "sourceId": "shared-05",
       "name": "校园树木 -4_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4211,14 +4211,14 @@
       ],
       "bounds": {
         "min": [
-          -321.4702453613281,
-          0.7654193639755249,
-          -315.3091735839844
+          -321.5446472167969,
+          0.9703231453895569,
+          -315.26080322265625
         ],
         "max": [
-          -238.5916290283203,
-          7.882558345794678,
-          -268.9447021484375
+          -238.6284942626953,
+          7.843501091003418,
+          -268.9569396972656
         ]
       },
       "nearDistance": 80,
@@ -4226,21 +4226,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--4_-4-far.glb",
-          "bytes": 102376,
+          "bytes": 102388,
           "triangles": 4544,
-          "revision": "02e55c3288eb"
+          "revision": "0917f7e4ccbd"
         },
         {
           "url": "models/lod/campus-tree--4_-4-middle.glb",
-          "bytes": 222420,
+          "bytes": 222468,
           "triangles": 10224,
-          "revision": "2b1b408c26db"
+          "revision": "5ce5ea3ce958"
         },
         {
           "url": "models/lod/campus-tree--4_-4-near.glb",
-          "bytes": 390072,
+          "bytes": 390088,
           "triangles": 18176,
-          "revision": "998c0e76ded6"
+          "revision": "9e90e0f80c20"
         }
       ]
     },
@@ -4248,7 +4248,7 @@
       "id": "campus-tree--3_-4",
       "sourceId": "shared-05",
       "name": "校园树木 -3_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4261,14 +4261,14 @@
       ],
       "bounds": {
         "min": [
-          -233.28805541992188,
+          -233.20240783691406,
           0.4111086428165436,
-          -315.1007385253906
+          -315.10504150390625
         ],
         "max": [
-          -160.47828674316406,
-          8.245675086975098,
-          -258.43218994140625
+          -160.5479278564453,
+          8.156466484069824,
+          -258.2415771484375
         ]
       },
       "nearDistance": 80,
@@ -4276,21 +4276,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--3_-4-far.glb",
-          "bytes": 74312,
+          "bytes": 74296,
           "triangles": 3200,
-          "revision": "64e5c564ab86"
+          "revision": "2e7e95a9206d"
         },
         {
           "url": "models/lod/campus-tree--3_-4-middle.glb",
-          "bytes": 158820,
+          "bytes": 158888,
           "triangles": 7200,
-          "revision": "fa5cca6ac168"
+          "revision": "9933bc0d2ae8"
         },
         {
           "url": "models/lod/campus-tree--3_-4-near.glb",
-          "bytes": 277316,
+          "bytes": 277312,
           "triangles": 12800,
-          "revision": "acd1686f27cf"
+          "revision": "d2779ede91af"
         }
       ]
     },
@@ -4298,7 +4298,7 @@
       "id": "campus-tree--2_-4",
       "sourceId": "shared-05",
       "name": "校园树木 -2_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4311,14 +4311,14 @@
       ],
       "bounds": {
         "min": [
-          -154.32855224609375,
-          0.4497978091239929,
-          -315.2203674316406
+          -154.3025360107422,
+          0.7292094230651855,
+          -315.2417907714844
         ],
         "max": [
-          -82.6313705444336,
-          8.331341743469238,
-          -266.8587646484375
+          -82.54412078857422,
+          8.262580871582031,
+          -266.85430908203125
         ]
       },
       "nearDistance": 80,
@@ -4326,21 +4326,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--2_-4-far.glb",
-          "bytes": 67512,
+          "bytes": 67548,
           "triangles": 2880,
-          "revision": "d88253b6aabd"
+          "revision": "f6e14900f10a"
         },
         {
           "url": "models/lod/campus-tree--2_-4-middle.glb",
-          "bytes": 143676,
+          "bytes": 143872,
           "triangles": 6480,
-          "revision": "d4baf46074b7"
+          "revision": "0d36d460765b"
         },
         {
           "url": "models/lod/campus-tree--2_-4-near.glb",
-          "bytes": 250248,
+          "bytes": 250456,
           "triangles": 11520,
-          "revision": "e0f983fa8398"
+          "revision": "a8f3d4e2dcb3"
         }
       ]
     },
@@ -4348,7 +4348,7 @@
       "id": "campus-tree--1_-4",
       "sourceId": "shared-05",
       "name": "校园树木 -1_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4361,14 +4361,14 @@
       ],
       "bounds": {
         "min": [
-          -76.46736907958984,
-          0.684795618057251,
-          -315.1207580566406
+          -76.46127319335938,
+          0.8903558254241943,
+          -314.9268493652344
         ],
         "max": [
-          -3.3206300735473633,
-          7.761682510375977,
-          -238.08880615234375
+          -3.546055793762207,
+          7.922560214996338,
+          -238.05970764160156
         ]
       },
       "nearDistance": 80,
@@ -4376,21 +4376,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--1_-4-far.glb",
-          "bytes": 59140,
+          "bytes": 59020,
           "triangles": 2496,
-          "revision": "fd7ea8659981"
+          "revision": "3c0063111536"
         },
         {
           "url": "models/lod/campus-tree--1_-4-middle.glb",
-          "bytes": 125168,
+          "bytes": 125108,
           "triangles": 5616,
-          "revision": "a7c840ee605c"
+          "revision": "9b1a0875a50f"
         },
         {
           "url": "models/lod/campus-tree--1_-4-near.glb",
-          "bytes": 217500,
+          "bytes": 217516,
           "triangles": 9984,
-          "revision": "8d2590c8cbc3"
+          "revision": "808be88401ea"
         }
       ]
     },
@@ -4398,7 +4398,7 @@
       "id": "campus-tree-0_-4",
       "sourceId": "shared-05",
       "name": "校园树木 0_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4411,14 +4411,14 @@
       ],
       "bounds": {
         "min": [
-          1.779577374458313,
-          0.5629021525382996,
-          -318.60760498046875
+          1.6351085901260376,
+          0.6202705502510071,
+          -318.7647399902344
         ],
         "max": [
-          74.94469451904297,
+          74.90863800048828,
           7.787446022033691,
-          -257.08074951171875
+          -257.0786437988281
         ]
       },
       "nearDistance": 80,
@@ -4426,21 +4426,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-0_-4-far.glb",
-          "bytes": 87856,
+          "bytes": 87972,
           "triangles": 3840,
-          "revision": "06fdb0763948"
+          "revision": "013cdc4798f7"
         },
         {
           "url": "models/lod/campus-tree-0_-4-middle.glb",
-          "bytes": 189496,
+          "bytes": 189580,
           "triangles": 8640,
-          "revision": "ea6cc5907c0f"
+          "revision": "70540ab23964"
         },
         {
           "url": "models/lod/campus-tree-0_-4-near.glb",
-          "bytes": 331636,
+          "bytes": 331800,
           "triangles": 15360,
-          "revision": "f91eac1a9514"
+          "revision": "8b02dd19e5b9"
         }
       ]
     },
@@ -4448,7 +4448,7 @@
       "id": "campus-tree-1_-4",
       "sourceId": "shared-05",
       "name": "校园树木 1_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4462,13 +4462,13 @@
       "bounds": {
         "min": [
           80.37224578857422,
-          0.628110408782959,
-          -315.18841552734375
+          0.652295708656311,
+          -315.04046630859375
         ],
         "max": [
-          153.9227294921875,
-          8.163104057312012,
-          -249.40065002441406
+          153.96688842773438,
+          8.2118501663208,
+          -255.126708984375
         ]
       },
       "nearDistance": 80,
@@ -4476,21 +4476,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-1_-4-far.glb",
-          "bytes": 74208,
-          "triangles": 3200,
-          "revision": "f3206c7c6212"
+          "bytes": 67404,
+          "triangles": 2880,
+          "revision": "6f6d568fef38"
         },
         {
           "url": "models/lod/campus-tree-1_-4-middle.glb",
-          "bytes": 158820,
-          "triangles": 7200,
-          "revision": "565907f9e6aa"
+          "bytes": 143628,
+          "triangles": 6480,
+          "revision": "d9f6a999cb8c"
         },
         {
           "url": "models/lod/campus-tree-1_-4-near.glb",
-          "bytes": 277256,
-          "triangles": 12800,
-          "revision": "b9e224885206"
+          "bytes": 250324,
+          "triangles": 11520,
+          "revision": "f919dfc0d8a9"
         }
       ]
     },
@@ -4498,7 +4498,7 @@
       "id": "campus-tree-2_-4",
       "sourceId": "shared-05",
       "name": "校园树木 2_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4511,14 +4511,14 @@
       ],
       "bounds": {
         "min": [
-          159.18768310546875,
-          0.37553873658180237,
-          -318.5157470703125
+          159.094482421875,
+          0.37557554244995117,
+          -318.77911376953125
         ],
         "max": [
-          241.5338897705078,
-          8.011038780212402,
-          -239.67454528808594
+          241.5458984375,
+          8.25079345703125,
+          -239.75900268554688
         ]
       },
       "nearDistance": 80,
@@ -4526,21 +4526,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-4-far.glb",
-          "bytes": 152880,
-          "triangles": 6912,
-          "revision": "dd96fa074951"
+          "bytes": 139144,
+          "triangles": 6272,
+          "revision": "9d16605cb6f9"
         },
         {
           "url": "models/lod/campus-tree-2_-4-middle.glb",
-          "bytes": 335416,
-          "triangles": 15552,
-          "revision": "e08c48644e4f"
+          "bytes": 304836,
+          "triangles": 14112,
+          "revision": "d019c348d5a4"
         },
         {
           "url": "models/lod/campus-tree-2_-4-near.glb",
-          "bytes": 590532,
-          "triangles": 27648,
-          "revision": "f655daed2b90"
+          "bytes": 536248,
+          "triangles": 25088,
+          "revision": "70a39d1fd5ba"
         }
       ]
     },
@@ -4548,7 +4548,7 @@
       "id": "campus-tree-3_-4",
       "sourceId": "shared-05",
       "name": "校园树木 3_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4561,14 +4561,14 @@
       ],
       "bounds": {
         "min": [
-          238.0117645263672,
-          0.18658660352230072,
-          -318.9092102050781
+          238.00010681152344,
+          0.24958300590515137,
+          -319.0966796875
         ],
         "max": [
-          317.35498046875,
-          8.286794662475586,
-          -245.5648651123047
+          317.3226318359375,
+          8.155014991760254,
+          -245.7100067138672
         ]
       },
       "nearDistance": 80,
@@ -4576,21 +4576,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-4-far.glb",
-          "bytes": 165024,
+          "bytes": 165148,
           "triangles": 7488,
-          "revision": "853cc6fc471a"
+          "revision": "f561e094f641"
         },
         {
           "url": "models/lod/campus-tree-3_-4-middle.glb",
-          "bytes": 362952,
+          "bytes": 362928,
           "triangles": 16848,
-          "revision": "29b9233d54a5"
+          "revision": "6b4867e5c65c"
         },
         {
           "url": "models/lod/campus-tree-3_-4-near.glb",
-          "bytes": 639400,
+          "bytes": 639408,
           "triangles": 29952,
-          "revision": "394223cd4aa9"
+          "revision": "d49c75640910"
         }
       ]
     },
@@ -4598,7 +4598,7 @@
       "id": "campus-tree--5_-3",
       "sourceId": "shared-05",
       "name": "校园树木 -5_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4611,14 +4611,14 @@
       ],
       "bounds": {
         "min": [
-          -390.0489196777344,
-          0.4264998733997345,
-          -235.4656524658203
+          -390.0711975097656,
+          0.43780454993247986,
+          -235.4748992919922
         ],
         "max": [
-          -318.2341613769531,
-          8.431824684143066,
-          -162.9216766357422
+          -327.77978515625,
+          8.37741470336914,
+          -170.59494018554688
         ]
       },
       "nearDistance": 80,
@@ -4626,21 +4626,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--5_-3-far.glb",
-          "bytes": 83824,
-          "triangles": 3648,
-          "revision": "0006ae5d7cf3"
+          "bytes": 75232,
+          "triangles": 3200,
+          "revision": "7f6eb783ac7d"
         },
         {
           "url": "models/lod/campus-tree--5_-3-middle.glb",
-          "bytes": 180292,
-          "triangles": 8208,
-          "revision": "40459b66a415"
+          "bytes": 159364,
+          "triangles": 7200,
+          "revision": "42f5af0d7114"
         },
         {
           "url": "models/lod/campus-tree--5_-3-near.glb",
-          "bytes": 315180,
-          "triangles": 14592,
-          "revision": "4241c032be08"
+          "bytes": 278200,
+          "triangles": 12800,
+          "revision": "e490b93a2b87"
         }
       ]
     },
@@ -4648,7 +4648,7 @@
       "id": "campus-tree--4_-3",
       "sourceId": "shared-05",
       "name": "校园树木 -4_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4661,14 +4661,14 @@
       ],
       "bounds": {
         "min": [
-          -321.5403137207031,
-          0.6125902533531189,
-          -240.01499938964844
+          -319.6390380859375,
+          0.9523812532424927,
+          -240.16001892089844
         ],
         "max": [
-          -238.34024047851562,
-          7.927333831787109,
-          -168.3865966796875
+          -238.41075134277344,
+          7.9922966957092285,
+          -173.884033203125
         ]
       },
       "nearDistance": 80,
@@ -4676,21 +4676,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--4_-3-far.glb",
-          "bytes": 98392,
-          "triangles": 4352,
-          "revision": "680c568e9b66"
+          "bytes": 73952,
+          "triangles": 3200,
+          "revision": "2295ba452e5b"
         },
         {
           "url": "models/lod/campus-tree--4_-3-middle.glb",
-          "bytes": 213324,
-          "triangles": 9792,
-          "revision": "0463241afb42"
+          "bytes": 158492,
+          "triangles": 7200,
+          "revision": "b40eeb68f09a"
         },
         {
           "url": "models/lod/campus-tree--4_-3-near.glb",
-          "bytes": 373868,
-          "triangles": 17408,
-          "revision": "2f45fadd7296"
+          "bytes": 276724,
+          "triangles": 12800,
+          "revision": "a6140dc5b6c7"
         }
       ]
     },
@@ -4698,7 +4698,7 @@
       "id": "campus-tree--2_-3",
       "sourceId": "shared-05",
       "name": "校园树木 -2_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4711,14 +4711,14 @@
       ],
       "bounds": {
         "min": [
-          -161.78749084472656,
-          0.7235499024391174,
-          -232.36439514160156
+          -161.74014282226562,
+          0.8042274117469788,
+          -232.20265197753906
         ],
         "max": [
-          -79.8278579711914,
-          8.225227355957031,
-          -180.39041137695312
+          -79.82489013671875,
+          8.226961135864258,
+          -180.28961181640625
         ]
       },
       "nearDistance": 80,
@@ -4726,21 +4726,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--2_-3-far.glb",
-          "bytes": 113196,
+          "bytes": 113188,
           "triangles": 5056,
-          "revision": "2c14df328533"
+          "revision": "946c47f00ce9"
         },
         {
           "url": "models/lod/campus-tree--2_-3-middle.glb",
-          "bytes": 246592,
+          "bytes": 246544,
           "triangles": 11376,
-          "revision": "b36c18ffa0b9"
+          "revision": "08c569430046"
         },
         {
           "url": "models/lod/campus-tree--2_-3-near.glb",
-          "bytes": 432928,
+          "bytes": 432884,
           "triangles": 20224,
-          "revision": "eafa75ae9ed3"
+          "revision": "cb43bb6df99f"
         }
       ]
     },
@@ -4748,7 +4748,7 @@
       "id": "campus-tree-2_-3",
       "sourceId": "shared-05",
       "name": "校园树木 2_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4761,14 +4761,14 @@
       ],
       "bounds": {
         "min": [
-          194.25669860839844,
-          1.0276492834091187,
-          -237.27200317382812
+          194.076904296875,
+          0.940550684928894,
+          -233.17507934570312
         ],
         "max": [
-          241.19004821777344,
-          7.499307155609131,
-          -176.62667846679688
+          241.2445526123047,
+          7.55227518081665,
+          -176.854248046875
         ]
       },
       "nearDistance": 80,
@@ -4776,21 +4776,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-3-far.glb",
-          "bytes": 43720,
-          "triangles": 1728,
-          "revision": "73f61d3bc864"
+          "bytes": 37008,
+          "triangles": 1408,
+          "revision": "d4b87a17d738"
         },
         {
           "url": "models/lod/campus-tree-2_-3-middle.glb",
-          "bytes": 89076,
-          "triangles": 3888,
-          "revision": "0b5b52ba9429"
+          "bytes": 74024,
+          "triangles": 3168,
+          "revision": "b7571972e2a2"
         },
         {
           "url": "models/lod/campus-tree-2_-3-near.glb",
-          "bytes": 153328,
-          "triangles": 6912,
-          "revision": "31fbbb8ff0be"
+          "bytes": 126276,
+          "triangles": 5632,
+          "revision": "fe664f5d7a60"
         }
       ]
     },
@@ -4798,7 +4798,7 @@
       "id": "campus-tree-3_-3",
       "sourceId": "shared-05",
       "name": "校园树木 3_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4811,14 +4811,14 @@
       ],
       "bounds": {
         "min": [
-          238.0854034423828,
-          0.48847946524620056,
-          -240.7394256591797
+          238.15435791015625,
+          0.2065773457288742,
+          -240.80052185058594
         ],
         "max": [
-          318.6320495605469,
-          8.088499069213867,
-          -158.60496520996094
+          318.5013427734375,
+          8.28443717956543,
+          -158.6475830078125
         ]
       },
       "nearDistance": 80,
@@ -4826,21 +4826,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-3-far.glb",
-          "bytes": 165000,
+          "bytes": 165028,
           "triangles": 7488,
-          "revision": "6a4c7e1d883d"
+          "revision": "788cc2f046a7"
         },
         {
           "url": "models/lod/campus-tree-3_-3-middle.glb",
-          "bytes": 362648,
+          "bytes": 362776,
           "triangles": 16848,
-          "revision": "1a1e434952a3"
+          "revision": "e78857215b3a"
         },
         {
           "url": "models/lod/campus-tree-3_-3-near.glb",
-          "bytes": 639024,
+          "bytes": 639144,
           "triangles": 29952,
-          "revision": "58b816064cc5"
+          "revision": "e6e059cd0fa7"
         }
       ]
     },
@@ -4848,7 +4848,7 @@
       "id": "campus-tree--5_-1",
       "sourceId": "shared-05",
       "name": "校园树木 -5_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4861,14 +4861,14 @@
       ],
       "bounds": {
         "min": [
-          -390.503662109375,
-          0.7299058437347412,
-          -81.7588882446289
+          -390.5110778808594,
+          0.6204124093055725,
+          -81.82356262207031
         ],
         "max": [
-          -318.2072448730469,
-          8.395848274230957,
-          -10.345236778259277
+          -318.236328125,
+          8.084046363830566,
+          -10.306894302368164
         ]
       },
       "nearDistance": 80,
@@ -4876,21 +4876,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--5_-1-far.glb",
-          "bytes": 144144,
+          "bytes": 144000,
           "triangles": 6464,
-          "revision": "d496135bbc40"
+          "revision": "43d5021d54f0"
         },
         {
           "url": "models/lod/campus-tree--5_-1-middle.glb",
-          "bytes": 314980,
+          "bytes": 314816,
           "triangles": 14544,
-          "revision": "0c07d74942b9"
+          "revision": "0c2ff720a5d4"
         },
         {
           "url": "models/lod/campus-tree--5_-1-near.glb",
-          "bytes": 554244,
+          "bytes": 554136,
           "triangles": 25856,
-          "revision": "9132feb71adb"
+          "revision": "6eb1de5083b5"
         }
       ]
     },
@@ -4898,7 +4898,7 @@
       "id": "campus-tree--4_-1",
       "sourceId": "shared-05",
       "name": "校园树木 -4_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4911,14 +4911,14 @@
       ],
       "bounds": {
         "min": [
-          -322.1380615234375,
-          0.5078425407409668,
-          -66.42919921875
+          -322.1177673339844,
+          0.4074717164039612,
+          -66.43238067626953
         ],
         "max": [
-          -238.88851928710938,
-          8.460905075073242,
-          -10.319583892822266
+          -238.71275329589844,
+          8.451449394226074,
+          -10.268819808959961
         ]
       },
       "nearDistance": 80,
@@ -4926,21 +4926,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--4_-1-far.glb",
-          "bytes": 117180,
+          "bytes": 117288,
           "triangles": 5248,
-          "revision": "1c2d2adf03bf"
+          "revision": "0fa77ae5d291"
         },
         {
           "url": "models/lod/campus-tree--4_-1-middle.glb",
-          "bytes": 255648,
+          "bytes": 255708,
           "triangles": 11808,
-          "revision": "d8be87f76f76"
+          "revision": "23898dbbd719"
         },
         {
           "url": "models/lod/campus-tree--4_-1-near.glb",
-          "bytes": 449268,
+          "bytes": 449184,
           "triangles": 20992,
-          "revision": "718bdad3d173"
+          "revision": "4ec22cf0a01c"
         }
       ]
     },
@@ -4948,7 +4948,7 @@
       "id": "campus-tree--3_-1",
       "sourceId": "shared-05",
       "name": "校园树木 -3_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -4961,14 +4961,14 @@
       ],
       "bounds": {
         "min": [
-          -239.92318725585938,
-          0.5856725573539734,
-          -59.58006286621094
+          -239.98345947265625,
+          0.5911692380905151,
+          -59.65024948120117
         ],
         "max": [
-          -160.42347717285156,
-          7.584183692932129,
-          -10.537333488464355
+          -160.31625366210938,
+          7.596162796020508,
+          -10.524606704711914
         ]
       },
       "nearDistance": 80,
@@ -4976,21 +4976,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--3_-1-far.glb",
-          "bytes": 107868,
+          "bytes": 107864,
           "triangles": 4800,
-          "revision": "aa786674d32c"
+          "revision": "0306968b5e9f"
         },
         {
           "url": "models/lod/campus-tree--3_-1-middle.glb",
-          "bytes": 234616,
+          "bytes": 234532,
           "triangles": 10800,
-          "revision": "529af2d42e44"
+          "revision": "3e8011c0b958"
         },
         {
           "url": "models/lod/campus-tree--3_-1-near.glb",
-          "bytes": 411752,
+          "bytes": 411840,
           "triangles": 19200,
-          "revision": "31a91469fded"
+          "revision": "8d897f8a6ef1"
         }
       ]
     },
@@ -4998,7 +4998,7 @@
       "id": "campus-tree--1_-1",
       "sourceId": "shared-05",
       "name": "校园树木 -1_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5011,36 +5011,36 @@
       ],
       "bounds": {
         "min": [
-          -65.08895874023438,
-          0.1877581924200058,
-          -81.22283935546875
+          -65.05425262451172,
+          0.42365676164627075,
+          -78.90884399414062
         ],
         "max": [
-          -1.4199692010879517,
-          8.19001579284668,
-          -11.35946273803711
+          -1.7852054834365845,
+          8.406405448913574,
+          -11.17111873626709
         ]
       },
       "nearDistance": 80,
       "mediumDistance": 200,
       "tiers": [
         {
-          "url": "models/lod/campus-tree--1_-1-far-photo.glb",
-          "bytes": 127708,
-          "triangles": 4805,
-          "revision": "23546bccec98"
+          "url": "models/lod/campus-tree--1_-1-far.glb",
+          "bytes": 110680,
+          "triangles": 4864,
+          "revision": "72241b0d0056"
         },
         {
-          "url": "models/lod/campus-tree--1_-1-middle-photo.glb",
-          "bytes": 277340,
-          "triangles": 10808,
-          "revision": "731e1dd6d9ff"
+          "url": "models/lod/campus-tree--1_-1-middle.glb",
+          "bytes": 239000,
+          "triangles": 10944,
+          "revision": "c199b1269b91"
         },
         {
-          "url": "models/lod/campus-tree--1_-1-near-photo.glb",
-          "bytes": 487256,
-          "triangles": 19210,
-          "revision": "36eaec8ccd95"
+          "url": "models/lod/campus-tree--1_-1-near.glb",
+          "bytes": 419448,
+          "triangles": 19456,
+          "revision": "350df37422fe"
         }
       ]
     },
@@ -5048,7 +5048,7 @@
       "id": "campus-tree-0_-1",
       "sourceId": "shared-05",
       "name": "校园树木 0_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5061,36 +5061,36 @@
       ],
       "bounds": {
         "min": [
-          1.544647216796875,
-          0.6718764901161194,
-          -81.96440124511719
+          1.5127710103988647,
+          0.6039771437644958,
+          -61.76136016845703
         ],
         "max": [
-          75.20223999023438,
-          8.409486770629883,
-          -10.493261337280273
+          75.13983154296875,
+          8.324714660644531,
+          -10.315959930419922
         ]
       },
       "nearDistance": 80,
       "mediumDistance": 200,
       "tiers": [
         {
-          "url": "models/lod/campus-tree-0_-1-far-photo.glb",
-          "bytes": 186416,
-          "triangles": 6074,
-          "revision": "cd98004d219a"
+          "url": "models/lod/campus-tree-0_-1-far.glb",
+          "bytes": 135804,
+          "triangles": 6080,
+          "revision": "8abb17735e23"
         },
         {
-          "url": "models/lod/campus-tree-0_-1-middle-photo.glb",
-          "bytes": 410128,
-          "triangles": 13673,
-          "revision": "211202ea682b"
+          "url": "models/lod/campus-tree-0_-1-middle.glb",
+          "bytes": 296656,
+          "triangles": 13680,
+          "revision": "414e028f7402"
         },
         {
-          "url": "models/lod/campus-tree-0_-1-near-photo.glb",
-          "bytes": 723068,
-          "triangles": 24307,
-          "revision": "12f144075a9c"
+          "url": "models/lod/campus-tree-0_-1-near.glb",
+          "bytes": 521740,
+          "triangles": 24320,
+          "revision": "67e7315e5e4d"
         }
       ]
     },
@@ -5098,7 +5098,7 @@
       "id": "campus-tree-1_-1",
       "sourceId": "shared-05",
       "name": "校园树木 1_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5111,14 +5111,14 @@
       ],
       "bounds": {
         "min": [
-          81.07194519042969,
-          0.4622596800327301,
-          -70.1741943359375
+          80.9188232421875,
+          0.6249129176139832,
+          -70.15850067138672
         ],
         "max": [
-          153.98648071289062,
-          8.377670288085938,
-          -10.561312675476074
+          153.97531127929688,
+          8.216964721679688,
+          -10.626299858093262
         ]
       },
       "nearDistance": 80,
@@ -5126,21 +5126,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-1_-1-far.glb",
-          "bytes": 108396,
+          "bytes": 108524,
           "triangles": 4800,
-          "revision": "c9dda014d23b"
+          "revision": "bb2bcff29bce"
         },
         {
           "url": "models/lod/campus-tree-1_-1-middle.glb",
-          "bytes": 235512,
+          "bytes": 235472,
           "triangles": 10800,
-          "revision": "1c049dc6cb54"
+          "revision": "c1e9277e9b62"
         },
         {
           "url": "models/lod/campus-tree-1_-1-near.glb",
-          "bytes": 413372,
+          "bytes": 413432,
           "triangles": 19200,
-          "revision": "6e4ccf0aaf2c"
+          "revision": "40f36a6cb4fb"
         }
       ]
     },
@@ -5148,7 +5148,7 @@
       "id": "campus-tree-2_-1",
       "sourceId": "shared-05",
       "name": "校园树木 2_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5161,14 +5161,14 @@
       ],
       "bounds": {
         "min": [
-          158.4573974609375,
-          0.9162905216217041,
-          -81.51282501220703
+          158.37632751464844,
+          0.9523583650588989,
+          -81.5887451171875
         ],
         "max": [
-          242.1780242919922,
-          8.415773391723633,
-          -10.277244567871094
+          242.2801513671875,
+          8.40774154663086,
+          -10.184882164001465
         ]
       },
       "nearDistance": 80,
@@ -5176,21 +5176,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-1-far.glb",
-          "bytes": 162272,
+          "bytes": 162212,
           "triangles": 7360,
-          "revision": "6d139807da08"
+          "revision": "a5d59ce8f8c5"
         },
         {
           "url": "models/lod/campus-tree-2_-1-middle.glb",
-          "bytes": 356696,
+          "bytes": 356620,
           "triangles": 16560,
-          "revision": "f9b5f69574b9"
+          "revision": "9ecc09b4d005"
         },
         {
           "url": "models/lod/campus-tree-2_-1-near.glb",
-          "bytes": 628488,
+          "bytes": 628292,
           "triangles": 29440,
-          "revision": "f253597830f0"
+          "revision": "b11181c1f223"
         }
       ]
     },
@@ -5198,7 +5198,7 @@
       "id": "campus-tree-3_-1",
       "sourceId": "shared-05",
       "name": "校园树木 3_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5211,14 +5211,14 @@
       ],
       "bounds": {
         "min": [
-          238.06192016601562,
-          0.2478325217962265,
-          -81.52005004882812
+          238.08984375,
+          0.36442452669143677,
+          -81.5435791015625
         ],
         "max": [
-          320.6092529296875,
-          8.192655563354492,
-          -10.585951805114746
+          320.5307312011719,
+          7.909971237182617,
+          -10.564948081970215
         ]
       },
       "nearDistance": 80,
@@ -5226,21 +5226,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-1-far.glb",
-          "bytes": 141800,
+          "bytes": 141712,
           "triangles": 6400,
-          "revision": "dd1acae908bd"
+          "revision": "bc49a1147519"
         },
         {
           "url": "models/lod/campus-tree-3_-1-middle.glb",
-          "bytes": 310600,
+          "bytes": 310492,
           "triangles": 14400,
-          "revision": "96fddde41ffe"
+          "revision": "3ed73ab1aea8"
         },
         {
           "url": "models/lod/campus-tree-3_-1-near.glb",
-          "bytes": 546476,
+          "bytes": 546508,
           "triangles": 25600,
-          "revision": "4052252da0fa"
+          "revision": "4cbacf196324"
         }
       ]
     },
@@ -5248,7 +5248,7 @@
       "id": "campus-tree--2_-1",
       "sourceId": "shared-05",
       "name": "校园树木 -2_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5261,14 +5261,14 @@
       ],
       "bounds": {
         "min": [
-          -155.29449462890625,
-          0.26296964287757874,
-          -24.722143173217773
+          -155.345458984375,
+          0.6676429510116577,
+          -24.658199310302734
         ],
         "max": [
-          -115.9107437133789,
-          7.846246242523193,
-          -10.530980110168457
+          -115.58847045898438,
+          7.526983737945557,
+          -10.664236068725586
         ]
       },
       "nearDistance": 80,
@@ -5276,21 +5276,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--2_-1-far.glb",
-          "bytes": 49936,
+          "bytes": 49908,
           "triangles": 1920,
-          "revision": "5b88fabce2ff"
+          "revision": "548c189ffbdc"
         },
         {
           "url": "models/lod/campus-tree--2_-1-middle.glb",
-          "bytes": 103536,
+          "bytes": 103372,
           "triangles": 4320,
-          "revision": "126727b0faee"
+          "revision": "4609d58c7493"
         },
         {
           "url": "models/lod/campus-tree--2_-1-near.glb",
-          "bytes": 175292,
+          "bytes": 174948,
           "triangles": 7680,
-          "revision": "2371aedd460d"
+          "revision": "a8d62e918a00"
         }
       ]
     },
@@ -5298,7 +5298,7 @@
       "id": "campus-tree-0_-3",
       "sourceId": "shared-05",
       "name": "校园树木 0_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5311,14 +5311,14 @@
       ],
       "bounds": {
         "min": [
-          19.488832473754883,
-          0.8728505969047546,
-          -229.81976318359375
+          19.454578399658203,
+          0.9614355564117432,
+          -229.8339385986328
         ],
         "max": [
-          52.026065826416016,
-          6.988000392913818,
-          -178.6123504638672
+          51.87717056274414,
+          7.098099708557129,
+          -178.63389587402344
         ]
       },
       "nearDistance": 80,
@@ -5326,21 +5326,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-0_-3-far.glb",
-          "bytes": 41864,
+          "bytes": 41752,
           "triangles": 1600,
-          "revision": "ce1c97a21aa0"
+          "revision": "f140ff6c8739"
         },
         {
           "url": "models/lod/campus-tree-0_-3-middle.glb",
-          "bytes": 84256,
+          "bytes": 84144,
           "triangles": 3600,
-          "revision": "1eb3d6087a20"
+          "revision": "e7546e964ae9"
         },
         {
           "url": "models/lod/campus-tree-0_-3-near.glb",
-          "bytes": 143124,
+          "bytes": 143060,
           "triangles": 6400,
-          "revision": "7d04f46eebdf"
+          "revision": "4c0d9e10db73"
         }
       ]
     },
@@ -5348,7 +5348,7 @@
       "id": "campus-tree-0_-2",
       "sourceId": "shared-05",
       "name": "校园树木 0_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5361,36 +5361,36 @@
       ],
       "bounds": {
         "min": [
-          5.288547515869141,
-          0.11947444081306458,
-          -142.46694946289062
+          5.305910587310791,
+          -0.07173993438482285,
+          -142.36312866210938
         ],
         "max": [
-          58.11384201049805,
-          7.763576984405518,
-          -77.85667419433594
+          58.20631408691406,
+          7.6086554527282715,
+          -88.51687622070312
         ]
       },
       "nearDistance": 80,
       "mediumDistance": 200,
       "tiers": [
         {
-          "url": "models/lod/campus-tree-0_-2-far-photo.glb",
-          "bytes": 105100,
-          "triangles": 2425,
-          "revision": "2a5736897663"
+          "url": "models/lod/campus-tree-0_-2-far.glb",
+          "bytes": 67168,
+          "triangles": 2752,
+          "revision": "9912509f30ab"
         },
         {
-          "url": "models/lod/campus-tree-0_-2-middle-photo.glb",
-          "bytes": 225028,
-          "triangles": 5442,
-          "revision": "cd0d520aec8e"
+          "url": "models/lod/campus-tree-0_-2-middle.glb",
+          "bytes": 139496,
+          "triangles": 6192,
+          "revision": "481971356f16"
         },
         {
-          "url": "models/lod/campus-tree-0_-2-near-photo.glb",
-          "bytes": 394232,
-          "triangles": 9636,
-          "revision": "cb0761d890d0"
+          "url": "models/lod/campus-tree-0_-2-near.glb",
+          "bytes": 241052,
+          "triangles": 11008,
+          "revision": "8a76616ddc42"
         }
       ]
     },
@@ -5398,7 +5398,7 @@
       "id": "campus-tree-2_-2",
       "sourceId": "shared-05",
       "name": "校园树木 2_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5411,14 +5411,14 @@
       ],
       "bounds": {
         "min": [
-          163.25234985351562,
-          0.47621700167655945,
-          -160.27244567871094
+          163.31752014160156,
+          0.39824390411376953,
+          -160.12904357910156
         ],
         "max": [
-          239.54034423828125,
-          7.9322896003723145,
-          -78.34146881103516
+          239.49282836914062,
+          7.817963600158691,
+          -78.3790512084961
         ]
       },
       "nearDistance": 80,
@@ -5426,21 +5426,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-2-far.glb",
-          "bytes": 99656,
+          "bytes": 99692,
           "triangles": 4416,
-          "revision": "9af93bb8ccf1"
+          "revision": "81b35125be63"
         },
         {
           "url": "models/lod/campus-tree-2_-2-middle.glb",
-          "bytes": 216240,
+          "bytes": 216256,
           "triangles": 9936,
-          "revision": "d38765a6d678"
+          "revision": "cf8b17b0d97d"
         },
         {
           "url": "models/lod/campus-tree-2_-2-near.glb",
-          "bytes": 379180,
+          "bytes": 379012,
           "triangles": 17664,
-          "revision": "a4c556d662ef"
+          "revision": "5063e7d17a16"
         }
       ]
     },
@@ -5448,7 +5448,7 @@
       "id": "campus-tree-3_-2",
       "sourceId": "shared-05",
       "name": "校园树木 3_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5461,14 +5461,14 @@
       ],
       "bounds": {
         "min": [
-          249.81503295898438,
-          0.683013379573822,
-          -161.7395782470703
+          249.84393310546875,
+          0.8874128460884094,
+          -161.8303680419922
         ],
         "max": [
-          311.4844665527344,
-          7.685811996459961,
-          -77.8933334350586
+          311.27679443359375,
+          7.939691543579102,
+          -77.8802261352539
         ]
       },
       "nearDistance": 80,
@@ -5476,21 +5476,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-2-far.glb",
-          "bytes": 178516,
+          "bytes": 178260,
           "triangles": 8128,
-          "revision": "8a54681c7cd6"
+          "revision": "bad3ae0822e1"
         },
         {
           "url": "models/lod/campus-tree-3_-2-middle.glb",
-          "bytes": 392728,
+          "bytes": 392792,
           "triangles": 18288,
-          "revision": "94cd5c4a9abb"
+          "revision": "8ed3ed512437"
         },
         {
           "url": "models/lod/campus-tree-3_-2-near.glb",
-          "bytes": 692352,
+          "bytes": 692344,
           "triangles": 32512,
-          "revision": "8243a7fb9ae5"
+          "revision": "f9ffffd41224"
         }
       ]
     },
@@ -5498,7 +5498,7 @@
       "id": "campus-tree--1_-2",
       "sourceId": "shared-05",
       "name": "校园树木 -1_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5511,36 +5511,36 @@
       ],
       "bounds": {
         "min": [
-          -81.03600311279297,
-          0.3802080750465393,
-          -160.6927490234375
+          -81.20469665527344,
+          0.353594571352005,
+          -160.70306396484375
         ],
         "max": [
-          -0.6907449960708618,
-          7.404634475708008,
-          -78.3426742553711
+          -0.7728177309036255,
+          7.557756423950195,
+          -80.63426208496094
         ]
       },
       "nearDistance": 80,
       "mediumDistance": 200,
       "tiers": [
         {
-          "url": "models/lod/campus-tree--1_-2-far-photo.glb",
-          "bytes": 121296,
-          "triangles": 4423,
-          "revision": "d250598c3a6b"
+          "url": "models/lod/campus-tree--1_-2-far.glb",
+          "bytes": 101128,
+          "triangles": 4480,
+          "revision": "4a9b6a3e3a1e"
         },
         {
-          "url": "models/lod/campus-tree--1_-2-middle-photo.glb",
-          "bytes": 264396,
-          "triangles": 9962,
-          "revision": "c9685b7ef7b9"
+          "url": "models/lod/campus-tree--1_-2-middle.glb",
+          "bytes": 219276,
+          "triangles": 10080,
+          "revision": "47479ae1a3d8"
         },
         {
-          "url": "models/lod/campus-tree--1_-2-near-photo.glb",
-          "bytes": 464540,
-          "triangles": 17711,
-          "revision": "3830fe8ec932"
+          "url": "models/lod/campus-tree--1_-2-near.glb",
+          "bytes": 384604,
+          "triangles": 17920,
+          "revision": "ca34f3ed7f55"
         }
       ]
     },
@@ -5548,7 +5548,7 @@
       "id": "campus-tree-5_-3",
       "sourceId": "shared-05",
       "name": "校园树木 5_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5561,14 +5561,14 @@
       ],
       "bounds": {
         "min": [
-          405.76220703125,
-          0.1865803301334381,
-          -239.64431762695312
+          405.7340393066406,
+          0.2065671682357788,
+          -239.726318359375
         ],
         "max": [
-          476.5881042480469,
-          7.579717636108398,
-          -158.56637573242188
+          476.50506591796875,
+          7.592804908752441,
+          -158.56195068359375
         ]
       },
       "nearDistance": 80,
@@ -5576,21 +5576,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-5_-3-far.glb",
-          "bytes": 134960,
+          "bytes": 134972,
           "triangles": 6080,
-          "revision": "f4746ffb78d8"
+          "revision": "c714996a1a5e"
         },
         {
           "url": "models/lod/campus-tree-5_-3-middle.glb",
-          "bytes": 295328,
+          "bytes": 295444,
           "triangles": 13680,
-          "revision": "888637807e9b"
+          "revision": "c3017e7f117c"
         },
         {
           "url": "models/lod/campus-tree-5_-3-near.glb",
-          "bytes": 519512,
+          "bytes": 519700,
           "triangles": 24320,
-          "revision": "64da6d76cd53"
+          "revision": "b5c4f7da433e"
         }
       ]
     },
@@ -5598,7 +5598,7 @@
       "id": "campus-tree-5_-4",
       "sourceId": "shared-05",
       "name": "校园树木 5_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5611,14 +5611,14 @@
       ],
       "bounds": {
         "min": [
-          399.76495361328125,
-          0.026155738160014153,
-          -267.09625244140625
+          399.9606018066406,
+          -0.17479929327964783,
+          -267.0321960449219
         ],
         "max": [
-          450.9869689941406,
-          7.67202091217041,
-          -250.7305145263672
+          450.8853454589844,
+          7.715036392211914,
+          -250.5731964111328
         ]
       },
       "nearDistance": 80,
@@ -5626,21 +5626,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-5_-4-far.glb",
-          "bytes": 41820,
+          "bytes": 41768,
           "triangles": 1600,
-          "revision": "dd98a9cc8834"
+          "revision": "ed8897a67416"
         },
         {
           "url": "models/lod/campus-tree-5_-4-middle.glb",
           "bytes": 84048,
           "triangles": 3600,
-          "revision": "e6b0b4a66edd"
+          "revision": "4f4285f59033"
         },
         {
           "url": "models/lod/campus-tree-5_-4-near.glb",
-          "bytes": 142656,
+          "bytes": 142672,
           "triangles": 6400,
-          "revision": "ee9f4f463617"
+          "revision": "4c4da760752f"
         }
       ]
     },
@@ -5648,7 +5648,7 @@
       "id": "campus-tree--2_-2",
       "sourceId": "shared-05",
       "name": "校园树木 -2_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5661,14 +5661,14 @@
       ],
       "bounds": {
         "min": [
-          -145.4617919921875,
-          0.5595217347145081,
-          -150.55824279785156
+          -145.65347290039062,
+          0.4614819586277008,
+          -150.4091339111328
         ],
         "max": [
-          -107.89160919189453,
-          7.329443454742432,
-          -102.22708892822266
+          -107.85643768310547,
+          7.534985065460205,
+          -102.2911148071289
         ]
       },
       "nearDistance": 80,
@@ -5676,21 +5676,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--2_-2-far.glb",
-          "bytes": 63636,
+          "bytes": 63652,
           "triangles": 2560,
-          "revision": "4e7ea319614a"
+          "revision": "40aa7a4e79d3"
         },
         {
           "url": "models/lod/campus-tree--2_-2-middle.glb",
-          "bytes": 132064,
+          "bytes": 132192,
           "triangles": 5760,
-          "revision": "54a6dac243fd"
+          "revision": "6289f5ecf527"
         },
         {
           "url": "models/lod/campus-tree--2_-2-near.glb",
-          "bytes": 225584,
+          "bytes": 225680,
           "triangles": 10240,
-          "revision": "dace4d0f3397"
+          "revision": "ad3b1c9bfed5"
         }
       ]
     },
@@ -5698,7 +5698,7 @@
       "id": "campus-tree--4_-2",
       "sourceId": "shared-05",
       "name": "校园树木 -4_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5711,14 +5711,14 @@
       ],
       "bounds": {
         "min": [
-          -321.04852294921875,
-          0.803871750831604,
-          -161.42489624023438
+          -306.1828918457031,
+          1.4103327989578247,
+          -96.72311401367188
         ],
         "max": [
-          -242.31004333496094,
-          7.904747009277344,
-          -90.18077087402344
+          -294.0122985839844,
+          6.5817461013793945,
+          -90.18508911132812
         ]
       },
       "nearDistance": 80,
@@ -5726,21 +5726,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--4_-2-far.glb",
-          "bytes": 80732,
-          "triangles": 3520,
-          "revision": "7432fda8d7b4"
+          "bytes": 20924,
+          "triangles": 640,
+          "revision": "98a816f52ab0"
         },
         {
           "url": "models/lod/campus-tree--4_-2-middle.glb",
-          "bytes": 173680,
-          "triangles": 7920,
-          "revision": "dcacc0f89a77"
+          "bytes": 39712,
+          "triangles": 1440,
+          "revision": "dd405e9be17b"
         },
         {
           "url": "models/lod/campus-tree--4_-2-near.glb",
-          "bytes": 303456,
-          "triangles": 14080,
-          "revision": "40804ede001c"
+          "bytes": 65936,
+          "triangles": 2560,
+          "revision": "c2b06242c772"
         }
       ]
     },
@@ -5748,7 +5748,7 @@
       "id": "campus-tree-4_-3",
       "sourceId": "shared-05",
       "name": "校园树木 4_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5761,14 +5761,14 @@
       ],
       "bounds": {
         "min": [
-          322.6764831542969,
-          0.32804885506629944,
-          -207.6726837158203
+          322.85931396484375,
+          0.164821058511734,
+          -207.8226318359375
         ],
         "max": [
-          382.08709716796875,
-          6.760486125946045,
-          -161.4474334716797
+          382.2621765136719,
+          6.894096851348877,
+          -161.72674560546875
         ]
       },
       "nearDistance": 80,
@@ -5776,21 +5776,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-4_-3-far.glb",
-          "bytes": 33952,
+          "bytes": 34028,
           "triangles": 1280,
-          "revision": "a589d34b4318"
+          "revision": "a73d0cd2cd5e"
         },
         {
           "url": "models/lod/campus-tree-4_-3-middle.glb",
-          "bytes": 67356,
+          "bytes": 67508,
           "triangles": 2880,
-          "revision": "413239fd55ff"
+          "revision": "d4d9db94a5fd"
         },
         {
           "url": "models/lod/campus-tree-4_-3-near.glb",
-          "bytes": 114960,
+          "bytes": 114968,
           "triangles": 5120,
-          "revision": "e31fa57e575a"
+          "revision": "2918d4841b7c"
         }
       ]
     },
@@ -5798,7 +5798,7 @@
       "id": "campus-tree-5_-2",
       "sourceId": "shared-05",
       "name": "校园树木 5_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5811,14 +5811,14 @@
       ],
       "bounds": {
         "min": [
-          398.4410400390625,
-          -0.0005562988808378577,
-          -161.448974609375
+          398.45306396484375,
+          0.3068314492702484,
+          -161.5110626220703
         ],
         "max": [
-          466.8039855957031,
-          6.754162788391113,
-          -88.3117446899414
+          466.8489990234375,
+          6.895396709442139,
+          -88.25041961669922
         ]
       },
       "nearDistance": 80,
@@ -5826,21 +5826,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-5_-2-far.glb",
-          "bytes": 90544,
+          "bytes": 90548,
           "triangles": 3968,
-          "revision": "d9abaf8d4541"
+          "revision": "bc0919cc2e48"
         },
         {
           "url": "models/lod/campus-tree-5_-2-middle.glb",
           "bytes": 195100,
           "triangles": 8928,
-          "revision": "6a4d655527dd"
+          "revision": "44caa91d2132"
         },
         {
           "url": "models/lod/campus-tree-5_-2-near.glb",
-          "bytes": 341568,
+          "bytes": 341536,
           "triangles": 15872,
-          "revision": "c8696306a7cd"
+          "revision": "159d3910645e"
         }
       ]
     },
@@ -5848,7 +5848,7 @@
       "id": "campus-tree-4_-4",
       "sourceId": "shared-05",
       "name": "校园树木 4_-4",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5861,14 +5861,14 @@
       ],
       "bounds": {
         "min": [
-          327.7406005859375,
-          0.5966801047325134,
-          -280.4662170410156
+          327.8748779296875,
+          0.7840675115585327,
+          -280.281494140625
         ],
         "max": [
-          379.1741027832031,
-          7.265885829925537,
-          -258.0339050292969
+          379.045654296875,
+          7.116387367248535,
+          -257.8290710449219
         ]
       },
       "nearDistance": 80,
@@ -5876,21 +5876,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-4_-4-far.glb",
-          "bytes": 41692,
+          "bytes": 41740,
           "triangles": 1600,
-          "revision": "21ae364080dd"
+          "revision": "8adf4b09cf71"
         },
         {
           "url": "models/lod/campus-tree-4_-4-middle.glb",
-          "bytes": 83988,
+          "bytes": 83932,
           "triangles": 3600,
-          "revision": "7a68573c20f9"
+          "revision": "8de4c2d9d393"
         },
         {
           "url": "models/lod/campus-tree-4_-4-near.glb",
-          "bytes": 142760,
+          "bytes": 142592,
           "triangles": 6400,
-          "revision": "acbbd6c4ab1c"
+          "revision": "fe7770249c0c"
         }
       ]
     },
@@ -5898,7 +5898,7 @@
       "id": "campus-tree-5_-1",
       "sourceId": "shared-05",
       "name": "校园树木 5_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5911,14 +5911,14 @@
       ],
       "bounds": {
         "min": [
-          407.55029296875,
-          0.37162989377975464,
-          -69.70360565185547
+          407.5576171875,
+          0.16512972116470337,
+          -69.68069458007812
         ],
         "max": [
-          481.34796142578125,
-          7.709832191467285,
-          -16.723718643188477
+          481.30902099609375,
+          7.7972092628479,
+          -16.653722763061523
         ]
       },
       "nearDistance": 80,
@@ -5926,21 +5926,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-5_-1-far.glb",
-          "bytes": 70112,
+          "bytes": 70012,
           "triangles": 3008,
-          "revision": "a125359c1c17"
+          "revision": "92009c30230a"
         },
         {
           "url": "models/lod/campus-tree-5_-1-middle.glb",
-          "bytes": 149656,
+          "bytes": 149608,
           "triangles": 6768,
-          "revision": "aa688da784ef"
+          "revision": "232af0b52093"
         },
         {
           "url": "models/lod/campus-tree-5_-1-near.glb",
-          "bytes": 260864,
+          "bytes": 260924,
           "triangles": 12032,
-          "revision": "de7107667dfe"
+          "revision": "ba28211fcef2"
         }
       ]
     },
@@ -5948,7 +5948,7 @@
       "id": "campus-tree--1_-3",
       "sourceId": "shared-05",
       "name": "校园树木 -1_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -5961,14 +5961,14 @@
       ],
       "bounds": {
         "min": [
-          -81.38382720947266,
-          0.40071821212768555,
-          -242.11871337890625
+          -81.26607513427734,
+          0.34060046076774597,
+          -242.15415954589844
         ],
         "max": [
-          -12.753671646118164,
-          7.703492164611816,
-          -168.8771209716797
+          -12.870388984680176,
+          7.637872219085693,
+          -168.8257598876953
         ]
       },
       "nearDistance": 80,
@@ -5976,21 +5976,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--1_-3-far.glb",
-          "bytes": 89184,
+          "bytes": 89076,
           "triangles": 3904,
-          "revision": "bdc2af9d547c"
+          "revision": "f0c7bcf2807a"
         },
         {
           "url": "models/lod/campus-tree--1_-3-middle.glb",
-          "bytes": 192168,
+          "bytes": 192000,
           "triangles": 8784,
-          "revision": "95991dcc1fb0"
+          "revision": "5caff6aa3922"
         },
         {
           "url": "models/lod/campus-tree--1_-3-near.glb",
-          "bytes": 336256,
+          "bytes": 336032,
           "triangles": 15616,
-          "revision": "7d5d034d96cd"
+          "revision": "1c6c698d26ad"
         }
       ]
     },
@@ -5998,7 +5998,7 @@
       "id": "campus-tree-4_-2",
       "sourceId": "shared-05",
       "name": "校园树木 4_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6011,14 +6011,14 @@
       ],
       "bounds": {
         "min": [
-          319.5299987792969,
-          0.4093116521835327,
-          -155.7678985595703
+          319.84991455078125,
+          0.24263142049312592,
+          -155.7570037841797
         ],
         "max": [
-          401.8999328613281,
-          6.993214130401611,
-          -81.06593322753906
+          401.984619140625,
+          7.139769077301025,
+          -81.12212371826172
         ]
       },
       "nearDistance": 80,
@@ -6026,21 +6026,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-4_-2-far.glb",
-          "bytes": 77892,
+          "bytes": 77900,
           "triangles": 3392,
-          "revision": "017e32bc56fe"
+          "revision": "34131cb5a197"
         },
         {
           "url": "models/lod/campus-tree-4_-2-middle.glb",
-          "bytes": 167348,
+          "bytes": 167452,
           "triangles": 7632,
-          "revision": "43af29ce7337"
+          "revision": "fee89a5b7be8"
         },
         {
           "url": "models/lod/campus-tree-4_-2-near.glb",
-          "bytes": 292384,
+          "bytes": 292432,
           "triangles": 13568,
-          "revision": "6feee80ef340"
+          "revision": "f9eadd4e54ce"
         }
       ]
     },
@@ -6048,7 +6048,7 @@
       "id": "campus-tree--3_-3",
       "sourceId": "shared-05",
       "name": "校园树木 -3_-3",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6061,14 +6061,14 @@
       ],
       "bounds": {
         "min": [
-          -233.358642578125,
-          0.5741155743598938,
-          -241.03651428222656
+          -233.3926239013672,
+          0.231572687625885,
+          -241.00900268554688
         ],
         "max": [
-          -158.09669494628906,
-          6.985826015472412,
-          -170.85601806640625
+          -158.4264678955078,
+          6.7166643142700195,
+          -170.89019775390625
         ]
       },
       "nearDistance": 80,
@@ -6076,21 +6076,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--3_-3-far.glb",
-          "bytes": 48152,
+          "bytes": 48096,
           "triangles": 1984,
-          "revision": "52cc9f684398"
+          "revision": "83fc9feb4051"
         },
         {
           "url": "models/lod/campus-tree--3_-3-middle.glb",
-          "bytes": 100488,
+          "bytes": 100412,
           "triangles": 4464,
-          "revision": "fcae527d9c1f"
+          "revision": "cd4704a02ae5"
         },
         {
           "url": "models/lod/campus-tree--3_-3-near.glb",
-          "bytes": 173664,
+          "bytes": 173688,
           "triangles": 7936,
-          "revision": "c89d8fd5133a"
+          "revision": "865c94f8e7dd"
         }
       ]
     },
@@ -6098,7 +6098,7 @@
       "id": "campus-tree--5_-2",
       "sourceId": "shared-05",
       "name": "校园树木 -5_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6111,14 +6111,14 @@
       ],
       "bounds": {
         "min": [
-          -385.450439453125,
-          0.5479463934898376,
-          -145.12271118164062
+          -385.32965087890625,
+          0.5802183151245117,
+          -145.128662109375
         ],
         "max": [
-          -329.86737060546875,
-          7.022793292999268,
-          -78.69879913330078
+          -329.81402587890625,
+          7.26891565322876,
+          -78.5541763305664
         ]
       },
       "nearDistance": 80,
@@ -6126,21 +6126,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--5_-2-far.glb",
-          "bytes": 43104,
+          "bytes": 43124,
           "triangles": 1728,
-          "revision": "963a38c6e688"
+          "revision": "711033d0512f"
         },
         {
           "url": "models/lod/campus-tree--5_-2-middle.glb",
-          "bytes": 88684,
+          "bytes": 88588,
           "triangles": 3888,
-          "revision": "90e47eb6f16a"
+          "revision": "0b60e4d934df"
         },
         {
           "url": "models/lod/campus-tree--5_-2-near.glb",
-          "bytes": 152628,
+          "bytes": 152524,
           "triangles": 6912,
-          "revision": "52f06cb7f9bb"
+          "revision": "1916858c2121"
         }
       ]
     },
@@ -6148,7 +6148,7 @@
       "id": "campus-tree-1_-2",
       "sourceId": "shared-05",
       "name": "校园树木 1_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6161,14 +6161,14 @@
       ],
       "bounds": {
         "min": [
-          84.49076843261719,
-          1.4064451456069946,
-          -115.5419921875
+          84.47618103027344,
+          1.3615726232528687,
+          -115.479736328125
         ],
         "max": [
-          141.00653076171875,
-          6.931604385375977,
-          -79.93339538574219
+          141.01194763183594,
+          7.20332670211792,
+          -79.91561126708984
         ]
       },
       "nearDistance": 80,
@@ -6176,21 +6176,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-1_-2-far.glb",
-          "bytes": 27096,
+          "bytes": 27132,
           "triangles": 960,
-          "revision": "39a5bb4d7fb7"
+          "revision": "31630f89c428"
         },
         {
           "url": "models/lod/campus-tree-1_-2-middle.glb",
-          "bytes": 52132,
+          "bytes": 52192,
           "triangles": 2160,
-          "revision": "39590e33cd15"
+          "revision": "f82ec416c7ee"
         },
         {
           "url": "models/lod/campus-tree-1_-2-near.glb",
-          "bytes": 87676,
+          "bytes": 87668,
           "triangles": 3840,
-          "revision": "c1bcb9c435f4"
+          "revision": "9d668fbe4c93"
         }
       ]
     },
@@ -6198,7 +6198,7 @@
       "id": "campus-tree-4_-1",
       "sourceId": "shared-05",
       "name": "校园树木 4_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6211,14 +6211,14 @@
       ],
       "bounds": {
         "min": [
-          318.9480895996094,
-          0.383445143699646,
-          -48.129642486572266
+          318.9024963378906,
+          0.2822905480861664,
+          -48.00802993774414
         ],
         "max": [
-          368.6903076171875,
-          6.555445194244385,
-          -17.042348861694336
+          368.7278137207031,
+          6.5805511474609375,
+          -17.19036865234375
         ]
       },
       "nearDistance": 80,
@@ -6226,21 +6226,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-4_-1-far.glb",
-          "bytes": 27508,
+          "bytes": 27484,
           "triangles": 960,
-          "revision": "4c010ba0256c"
+          "revision": "08a23e01cd35"
         },
         {
           "url": "models/lod/campus-tree-4_-1-middle.glb",
-          "bytes": 53132,
+          "bytes": 53052,
           "triangles": 2160,
-          "revision": "994a85a4aa9d"
+          "revision": "d48f4461dc49"
         },
         {
           "url": "models/lod/campus-tree-4_-1-near.glb",
-          "bytes": 88208,
+          "bytes": 88108,
           "triangles": 3840,
-          "revision": "33a6cc6fbfd8"
+          "revision": "45985b4a6c4f"
         }
       ]
     },
@@ -6248,7 +6248,7 @@
       "id": "campus-tree--7_-8",
       "sourceId": "shared-05",
       "name": "校园树木 -7_-8",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6261,14 +6261,14 @@
       ],
       "bounds": {
         "min": [
-          -516.2805786132812,
-          0.4249066114425659,
-          -604.0657958984375
+          -516.3378295898438,
+          0.5964057445526123,
+          -604.0995483398438
         ],
         "max": [
-          -494.34649658203125,
-          7.618215560913086,
-          -558.5059204101562
+          -494.3335876464844,
+          7.490034580230713,
+          -558.4620361328125
         ]
       },
       "nearDistance": 80,
@@ -6276,21 +6276,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--7_-8-far.glb",
-          "bytes": 24824,
+          "bytes": 24736,
           "triangles": 832,
-          "revision": "8a4f56fbed1f"
+          "revision": "8cd565ced800"
         },
         {
           "url": "models/lod/campus-tree--7_-8-middle.glb",
           "bytes": 47396,
           "triangles": 1872,
-          "revision": "4ca27b9b9e8f"
+          "revision": "e3acce3b619c"
         },
         {
           "url": "models/lod/campus-tree--7_-8-near.glb",
-          "bytes": 77908,
+          "bytes": 77800,
           "triangles": 3328,
-          "revision": "017654a101fe"
+          "revision": "dc5f026e0c15"
         }
       ]
     },
@@ -6298,7 +6298,7 @@
       "id": "campus-tree--7_-7",
       "sourceId": "shared-05",
       "name": "校园树木 -7_-7",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6311,14 +6311,14 @@
       ],
       "bounds": {
         "min": [
-          -499.47021484375,
-          1.0127346515655518,
-          -561.2247924804688
+          -499.6346435546875,
+          1.4293534755706787,
+          -561.2635498046875
         ],
         "max": [
-          -494.0463562011719,
-          6.42246675491333,
-          -556.9744873046875
+          -494.0826721191406,
+          6.595266819000244,
+          -557.1449584960938
         ]
       },
       "nearDistance": 80,
@@ -6326,21 +6326,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--7_-7-far.glb",
-          "bytes": 8908,
+          "bytes": 8892,
           "triangles": 128,
-          "revision": "2ad3d42ad5c0"
+          "revision": "61d999c1cef6"
         },
         {
           "url": "models/lod/campus-tree--7_-7-middle.glb",
-          "bytes": 12672,
+          "bytes": 12676,
           "triangles": 288,
-          "revision": "7311e103b669"
+          "revision": "3f6ca849051b"
         },
         {
           "url": "models/lod/campus-tree--7_-7-near.glb",
-          "bytes": 17960,
+          "bytes": 17972,
           "triangles": 512,
-          "revision": "c23a61c98819"
+          "revision": "0132955f2708"
         }
       ]
     },
@@ -6348,7 +6348,7 @@
       "id": "campus-tree--6_-6",
       "sourceId": "shared-05",
       "name": "校园树木 -6_-6",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6361,14 +6361,14 @@
       ],
       "bounds": {
         "min": [
-          -466.9137268066406,
-          1.3647563457489014,
-          -479.9933776855469
+          -466.91912841796875,
+          1.489526391029358,
+          -480.00262451171875
         ],
         "max": [
-          -435.6875,
-          8.100500106811523,
-          -411.2935485839844
+          -435.5510559082031,
+          8.172962188720703,
+          -411.37738037109375
         ]
       },
       "nearDistance": 80,
@@ -6376,21 +6376,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--6_-6-far.glb",
-          "bytes": 33452,
+          "bytes": 33548,
           "triangles": 1280,
-          "revision": "2c9ee7b77fe3"
+          "revision": "a97253038e8a"
         },
         {
           "url": "models/lod/campus-tree--6_-6-middle.glb",
-          "bytes": 67348,
+          "bytes": 67440,
           "triangles": 2880,
-          "revision": "a8dc4982772a"
+          "revision": "21e583e1a787"
         },
         {
           "url": "models/lod/campus-tree--6_-6-near.glb",
-          "bytes": 114964,
+          "bytes": 115040,
           "triangles": 5120,
-          "revision": "24cc157abb23"
+          "revision": "aafc4c22836c"
         }
       ]
     },
@@ -6398,7 +6398,7 @@
       "id": "campus-tree--6_-5",
       "sourceId": "shared-05",
       "name": "校园树木 -6_-5",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6411,14 +6411,14 @@
       ],
       "bounds": {
         "min": [
-          -425.54559326171875,
-          0.752913773059845,
-          -376.1561584472656
+          -425.6187438964844,
+          0.27674052119255066,
+          -376.0037841796875
         ],
         "max": [
-          -415.1752014160156,
-          7.256011486053467,
-          -359.6372985839844
+          -415.1873779296875,
+          7.168808460235596,
+          -359.5915222167969
         ]
       },
       "nearDistance": 80,
@@ -6426,21 +6426,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--6_-5-far.glb",
-          "bytes": 20940,
+          "bytes": 20968,
           "triangles": 640,
-          "revision": "59f15e16dae3"
+          "revision": "e9ddba4d64e1"
         },
         {
           "url": "models/lod/campus-tree--6_-5-middle.glb",
-          "bytes": 39700,
+          "bytes": 39764,
           "triangles": 1440,
-          "revision": "d437bc4beb2f"
+          "revision": "7731a2bd58d6"
         },
         {
           "url": "models/lod/campus-tree--6_-5-near.glb",
-          "bytes": 65756,
+          "bytes": 65908,
           "triangles": 2560,
-          "revision": "6844bd2ee3cc"
+          "revision": "8e3235571161"
         }
       ]
     },
@@ -6448,7 +6448,7 @@
       "id": "campus-tree--3_-2",
       "sourceId": "shared-05",
       "name": "校园树木 -3_-2",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6461,14 +6461,14 @@
       ],
       "bounds": {
         "min": [
-          -219.06106567382812,
-          0.4999505877494812,
-          -129.8242950439453
+          -218.94908142089844,
+          0.7944217920303345,
+          -129.73448181152344
         ],
         "max": [
-          -198.90194702148438,
-          7.05781888961792,
-          -95.2200698852539
+          -198.9276885986328,
+          6.884128093719482,
+          -95.1944580078125
         ]
       },
       "nearDistance": 80,
@@ -6476,21 +6476,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--3_-2-far.glb",
-          "bytes": 20632,
+          "bytes": 20656,
           "triangles": 640,
-          "revision": "fce31ee5f6e4"
+          "revision": "1d30382a4a0c"
         },
         {
           "url": "models/lod/campus-tree--3_-2-middle.glb",
-          "bytes": 38704,
+          "bytes": 38796,
           "triangles": 1440,
-          "revision": "2d4ba624a9f4"
+          "revision": "045c1808a38c"
         },
         {
           "url": "models/lod/campus-tree--3_-2-near.glb",
-          "bytes": 63360,
+          "bytes": 63304,
           "triangles": 2560,
-          "revision": "76ab719e3eae"
+          "revision": "981765082800"
         }
       ]
     },
@@ -6498,7 +6498,7 @@
       "id": "campus-tree-6_-1",
       "sourceId": "shared-05",
       "name": "校园树木 6_-1",
-      "sourceRevision": "22814ea822d5",
+      "sourceRevision": "68662116032b",
       "position": [
         0,
         0,
@@ -6511,14 +6511,14 @@
       ],
       "bounds": {
         "min": [
-          478.0279846191406,
-          0.6639488935470581,
-          -63.67450714111328
+          478.21435546875,
+          0.807921826839447,
+          -63.61273193359375
         ],
         "max": [
-          482.89263916015625,
-          5.5507025718688965,
-          -59.788570404052734
+          482.941650390625,
+          5.767678260803223,
+          -59.67439270019531
         ]
       },
       "nearDistance": 80,
@@ -6526,21 +6526,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-6_-1-far.glb",
-          "bytes": 10396,
+          "bytes": 10432,
           "triangles": 192,
-          "revision": "501a5d61614c"
+          "revision": "a0d201749d71"
         },
         {
           "url": "models/lod/campus-tree-6_-1-middle.glb",
-          "bytes": 16068,
+          "bytes": 16100,
           "triangles": 432,
-          "revision": "0ee27e5544dd"
+          "revision": "faef1d7822e8"
         },
         {
           "url": "models/lod/campus-tree-6_-1-near.glb",
-          "bytes": 23980,
+          "bytes": 23992,
           "triangles": 768,
-          "revision": "5bb4613ed709"
+          "revision": "0336ab595edf"
         }
       ]
     },
@@ -10153,6 +10153,214 @@
           "bytes": 39089964,
           "revision": "a48c22ab61fd",
           "triangles": 499036
+        }
+      ]
+    },
+    {
+      "id": "shared-surroundings-guanghua-wne",
+      "name": "光华楼西·北·东侧周边景观",
+      "sourceRevision": "5ca7bac4ef7b",
+      "labelPosition": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          46.83000183105469,
+          -0.3840106129646301,
+          -263.20001220703125
+        ],
+        "max": [
+          208.1458282470703,
+          8.732795715332031,
+          -204.8639678955078
+        ]
+      },
+      "nearDistance": 100,
+      "mediumDistance": 340,
+      "tiers": [
+        {
+          "url": "models/lod/shared-surroundings-guanghua-wne-far.glb",
+          "revision": "d2b82448b977",
+          "bytes": 379428,
+          "triangles": 8196
+        },
+        {
+          "url": "models/lod/shared-surroundings-guanghua-wne-medium.glb",
+          "revision": "cdcf67feaca3",
+          "bytes": 659024,
+          "triangles": 8196
+        },
+        {
+          "url": "models/landscape/surroundings-guanghua-wne.glb",
+          "revision": "5ca7bac4ef7b",
+          "bytes": 1181540,
+          "triangles": 8196
+        }
+      ]
+    },
+    {
+      "id": "shared-surroundings-xianghui-zibin",
+      "name": "相辉堂与子彬院周边景观",
+      "sourceRevision": "f4f404ea3d32",
+      "labelPosition": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -336,
+          -0.46064168214797974,
+          -222.5
+        ],
+        "max": [
+          -218,
+          10.05031967163086,
+          -80.5
+        ]
+      },
+      "nearDistance": 100,
+      "mediumDistance": 340,
+      "tiers": [
+        {
+          "url": "models/lod/shared-surroundings-xianghui-zibin-far.glb",
+          "revision": "c445d3d7e790",
+          "bytes": 503960,
+          "triangles": 11894
+        },
+        {
+          "url": "models/lod/shared-surroundings-xianghui-zibin-medium.glb",
+          "revision": "3ae6f34b618b",
+          "bytes": 840164,
+          "triangles": 11894
+        },
+        {
+          "url": "models/landscape/surroundings-xianghui-zibin.glb",
+          "revision": "f4f404ea3d32",
+          "bytes": 1562348,
+          "triangles": 11894
+        }
+      ]
+    },
+    {
+      "id": "buildings-29",
+      "name": "相辉堂",
+      "sourceRevision": "696df350f8a6",
+      "labelPosition": [
+        -308.8,
+        9.2,
+        -176.8
+      ],
+      "position": [
+        -308.8,
+        0,
+        -176.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -322.90999965667726,
+          0,
+          -214.41999893188478
+        ],
+        "max": [
+          -295.4199998855591,
+          7.340000152587891,
+          -168.4879997253418
+        ]
+      },
+      "nearDistance": 100,
+      "mediumDistance": 340,
+      "tiers": [
+        {
+          "url": "models/lod/buildings-29-far.glb",
+          "revision": "b83aea9e6d83",
+          "bytes": 536756,
+          "triangles": 24025
+        },
+        {
+          "url": "models/lod/buildings-29-medium.glb",
+          "revision": "87ad970d5e76",
+          "bytes": 3282320,
+          "triangles": 24478
+        },
+        {
+          "url": "models/buildings/29.glb",
+          "revision": "696df350f8a6",
+          "bytes": 7570248,
+          "triangles": 24700
+        }
+      ]
+    },
+    {
+      "id": "buildings-43",
+      "name": "子彬院",
+      "sourceRevision": "9160753d6db7",
+      "labelPosition": [
+        -255.2,
+        17.2,
+        -144.8
+      ],
+      "position": [
+        -255.2,
+        0,
+        -144.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -276.78205795288085,
+          -0.32093337178230286,
+          -164.65000038146974
+        ],
+        "max": [
+          -233.61794204711913,
+          16.049999237060547,
+          -129.32000045776368
+        ]
+      },
+      "nearDistance": 100,
+      "mediumDistance": 340,
+      "tiers": [
+        {
+          "url": "models/lod/buildings-43-far.glb",
+          "revision": "0c47dfeb125a",
+          "bytes": 1039284,
+          "triangles": 44622
+        },
+        {
+          "url": "models/lod/buildings-43-medium.glb",
+          "revision": "26babb05a848",
+          "bytes": 4356296,
+          "triangles": 44622
+        },
+        {
+          "url": "models/buildings/43.glb",
+          "revision": "9160753d6db7",
+          "bytes": 7375668,
+          "triangles": 44680
         }
       ]
     }

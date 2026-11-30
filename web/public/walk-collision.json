@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "triangles": 503874,
-  "bytes": 18139464,
-  "sha256": "95c10a18ad195eb1c8c56c5aebb4b1bd7a39e92578edd76c7004e7f6c5da73ce",
+  "triangles": 569288,
+  "bytes": 20494368,
+  "sha256": "a5749b1584751fb65a77927666f1d34e18666cf9086bd01158768b94f48434b9",
   "sourceRevisions": [
     [
       "shared-00",
-      "b7e65d8f3d0e"
+      "7e9ec57d68bb"
     ],
     [
       "shared-01",
-      "57b951ecef7f"
+      "6d0a09e41316"
     ],
     [
       "shared-03",
@@ -22,7 +22,7 @@
     ],
     [
       "shared-05",
-      "5763f35fa404"
+      "aeba1ef6c9bb"
     ],
     [
       "shared-58",
@@ -54,7 +54,7 @@
     ],
     [
       "buildings-27",
-      "2fba4901629f"
+      "272c8e7b63c6"
     ],
     [
       "buildings-42",
@@ -334,195 +334,195 @@
     ],
     [
       "campus-tree--5_-4",
-      "266737b7db59"
+      "50bafc8c51a2"
     ],
     [
       "campus-tree--4_-4",
-      "02e55c3288eb"
+      "0917f7e4ccbd"
     ],
     [
       "campus-tree--3_-4",
-      "64e5c564ab86"
+      "2e7e95a9206d"
     ],
     [
       "campus-tree--2_-4",
-      "d88253b6aabd"
+      "f6e14900f10a"
     ],
     [
       "campus-tree--1_-4",
-      "fd7ea8659981"
+      "3c0063111536"
     ],
     [
       "campus-tree-0_-4",
-      "06fdb0763948"
+      "013cdc4798f7"
     ],
     [
       "campus-tree-1_-4",
-      "f3206c7c6212"
+      "6f6d568fef38"
     ],
     [
       "campus-tree-2_-4",
-      "dd96fa074951"
+      "9d16605cb6f9"
     ],
     [
       "campus-tree-3_-4",
-      "853cc6fc471a"
+      "f561e094f641"
     ],
     [
       "campus-tree--5_-3",
-      "0006ae5d7cf3"
+      "7f6eb783ac7d"
     ],
     [
       "campus-tree--4_-3",
-      "680c568e9b66"
+      "2295ba452e5b"
     ],
     [
       "campus-tree--2_-3",
-      "2c14df328533"
+      "946c47f00ce9"
     ],
     [
       "campus-tree-2_-3",
-      "73f61d3bc864"
+      "d4b87a17d738"
     ],
     [
       "campus-tree-3_-3",
-      "6a4c7e1d883d"
+      "788cc2f046a7"
     ],
     [
       "campus-tree--5_-1",
-      "d496135bbc40"
+      "43d5021d54f0"
     ],
     [
       "campus-tree--4_-1",
-      "1c2d2adf03bf"
+      "0fa77ae5d291"
     ],
     [
       "campus-tree--3_-1",
-      "aa786674d32c"
+      "0306968b5e9f"
     ],
     [
       "campus-tree--1_-1",
-      "23546bccec98"
+      "72241b0d0056"
     ],
     [
       "campus-tree-0_-1",
-      "cd98004d219a"
+      "8abb17735e23"
     ],
     [
       "campus-tree-1_-1",
-      "c9dda014d23b"
+      "bb2bcff29bce"
     ],
     [
       "campus-tree-2_-1",
-      "6d139807da08"
+      "a5d59ce8f8c5"
     ],
     [
       "campus-tree-3_-1",
-      "dd1acae908bd"
+      "bc49a1147519"
     ],
     [
       "campus-tree--2_-1",
-      "5b88fabce2ff"
+      "548c189ffbdc"
     ],
     [
       "campus-tree-0_-3",
-      "ce1c97a21aa0"
+      "f140ff6c8739"
     ],
     [
       "campus-tree-0_-2",
-      "2a5736897663"
+      "9912509f30ab"
     ],
     [
       "campus-tree-2_-2",
-      "9af93bb8ccf1"
+      "81b35125be63"
     ],
     [
       "campus-tree-3_-2",
-      "8a54681c7cd6"
+      "bad3ae0822e1"
     ],
     [
       "campus-tree--1_-2",
-      "d250598c3a6b"
+      "4a9b6a3e3a1e"
     ],
     [
       "campus-tree-5_-3",
-      "f4746ffb78d8"
+      "c714996a1a5e"
     ],
     [
       "campus-tree-5_-4",
-      "dd98a9cc8834"
+      "ed8897a67416"
     ],
     [
       "campus-tree--2_-2",
-      "4e7ea319614a"
+      "40aa7a4e79d3"
     ],
     [
       "campus-tree--4_-2",
-      "7432fda8d7b4"
+      "98a816f52ab0"
     ],
     [
       "campus-tree-4_-3",
-      "a589d34b4318"
+      "a73d0cd2cd5e"
     ],
     [
       "campus-tree-5_-2",
-      "d9abaf8d4541"
+      "bc0919cc2e48"
     ],
     [
       "campus-tree-4_-4",
-      "21ae364080dd"
+      "8adf4b09cf71"
     ],
     [
       "campus-tree-5_-1",
-      "a125359c1c17"
+      "92009c30230a"
     ],
     [
       "campus-tree--1_-3",
-      "bdc2af9d547c"
+      "f0c7bcf2807a"
     ],
     [
       "campus-tree-4_-2",
-      "017e32bc56fe"
+      "34131cb5a197"
     ],
     [
       "campus-tree--3_-3",
-      "52cc9f684398"
+      "83fc9feb4051"
     ],
     [
       "campus-tree--5_-2",
-      "963a38c6e688"
+      "711033d0512f"
     ],
     [
       "campus-tree-1_-2",
-      "39a5bb4d7fb7"
+      "31630f89c428"
     ],
     [
       "campus-tree-4_-1",
-      "4c010ba0256c"
+      "08a23e01cd35"
     ],
     [
       "campus-tree--7_-8",
-      "8a4f56fbed1f"
+      "8cd565ced800"
     ],
     [
       "campus-tree--7_-7",
-      "2ad3d42ad5c0"
+      "61d999c1cef6"
     ],
     [
       "campus-tree--6_-6",
-      "2c9ee7b77fe3"
+      "a97253038e8a"
     ],
     [
       "campus-tree--6_-5",
-      "59f15e16dae3"
+      "e9ddba4d64e1"
     ],
     [
       "campus-tree--3_-2",
-      "fce31ee5f6e4"
+      "1d30382a4a0c"
     ],
     [
       "campus-tree-6_-1",
-      "501a5d61614c"
+      "a0d201749d71"
     ],
     [
       "shared-02",
@@ -811,6 +811,22 @@
     [
       "shared-claimed-46-51-landscape",
       "0c506d288f2b"
+    ],
+    [
+      "shared-surroundings-guanghua-wne",
+      "d2b82448b977"
+    ],
+    [
+      "shared-surroundings-xianghui-zibin",
+      "c445d3d7e790"
+    ],
+    [
+      "buildings-29",
+      "b83aea9e6d83"
+    ],
+    [
+      "buildings-43",
+      "0c47dfeb125a"
     ]
   ]
 }
