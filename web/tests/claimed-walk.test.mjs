@@ -14,7 +14,10 @@ for(const [name,pixel,expected] of [
 
 for(const [name,x,z,expected] of [
  ['Existing archive interior remains sealed',-196,-74,true],
- ['Previous detailed library interior remains sealed',-96,-90,true],
- ['Removed library proxy no longer blocks the forecourt',-90,-65,false],
+ ['Detailed library central stem remains sealed',-96,-90,true],
+ ['Restored E-plan library south wing is sealed',-90,-65,true],
+ ['Restored library south forecourt remains open',-90,-60,false],
+ ['Restored library west courtyard remains open',-112,-81,false],
+ ['Restored library east courtyard remains open',-82,-81,false],
  ['Previous library viewpoint stays outdoors',-93.8,-58.8,false],
 ])test(name,()=>assert.equal(blockedInterior(x,z,interiors),expected));

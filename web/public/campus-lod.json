@@ -788,60 +788,6 @@
       ]
     },
     {
-      "id": "buildings-56",
-      "name": "理科图书馆",
-      "sourceRevision": "966a98308aa5",
-      "labelPosition": [
-        -96.80000000000001,
-        21.25,
-        -80.80000000000001
-      ],
-      "position": [
-        -96.80000000000001,
-        0,
-        -80.80000000000001
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          -128.8,
-          0,
-          -100.44999389648439
-        ],
-        "max": [
-          -64.80000000000001,
-          11.34000015258789,
-          -84.08208160400392
-        ]
-      },
-      "nearDistance": 100,
-      "mediumDistance": 340,
-      "tiers": [
-        {
-          "url": "models/lod/buildings-56-far.glb",
-          "revision": "9270c7aec6c5",
-          "bytes": 5331848,
-          "triangles": 463080
-        },
-        {
-          "url": "models/lod/buildings-56-medium.glb",
-          "revision": "f3490cc1ecb0",
-          "bytes": 5337824,
-          "triangles": 463947
-        },
-        {
-          "url": "models/buildings/56.glb",
-          "revision": "966a98308aa5",
-          "bytes": 27602000,
-          "triangles": 464068
-        }
-      ]
-    },
-    {
       "id": "buildings-65",
       "name": "复旦正门",
       "sourceRevision": "36581b572da4",
@@ -6545,56 +6491,6 @@
       ]
     },
     {
-      "id": "shared-02",
-      "name": "02 West academic blocks",
-      "sourceRevision": "0a37d6323683",
-      "labelPosition": null,
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          -393.5249938964844,
-          0,
-          -327.92498779296875
-        ],
-        "max": [
-          285.92498779296875,
-          19.15404510498047,
-          -5.860000133514404
-        ]
-      },
-      "nearDistance": 100,
-      "mediumDistance": 340,
-      "tiers": [
-        {
-          "url": "models/lod/shared-02-far-photo.glb",
-          "revision": "34d068aefeae",
-          "bytes": 2372288,
-          "triangles": 143246
-        },
-        {
-          "url": "models/lod/shared-02-medium-photo.glb",
-          "revision": "34d068aefeae",
-          "bytes": 2372288,
-          "triangles": 143246
-        },
-        {
-          "url": "models/shared/02-teaching4-photo.glb",
-          "revision": "0a37d6323683",
-          "bytes": 12587972,
-          "triangles": 143246
-        }
-      ]
-    },
-    {
       "id": "buildings-17",
       "name": "第四教学楼",
       "sourceRevision": "28e8ce4db2af",
@@ -8849,1156 +8745,6 @@
       ]
     },
     {
-      "id": "photo-teaching3-structure",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 structure",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          -7.274999618530273,
-          -0.004075080156326294,
-          -113.55000305175781
-        ],
-        "max": [
-          52.72999954223633,
-          14.820000648498535,
-          -75.80000305175781
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-structure-far.glb",
-          "bytes": 924816,
-          "revision": "74192536547c",
-          "triangles": 74672
-        },
-        {
-          "url": "models/photo/teaching3-structure-medium.glb",
-          "bytes": 962872,
-          "revision": "4b1361442982",
-          "triangles": 74672
-        },
-        {
-          "url": "models/photo/teaching3-structure-near.glb",
-          "bytes": 962872,
-          "revision": "4b1361442982",
-          "triangles": 74672
-        }
-      ]
-    },
-    {
-      "id": "photo-teaching3-surface",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 surface",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          -9.627349853515625,
-          0.21449999511241913,
-          -107.4885025024414
-        ],
-        "max": [
-          52.82735061645508,
-          13.765000343322754,
-          -78.3115005493164
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-surface-far.glb",
-          "bytes": 207388,
-          "revision": "e9e9417988a5",
-          "triangles": 13792
-        },
-        {
-          "url": "models/photo/teaching3-surface-medium.glb",
-          "bytes": 301396,
-          "revision": "8aaaea20aa3f",
-          "triangles": 18202
-        },
-        {
-          "url": "models/photo/teaching3-surface-near.glb",
-          "bytes": 958068,
-          "revision": "25c2451e8bdc",
-          "triangles": 82752
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-00",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-00",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          23.963031768798828,
-          0.2824673056602478,
-          -97.61680603027344
-        ],
-        "max": [
-          35.81488800048828,
-          1.8625797033309937,
-          -92.08655548095703
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-00-far.glb",
-          "bytes": 3716,
-          "revision": "ba84d5ae82e9",
-          "triangles": 58
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-00-medium.glb",
-          "bytes": 16304,
-          "revision": "8a9b604b8084",
-          "triangles": 513
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-00-near.glb",
-          "bytes": 61972,
-          "revision": "fa4eebdcd270",
-          "triangles": 2332
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-01",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-01",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          23.889883041381836,
-          0.3672044277191162,
-          -97.64470672607422
-        ],
-        "max": [
-          35.6550178527832,
-          1.8841071128845215,
-          -92.03836822509766
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-01-far.glb",
-          "bytes": 3816,
-          "revision": "eb547d5f405d",
-          "triangles": 60
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-01-medium.glb",
-          "bytes": 16764,
-          "revision": "840ca833692c",
-          "triangles": 532
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-01-near.glb",
-          "bytes": 64180,
-          "revision": "02ecb510b63a",
-          "triangles": 2420
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-02",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-02",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          23.972824096679688,
-          0.322066992521286,
-          -97.63121795654297
-        ],
-        "max": [
-          35.75026321411133,
-          1.9087163209915161,
-          -92.01664733886719
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-02-far.glb",
-          "bytes": 3760,
-          "revision": "7b49b188026f",
-          "triangles": 59
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-02-medium.glb",
-          "bytes": 16636,
-          "revision": "dddd629b26de",
-          "triangles": 525
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-02-near.glb",
-          "bytes": 63436,
-          "revision": "b8beb3894bda",
-          "triangles": 2388
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-03",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-03",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          23.85446548461914,
-          0.3768858015537262,
-          -97.62619018554688
-        ],
-        "max": [
-          35.76969528198242,
-          1.89247465133667,
-          -92.09561920166016
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-03-far.glb",
-          "bytes": 3824,
-          "revision": "5d9d1edc2faa",
-          "triangles": 61
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-03-medium.glb",
-          "bytes": 17108,
-          "revision": "83126155519f",
-          "triangles": 541
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-03-near.glb",
-          "bytes": 65304,
-          "revision": "ea19c8c9d6c4",
-          "triangles": 2460
-        }
-      ]
-    },
-    {
-      "id": "photo-teaching3-vegetation-04",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-04",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          11.470498085021973,
-          0.21420449018478394,
-          -86.50871276855469
-        ],
-        "max": [
-          12.113455772399902,
-          12.222107887268066,
-          -86.09129333496094
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-04-far.glb",
-          "bytes": 2504,
-          "revision": "141f0570ea3b",
-          "triangles": 28
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-04-medium.glb",
-          "bytes": 2504,
-          "revision": "141f0570ea3b",
-          "triangles": 28
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-04-near.glb",
-          "bytes": 2504,
-          "revision": "141f0570ea3b",
-          "triangles": 28
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-05",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-05",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          7.8693037033081055,
-          3.5312869548797607,
-          -89.33509826660156
-        ],
-        "max": [
-          16.85207748413086,
-          11.6290283203125,
-          -82.20674133300781
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-05-far.glb",
-          "bytes": 3108,
-          "revision": "73f529da8dd8",
-          "triangles": 32
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-05-medium.glb",
-          "bytes": 4692,
-          "revision": "d6031942bf8f",
-          "triangles": 98
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-05-near.glb",
-          "bytes": 8792,
-          "revision": "4352e628cf2a",
-          "triangles": 448
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-06",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-06",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          6.301701545715332,
-          3.632571220397949,
-          -90.76718139648438
-        ],
-        "max": [
-          18.558574676513672,
-          12.394306182861328,
-          -80.75534057617188
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-06-far.glb",
-          "bytes": 7876,
-          "revision": "50850c19eda3",
-          "triangles": 207
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-06-medium.glb",
-          "bytes": 51108,
-          "revision": "54269b05f65d",
-          "triangles": 1826
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-06-near.glb",
-          "bytes": 215600,
-          "revision": "7085ab8cb3ab",
-          "triangles": 8300
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-07",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-07",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          6.334288597106934,
-          3.6573307514190674,
-          -90.72002410888672
-        ],
-        "max": [
-          18.349048614501953,
-          12.410813331604004,
-          -80.77725219726562
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-07-far.glb",
-          "bytes": 7640,
-          "revision": "029441e03a96",
-          "triangles": 199
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-07-medium.glb",
-          "bytes": 49180,
-          "revision": "419420a2c5d0",
-          "triangles": 1753
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-07-near.glb",
-          "bytes": 207320,
-          "revision": "a400aded49c4",
-          "triangles": 7972
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-08",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-08",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          6.2831525802612305,
-          3.6078221797943115,
-          -90.80583190917969
-        ],
-        "max": [
-          18.420495986938477,
-          12.38247299194336,
-          -80.75837707519531
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-08-far.glb",
-          "bytes": 8016,
-          "revision": "696ddab4569f",
-          "triangles": 212
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-08-medium.glb",
-          "bytes": 52328,
-          "revision": "cb5234275f19",
-          "triangles": 1870
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-08-near.glb",
-          "bytes": 220912,
-          "revision": "53b9232efa92",
-          "triangles": 8500
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-09",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-09",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          6.400477409362793,
-          3.64823055267334,
-          -90.815673828125
-        ],
-        "max": [
-          18.329072952270508,
-          12.41635513305664,
-          -80.75173950195312
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-09-far.glb",
-          "bytes": 8036,
-          "revision": "cf56096098bc",
-          "triangles": 212
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-09-medium.glb",
-          "bytes": 52408,
-          "revision": "d6d51bd9990c",
-          "triangles": 1871
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-09-near.glb",
-          "bytes": 220892,
-          "revision": "8a6a320d44f3",
-          "triangles": 8508
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-10",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-10",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          4.7664031982421875,
-          0.20315787196159363,
-          -93.60358428955078
-        ],
-        "max": [
-          40.713417053222656,
-          8.223159790039062,
-          -83.99642181396484
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-10-far.glb",
-          "bytes": 2364,
-          "revision": "9cf207cbb451",
-          "triangles": 10
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-10-medium.glb",
-          "bytes": 2852,
-          "revision": "8c95e3f86a32",
-          "triangles": 30
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-10-near.glb",
-          "bytes": 4080,
-          "revision": "c203fc5b1edc",
-          "triangles": 140
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-11",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-11",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          4.8470001220703125,
-          0.2199999988079071,
-          -93.52999877929688
-        ],
-        "max": [
-          40.553001403808594,
-          8.142143249511719,
-          -84.07000732421875
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-11-far.glb",
-          "bytes": 83904,
-          "revision": "6b641a991eaf",
-          "triangles": 3856
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-11-medium.glb",
-          "bytes": 93024,
-          "revision": "3b262e7ecb3e",
-          "triangles": 5088
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-11-near.glb",
-          "bytes": 296796,
-          "revision": "5117cba38e6d",
-          "triangles": 23136
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-12",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-12",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          3.798269271850586,
-          5.826883792877197,
-          -94.50249481201172
-        ],
-        "max": [
-          41.63495635986328,
-          9.022672653198242,
-          -83.09644317626953
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-12-far.glb",
-          "bytes": 6164,
-          "revision": "a36e0beefa55",
-          "triangles": 150
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-12-medium.glb",
-          "bytes": 12152,
-          "revision": "8c21597c113e",
-          "triangles": 462
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-12-near.glb",
-          "bytes": 30316,
-          "revision": "bef6a980b7ec",
-          "triangles": 2100
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-13",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-13",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          2.512237548828125,
-          5.588531017303467,
-          -95.69635009765625
-        ],
-        "max": [
-          42.87607192993164,
-          9.00098705291748,
-          -81.9329605102539
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-13-far.glb",
-          "bytes": 2376,
-          "revision": "fa06eed0f6a0",
-          "triangles": 10
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-13-medium.glb",
-          "bytes": 4420,
-          "revision": "59236fdb6c45",
-          "triangles": 90
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-13-near.glb",
-          "bytes": 12388,
-          "revision": "fa30e364011d",
-          "triangles": 413
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-14",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-14",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          2.4862308502197266,
-          5.583125114440918,
-          -95.6425552368164
-        ],
-        "max": [
-          42.93742370605469,
-          9.00098705291748,
-          -81.90916442871094
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-14-far.glb",
-          "bytes": 2396,
-          "revision": "29014ef9ca2e",
-          "triangles": 10
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-14-medium.glb",
-          "bytes": 4460,
-          "revision": "7cf3707593aa",
-          "triangles": 91
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-14-near.glb",
-          "bytes": 12552,
-          "revision": "1d02ce56e765",
-          "triangles": 418
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-15",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-15",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          2.4893798828125,
-          5.557044982910156,
-          -95.60445404052734
-        ],
-        "max": [
-          42.934295654296875,
-          9.00098705291748,
-          -81.96834564208984
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-15-far.glb",
-          "bytes": 2384,
-          "revision": "e500d947b30a",
-          "triangles": 9
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-15-medium.glb",
-          "bytes": 4284,
-          "revision": "3e009f90126f",
-          "triangles": 82
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-15-near.glb",
-          "bytes": 11452,
-          "revision": "38c93550870b",
-          "triangles": 373
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-16",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-16",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          2.5018844604492188,
-          5.562775611877441,
-          -95.6923599243164
-        ],
-        "max": [
-          42.943260192871094,
-          9.00098705291748,
-          -81.90406036376953
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-16-far.glb",
-          "bytes": 2440,
-          "revision": "89992bb51f6f",
-          "triangles": 11
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-16-medium.glb",
-          "bytes": 4696,
-          "revision": "958ba6199e8f",
-          "triangles": 98
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-16-near.glb",
-          "bytes": 13176,
-          "revision": "ea0aa10d6c45",
-          "triangles": 446
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-17",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-17",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          5.404644012451172,
-          0.25,
-          -92.03543853759766
-        ],
-        "max": [
-          16.844009399414062,
-          0.7255192995071411,
-          -80.71884155273438
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-17-far.glb",
-          "bytes": 9024,
-          "revision": "015822252aa5",
-          "triangles": 256
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-17-medium.glb",
-          "bytes": 61476,
-          "revision": "2ccafff90659",
-          "triangles": 2252
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-17-near.glb",
-          "bytes": 155296,
-          "revision": "9fc8097aeffe",
-          "triangles": 10240
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-18",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-18",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          4.926433563232422,
-          0.25,
-          -91.83235931396484
-        ],
-        "max": [
-          17.886024475097656,
-          0.7253997325897217,
-          -81.08573913574219
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-18-far.glb",
-          "bytes": 9172,
-          "revision": "8ebc58dc6517",
-          "triangles": 262
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-18-medium.glb",
-          "bytes": 62328,
-          "revision": "c7fe192d4b74",
-          "triangles": 2309
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-18-near.glb",
-          "bytes": 158004,
-          "revision": "e3ff30efed3a",
-          "triangles": 10496
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-19",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-19",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          4.787403106689453,
-          0.25,
-          -91.64625549316406
-        ],
-        "max": [
-          18.489151000976562,
-          0.7254457473754883,
-          -80.65872192382812
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-19-far.glb",
-          "bytes": 9728,
-          "revision": "8c7934b3b2cc",
-          "triangles": 288
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-19-medium.glb",
-          "bytes": 68020,
-          "revision": "368f51fc0449",
-          "triangles": 2534
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-19-near.glb",
-          "bytes": 172844,
-          "revision": "bf15c091a3fa",
-          "triangles": 11520
-        }
-      ]
-    },
-    {
-      "id": "landscape-tree-teaching3-vegetation-20",
-      "sourceId": "shared-photo-teaching3",
-      "name": "第三教学楼 · 实景模型 vegetation-20",
-      "sourceRevision": "25507c2f7f1e",
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "bounds": {
-        "min": [
-          4.822765350341797,
-          0.25,
-          -92.08073425292969
-        ],
-        "max": [
-          17.722688674926758,
-          0.7246720790863037,
-          -81.2188949584961
-        ]
-      },
-      "nearDistance": 55,
-      "mediumDistance": 160,
-      "tiers": [
-        {
-          "url": "models/photo/teaching3-vegetation-20-far.glb",
-          "bytes": 7912,
-          "revision": "e333239f5654",
-          "triangles": 217
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-20-medium.glb",
-          "bytes": 52028,
-          "revision": "9002ddac3ed6",
-          "triangles": 1914
-        },
-        {
-          "url": "models/photo/teaching3-vegetation-20-near.glb",
-          "bytes": 131452,
-          "revision": "7309dee8c811",
-          "triangles": 8704
-        }
-      ]
-    },
-    {
       "id": "buildings-46",
       "name": "第一教学楼",
       "sourceRevision": "d91ed6424afb",
@@ -10361,6 +9107,374 @@
           "revision": "9160753d6db7",
           "bytes": 7375668,
           "triangles": 44680
+        }
+      ]
+    },
+    {
+      "id": "shared-02",
+      "name": "02 West academic blocks",
+      "sourceRevision": "5682647ad240",
+      "labelPosition": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -393.5249938964844,
+          0,
+          -327.92498779296875
+        ],
+        "max": [
+          285.92498779296875,
+          19.15404510498047,
+          -5.860000133514404
+        ]
+      },
+      "nearDistance": 100,
+      "mediumDistance": 340,
+      "tiers": [
+        {
+          "url": "models/handan-study/shared-02-far.glb",
+          "bytes": 1467480,
+          "revision": "5645fd58cb6f",
+          "triangles": 138806
+        },
+        {
+          "url": "models/handan-study/shared-02-medium.glb",
+          "bytes": 1467480,
+          "revision": "5645fd58cb6f",
+          "triangles": 138806
+        },
+        {
+          "url": "models/handan-study/shared-02-near.glb",
+          "bytes": 14246356,
+          "revision": "5682647ad240",
+          "triangles": 138806
+        }
+      ]
+    },
+    {
+      "id": "buildings-56",
+      "sourceId": "buildings-56",
+      "name": "理科图书馆",
+      "sourceRevision": "e7ffc2ad6b24",
+      "position": [
+        -96.8,
+        0,
+        -80.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -132.6830795288086,
+          0.06999999284744263,
+          -104.5549991607666
+        ],
+        "max": [
+          -60.9169204711914,
+          12.30250072479248,
+          -58.34500007629394
+        ]
+      },
+      "labelPosition": [
+        -96.8,
+        14.30250072479248,
+        -80.8
+      ],
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/buildings-56-far.glb",
+          "bytes": 2658540,
+          "revision": "101a1a36eca5",
+          "triangles": 93698
+        },
+        {
+          "url": "models/handan-study/buildings-56-medium.glb",
+          "bytes": 19092216,
+          "revision": "9b053ab9ce49",
+          "triangles": 93698
+        },
+        {
+          "url": "models/handan-study/buildings-56-near.glb",
+          "bytes": 29044468,
+          "revision": "9abefc0b2acf",
+          "triangles": 93698
+        }
+      ]
+    },
+    {
+      "id": "buildings-61",
+      "sourceId": "buildings-61",
+      "name": "第二教学楼",
+      "sourceRevision": "bbf64528e88a",
+      "position": [
+        14.036,
+        0,
+        -68.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -9.698378814697266,
+          0.21000000834465027,
+          -100.27100067138672
+        ],
+        "max": [
+          49.66353677368164,
+          11.282499313354492,
+          -57.14000015258789
+        ]
+      },
+      "labelPosition": [
+        14.036,
+        13.282499313354492,
+        -68.8
+      ],
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/buildings-61-far.glb",
+          "bytes": 1953168,
+          "revision": "50dd02739abe",
+          "triangles": 103044
+        },
+        {
+          "url": "models/handan-study/buildings-61-medium.glb",
+          "bytes": 5247812,
+          "revision": "9da2a9cb8ce5",
+          "triangles": 103044
+        },
+        {
+          "url": "models/handan-study/buildings-61-near.glb",
+          "bytes": 15659636,
+          "revision": "bbf64528e88a",
+          "triangles": 103044
+        }
+      ]
+    },
+    {
+      "id": "handan-teaching3-structure",
+      "sourceId": "shared-photo-teaching3",
+      "name": "第三教学楼 · 实景试作",
+      "sourceRevision": "85be41e3d08d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -15.569999694824219,
+          -0.3700000047683716,
+          -124.2699966430664
+        ],
+        "max": [
+          51.06999969482422,
+          14.40999984741211,
+          -57.630001068115234
+        ]
+      },
+      "labelPosition": null,
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/handan-teaching3-structure-far.glb",
+          "bytes": 3259724,
+          "revision": "9cc3e92fa6f8",
+          "triangles": 281160
+        },
+        {
+          "url": "models/handan-study/handan-teaching3-structure-medium.glb",
+          "bytes": 5406348,
+          "revision": "43ce450d92ab",
+          "triangles": 281160
+        },
+        {
+          "url": "models/handan-study/handan-teaching3-structure-near.glb",
+          "bytes": 13517764,
+          "revision": "8a4efd25151f",
+          "triangles": 281160
+        }
+      ]
+    },
+    {
+      "id": "handan-teaching3-surface",
+      "sourceId": "shared-photo-teaching3",
+      "name": "第三教学楼 · 实景试作",
+      "sourceRevision": "85be41e3d08d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -8.637001037597656,
+          0.3149999976158142,
+          -118
+        ],
+        "max": [
+          48.79600143432617,
+          0.8499163389205933,
+          -73.70000457763672
+        ]
+      },
+      "labelPosition": null,
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/handan-teaching3-surface-far.glb",
+          "bytes": 348204,
+          "revision": "e0fd5365b499",
+          "triangles": 7546
+        },
+        {
+          "url": "models/handan-study/handan-teaching3-surface-medium.glb",
+          "bytes": 3456436,
+          "revision": "acf939a8db30",
+          "triangles": 7546
+        },
+        {
+          "url": "models/handan-study/handan-teaching3-surface-near.glb",
+          "bytes": 4910028,
+          "revision": "b176e61a9880",
+          "triangles": 7546
+        }
+      ]
+    },
+    {
+      "id": "landscape-tree-handan-teaching3",
+      "sourceId": "shared-photo-teaching3",
+      "name": "第三教学楼 · 实景试作",
+      "sourceRevision": "85be41e3d08d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -16.33906364440918,
+          0.2163698375225067,
+          -124.15514373779297
+        ],
+        "max": [
+          51.0763053894043,
+          11.74597454071045,
+          -57.331336975097656
+        ]
+      },
+      "labelPosition": null,
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/landscape-tree-handan-teaching3-far.glb",
+          "bytes": 2979520,
+          "revision": "fb3eaa818695",
+          "triangles": 142699
+        },
+        {
+          "url": "models/handan-study/landscape-tree-handan-teaching3-medium.glb",
+          "bytes": 8538692,
+          "revision": "e6551df5c960",
+          "triangles": 372717
+        },
+        {
+          "url": "models/handan-study/landscape-tree-handan-teaching3-near.glb",
+          "bytes": 22079156,
+          "revision": "fbaf766da6f1",
+          "triangles": 937081
+        }
+      ]
+    },
+    {
+      "id": "landscape-tree-handan-library",
+      "sourceId": "buildings-56",
+      "name": "理科图书馆",
+      "sourceRevision": "e7ffc2ad6b24",
+      "position": [
+        -96.8,
+        0,
+        -80.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -132.96886520385743,
+          0.3306084871292114,
+          -104.54997520446777
+        ],
+        "max": [
+          -60.63655166625976,
+          8.73005485534668,
+          -58.295014190673825
+        ]
+      },
+      "labelPosition": [
+        -96.8,
+        14.30250072479248,
+        -80.8
+      ],
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/landscape-tree-handan-library-far.glb",
+          "bytes": 1047864,
+          "revision": "83d9d18bca47",
+          "triangles": 31539
+        },
+        {
+          "url": "models/handan-study/landscape-tree-handan-library-medium.glb",
+          "bytes": 3938996,
+          "revision": "fac076d99b7f",
+          "triangles": 106490
+        },
+        {
+          "url": "models/handan-study/landscape-tree-handan-library-near.glb",
+          "bytes": 8952796,
+          "revision": "1bb488ae1445",
+          "triangles": 306375
         }
       ]
     }
