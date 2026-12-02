@@ -10,10 +10,34 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {WalkWorld,Walker,type Interior} from '../lib/campus-walk';
 import {CampusLod,type LodProgress,type LodManifest} from '../lib/campus-lod';
 import {buildingDetails, daylightSky, detailSurface} from '../lib/campus-details';
+import {libraryReflectionEnvironment, prepareLibraryFinish} from '../lib/library-materials';
 import {CampusXRController, VR_LANDMARKS, type XRTelemetry} from '../lib/campus-xr';
+import handanRegistration from '../../config/handan-registration.json';
 const stops = ['gate','chemistry','physics','library','guanghua'] as const;
 type Stop = typeof stops[number];
 import {createGateArms,removeBakedArms} from '../lib/gate-arms.mjs';
+const isVegetation=(o:THREE.Object3D)=>o.userData.campusVegetation===true||(o.userData.campusVegetation!==false&&/Canop|Trunk|Tree bark/i.test(o.name));
+const normalizeRoadName=(name:string)=>name.replace(/[^a-z0-9]/gi,'').toLowerCase();
+const replacedCourtyardRoad=(assetId:string,name:string)=>handanRegistration.supersededRoads.some(r=>r.assetId===assetId&&normalizeRoadName(r.nodeName)===normalizeRoadName(name));
+/** Trim the PR #2 claimed-area lawn extension tab (x >= -130.8) where it overlaps the Library (56) courtyard floor without modifying upstream GLBs on disk. */
+function pruneLibraryClaimedGround(group:THREE.Group){
+ group.updateMatrixWorld(true);
+ const v=new THREE.Vector3();
+ group.traverse(o=>{
+  if(!(o instanceof THREE.Mesh)||o.name!=='ground 地图绿地')return;
+  const pos=o.geometry.getAttribute('position'),ix=o.geometry.index;
+  const count=ix?.count??pos.count,keep:number[]=[];
+  for(let i=0;i<count;i+=3){
+   const ia=ix?ix.getX(i):i,ib=ix?ix.getX(i+1):i+1,ic=ix?ix.getX(i+2):i+2;
+   const xs=[ia,ib,ic].map(k=>v.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld).x);
+   if(xs.every(x=>x>=-130.8))continue;
+   keep.push(ia,ib,ic);
+  }
+  if(keep.length===count)return;
+  o.geometry=o.geometry.clone();o.geometry.setIndex(keep);
+  o.geometry.computeBoundingBox();o.geometry.computeBoundingSphere();
+ });
+}
 type LabelMode='auto'|'full'|'off';
 type Building={id:string;name:string;position:[number,number,number];source:string;category:string};
 type PerfSnapshot={
@@ -27,8 +51,10 @@ const INITIAL_XR:XRTelemetry={
 };
 const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'全校鸟瞰',key:'overview',p:[-650,950,880],t:[-20,0,-260]},
+ {name:'图书馆与二三教',key:'academic-court',p:[-95,145,38],t:[-28,3,-89],fov:48},
+ {name:'第二教学楼',key:'teaching2',p:[62,35,-39],t:[17,4,-79],fov:48},
  {name:'第三教学楼',key:'teaching3',p:[-10,26,-66],t:[21,6,-102],fov:50},
- {name:'三教金属球',key:'teaching3-sphere',p:[35,5,-87],t:[30.4,2.8,-94.7],fov:43},
+ {name:'第三教学楼硕果雕塑',key:'teaching3-sphere',p:[28.2,3.15,-88.6],t:[28.2,2.65,-93.3],fov:36},
  {name:'叶耀珍楼',key:'yeyaozhen',p:[58,13,9],t:[73,5,-18],fov:48},
  {name:'曦园',key:'xiyuan',p:[-3,27,0],t:[24,2,-33],fov:48},
  {name:'第四教学楼',key:'teaching4',p:[-186.4,18,-157],t:[-154.4,9,-204],fov:48},
@@ -42,6 +68,7 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'光华楼草坪',key:'guanghua-lawn',p:[236,115,-47],t:[127,12,-177],fov:50},
  {name:'草坪俯视',key:'lawn-top',p:[126,205,-160],t:[126,0,-160.1],fov:48},
  {name:'理科图书馆',key:'library',p:[-93.8,3.5,-58.8],t:[-93.8,5.5,-89.5],fov:52},
+ {name:'图书馆西院雨廊',key:'library-west-court',p:[-102.83,2.52,-76.35],t:[-120.06,2.22,-76.35],fov:65},
  {name:'恒隆物理楼',key:'physics',p:[-48,7,-173.4],t:[-40,9,-202.4],fov:85},
  {name:'化学楼',key:'chemistry',p:[-46.8,3,-158.8],t:[-64.8,6,-160.8],fov:68},
  {name:'46/51 街区鸟瞰',key:'claimed',p:patchPose([-88,120,150]),t:patchPose([0,0,18]),fov:46},
@@ -96,6 +123,7 @@ export default function CampusScene(){
  // Outdoor sky gradient PMREM IBL for physically grounded glazing and facade reflections.
  const skyScene=new THREE.Scene();skyScene.add(new THREE.Mesh(new THREE.SphereGeometry(20,16,12),new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 vP;void main(){float h=normalize(vP).y;vec3 sky=mix(vec3(0.76,0.85,0.94),vec3(0.42,0.62,0.88),clamp(h,0.0,1.0));vec3 gnd=vec3(0.32,0.33,0.29);gl_FragColor=vec4(h>=0.0?sky:mix(vec3(0.68,0.72,0.75),gnd,clamp(-h*2.2,0.0,1.0)),1.0);}'})));
  const skyEnvironment=pmrem.fromScene(skyScene,.02);
+ const libraryEnvironment=libraryReflectionEnvironment(renderer);
  skyScene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();(o.material as THREE.Material).dispose();}});
  pmrem.dispose();
  scene.environment=skyEnvironment.texture;scene.environmentIntensity=.55;
@@ -205,9 +233,11 @@ export default function CampusScene(){
   const assetId=String(group.userData.lodAssetId??'');
   const claimed=['buildings-46','buildings-51','shared-claimed-46-51-landscape'].includes(assetId);
   const refined=['buildings-27','buildings-29','buildings-43','shared-surroundings-guanghua-wne','shared-surroundings-xianghui-zibin'].includes(assetId);
+  const handan=['buildings-56','buildings-61','handan-teaching3-structure','handan-teaching3-surface','landscape-tree-handan-teaching3','landscape-tree-handan-library'].includes(assetId);
   if(!claimed)pruneLegacyPatch(group,assetId);
+  if(assetId==='shared-claimed-46-51-landscape')pruneLibraryClaimedGround(group);
   if(assetId==='buildings-65')removeBakedArms(group);
-  const detail=patchIds.has(assetId.replace('buildings-',''))?undefined:buildingDetails(assetId);
+  const detail=(patchIds.has(assetId.replace('buildings-',''))||handan)?undefined:buildingDetails(assetId);
   if(detail)group.add(detail);
   group.traverse(o=>{
    if(o instanceof THREE.Mesh){
@@ -219,21 +249,26 @@ export default function CampusScene(){
       }
      }
      if(material instanceof THREE.MeshStandardMaterial){
-      // Retain high-res baked normal maps on refined 27/29/43 landmarks; apply micro-detail bump to legacy shells.
-      if(!claimed&&!refined)detailSurface(material);
-      material.envMapIntensity=(material.metalness>.35||material.roughness<.35)?1.25:material.roughness>=.7?.35:.65;
+      // Retain high-res baked normal maps on refined 27/29/43 landmarks and Handan 56/61/teaching3 studies.
+      if(!claimed&&!refined&&!handan)detailSurface(material);
+      if(!handan)material.envMapIntensity=(material.metalness>.35||material.roughness<.35)?1.25:material.roughness>=.7?.35:.65;
      }
     }
+    if(replacedCourtyardRoad(assetId,o.name))o.visible=false;
     if(['shared-02','shared-03'].includes(assetId)&&['3','5','7'].includes(String(o.userData.building_id??'')))o.visible=false;
     const road=assetId==='shared-00'&&/road|path/i.test(o.name);
     const terrain=assetId==='shared-guanghua-landscape'&&o.userData.feature_id==='GROUND';
     if(road||terrain){const adjust=(m:THREE.Material)=>{const c=m.clone();c.polygonOffset=true;c.polygonOffsetFactor=road?-2:2;c.polygonOffsetUnits=road?-4:4;return c;};o.material=Array.isArray(o.material)?o.material.map(adjust):adjust(o.material);}
-    if(o.name.replaceAll('_',' ')==='metal sphere sculpture'){const material=(o.material as THREE.MeshStandardMaterial).clone();material.envMap=metalEnvironment.texture.clone();material.envMapIntensity=1.1;o.material=material;}
+    if(o.userData.sculpture_id==='shuoguo'||o.parent?.userData.sculpture_id==='shuoguo'||o.name.replaceAll('_',' ')==='metal sphere sculpture'){const material=(o.material as THREE.MeshStandardMaterial).clone();material.envMap=metalEnvironment.texture;material.envMapIntensity=1.1;o.material=material;}
+    if(o.userData.photoStudy==='library')for(const material of Array.isArray(o.material)?o.material:[o.material])prepareLibraryFinish(material as THREE.MeshStandardMaterial,libraryEnvironment.texture,textureAnisotropy);
     const flatClaimed=claimed&&/道路|绿地|草坪|石板路/.test(o.name);
     o.castShadow=!mobile&&!flatClaimed&&!o.name.includes('Continuous');o.receiveShadow=!mobile;
+    if(o.userData.photoStudy==='library'&&(Array.isArray(o.material)?o.material:[o.material]).every(m=>m.transparent&&m.opacity<1))o.castShadow=false;
+    if(o.userData.photoStudy&&/^(Terrain|Library.*ramp)|glass|curtain/i.test(o.name)){o.castShadow=false;o.receiveShadow=false;}
+    if(o.userData.photoStudy&&/roof|parapet|courtyard.*ground/i.test(o.name))o.receiveShadow=false;
     if(o.userData.photoStudy&&/^(ground|pond[ _]water|planted[ _]island[ _]lawn)$/.test(o.name)){o.castShadow=false;o.receiveShadow=false;}
    }
-   if(/Canop|Trunk|Tree bark/i.test(o.name)||o.userData.campusVegetation===true)o.visible=showTrees;
+   if(isVegetation(o))o.visible=showTrees;
   });
  };
  let lod:CampusLod|undefined;let lodReady=false,lastDetailCheck=0;
@@ -270,7 +305,7 @@ export default function CampusScene(){
   walk(v){if(v)void startWalk();else endWalk();},
   move(key,down){if(key==='Space'){if(down)walker?.jump();return;}if(down)keys.add(key);else keys.delete(key);},
   view(n){if(walker||walkRequested)endWalk();if(vrSim.isActive())void exitVR();activeViewKey=views[n].key??views[n].name;needsRender=true;camera.fov=views[n].fov??43;camera.updateProjectionMatrix();transition={p:new THREE.Vector3(...views[n].p as [number,number,number]),t:new THREE.Vector3(...views[n].t as [number,number,number])};if(n===0&&camera.aspect<.8)transition.p.sub(transition.t).multiplyScalar(1.7).add(transition.t);},
-  trees(v){needsRender=true;showTrees=v;model?.traverse(o=>{if(/Canop|Trunk|Tree bark/i.test(o.name)||o.userData.campusVegetation===true)o.visible=v;});renderer.shadowMap.needsUpdate=true;},
+  trees(v){needsRender=true;showTrees=v;model?.traverse(o=>{if(isVegetation(o))o.visible=v;});renderer.shadowMap.needsUpdate=true;},
   rotate(v){needsRender=true;controls.autoRotate=v;},
   labels(v){mode=v;needsRender=true;},
   vrEnter(forceMode,landmarkId){void enterVR(forceMode,landmarkId);},
@@ -360,7 +395,7 @@ export default function CampusScene(){
    item.button.style.zIndex=String(Math.max(1,Math.round(2200-distance)));
   }
  });
- return()=>{canceled=true;window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',clearKeys);window.removeEventListener('pointerup',clearKeys);document.removeEventListener('visibilitychange',clearKeys);renderer.domElement.removeEventListener('pointerdown',lookDown);renderer.domElement.removeEventListener('pointermove',lookMove);renderer.domElement.removeEventListener('pointerup',lookUp);renderer.domElement.removeEventListener('contextmenu',preventContext);abort.abort();api.current=null;observer.disconnect();renderer.setAnimationLoop(null);vrSim.dispose();controls.dispose();xr.dispose();delete qa.__claimedReview;delete qa.__campusMetrics;lod?.dispose();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});sky.dispose();metalEnvironment.dispose();skyEnvironment.dispose();renderer.dispose();el.removeChild(renderer.domElement);el.removeChild(layer);};
+ return()=>{canceled=true;window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',clearKeys);window.removeEventListener('pointerup',clearKeys);document.removeEventListener('visibilitychange',clearKeys);renderer.domElement.removeEventListener('pointerdown',lookDown);renderer.domElement.removeEventListener('pointermove',lookMove);renderer.domElement.removeEventListener('pointerup',lookUp);renderer.domElement.removeEventListener('contextmenu',preventContext);abort.abort();api.current=null;observer.disconnect();renderer.setAnimationLoop(null);vrSim.dispose();controls.dispose();xr.dispose();delete qa.__claimedReview;delete qa.__campusMetrics;lod?.dispose();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});sky.dispose();metalEnvironment.dispose();skyEnvironment.dispose();libraryEnvironment.dispose();renderer.dispose();el.removeChild(renderer.domElement);el.removeChild(layer);};
  },[quality]);
  const vrActive=xrState.mode!=='off';
  const vrStereo=xrState.mode==='stereo';

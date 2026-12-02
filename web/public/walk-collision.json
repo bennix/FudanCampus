@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "triangles": 569288,
-  "bytes": 20494368,
-  "sha256": "a5749b1584751fb65a77927666f1d34e18666cf9086bd01158768b94f48434b9",
+  "triangles": 654309,
+  "bytes": 23555124,
+  "sha256": "78b293ef79c360d620b69a6fa61d74caeec2b1ca3f107130be673fdab38628dc",
   "sourceRevisions": [
     [
       "shared-00",
@@ -63,10 +63,6 @@
     [
       "buildings-55",
       "a90b1c2c2d80"
-    ],
-    [
-      "buildings-56",
-      "9270c7aec6c5"
     ],
     [
       "buildings-65",
@@ -525,10 +521,6 @@
       "a0d201749d71"
     ],
     [
-      "shared-02",
-      "34d068aefeae"
-    ],
-    [
       "buildings-17",
       "c834a4507853"
     ],
@@ -709,98 +701,6 @@
       "63f3ee59a5f3"
     ],
     [
-      "photo-teaching3-structure",
-      "74192536547c"
-    ],
-    [
-      "photo-teaching3-surface",
-      "e9e9417988a5"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-00",
-      "ba84d5ae82e9"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-01",
-      "eb547d5f405d"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-02",
-      "7b49b188026f"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-03",
-      "5d9d1edc2faa"
-    ],
-    [
-      "photo-teaching3-vegetation-04",
-      "141f0570ea3b"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-05",
-      "73f529da8dd8"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-06",
-      "50850c19eda3"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-07",
-      "029441e03a96"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-08",
-      "696ddab4569f"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-09",
-      "cf56096098bc"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-10",
-      "9cf207cbb451"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-11",
-      "6b641a991eaf"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-12",
-      "a36e0beefa55"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-13",
-      "fa06eed0f6a0"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-14",
-      "29014ef9ca2e"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-15",
-      "e500d947b30a"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-16",
-      "89992bb51f6f"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-17",
-      "015822252aa5"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-18",
-      "8ebc58dc6517"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-19",
-      "8c7934b3b2cc"
-    ],
-    [
-      "landscape-tree-teaching3-vegetation-20",
-      "e333239f5654"
-    ],
-    [
       "buildings-46",
       "0ee816d572fa"
     ],
@@ -827,6 +727,34 @@
     [
       "buildings-43",
       "0c47dfeb125a"
+    ],
+    [
+      "shared-02",
+      "5645fd58cb6f"
+    ],
+    [
+      "buildings-56",
+      "101a1a36eca5"
+    ],
+    [
+      "buildings-61",
+      "50dd02739abe"
+    ],
+    [
+      "handan-teaching3-structure",
+      "9cc3e92fa6f8"
+    ],
+    [
+      "handan-teaching3-surface",
+      "e0fd5365b499"
+    ],
+    [
+      "landscape-tree-handan-teaching3",
+      "fb3eaa818695"
+    ],
+    [
+      "landscape-tree-handan-library",
+      "83d9d18bca47"
     ]
   ]
 }

@@ -40,10 +40,16 @@ for a in lod['assets']:
    assert a['tiers'][0]['triangles']>=25000 and a['tiers'][1]['triangles']>=60000, 'Guanghua semantic LOD masses or detail destroyed'
   else:
    assert a['tiers'][0]['triangles']>=a['tiers'][2]['triangles']*.85, f"Architectural detail destroyed: {a['id']}"
+library=next(a for a in lod['assets'] if a['id']=='buildings-56')
+architecture=[]
+for t in library['tiers']:
+ b=(root/t['url']).read_bytes();n=struct.unpack_from('<I',b,12)[0];doc=json.loads(b[20:20+n])
+ architecture.append({node.get('name'):sum(doc['accessors'][p['indices']]['count']//3 for p in doc['meshes'][node['mesh']]['primitives']) for node in doc['nodes'] if 'mesh' in node and not node.get('extras',{}).get('campusVegetation')})
+assert architecture[0]==architecture[1]==architecture[2], 'Library architecture changed between LODs'
 initial=sum(a['tiers'][0]['bytes'] for a in lod['assets'])
 triangles=sum(a['tiers'][0]['triangles'] for a in lod['assets'])
-# Raised from 45 MB / 2.5M tris to accommodate merged 46/51 + refined 27/29/43 & surroundings (206 assets)
-# while remaining well inside lod-policy.ts runtime budgets (3.5M mobile / 5.0M desktop).
-assert initial<48_000_000 and triangles<2_650_000,(initial,triangles)
+# Raised far-tier byte cap to 51 MB to accommodate merged 46/51 + 27/29/43 + 56/61/teaching3 & perimeter planting,
+# while keeping total initial triangles within the existing 2.65M cap (and lod-policy.ts 3.5M mobile / 5.0M desktop budgets).
+assert initial<51_000_000 and triangles<2_650_000,(initial,triangles)
 print(f"PASS: {len(lod['assets'])} assets, 3 LOD tiers, current source hashes, positions and GLB metadata")
 print(f'Overview payload: {initial:,} bytes; {triangles:,} triangles')

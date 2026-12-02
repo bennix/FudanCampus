@@ -1,0 +1,636 @@
+{
+  "version": 1,
+  "baselineManifest": "field-review/handan-campus-integration/campus-manifest-before.json",
+  "baselineLod": "field-review/handan-campus-integration/campus-lod-before.json",
+  "targetBuildings": [
+    "56",
+    "61"
+  ],
+  "targetShared": [
+    "02",
+    "photo-teaching3"
+  ],
+  "campusRegistration": {
+    "version": 1,
+    "revision": "road-fit-20261126",
+    "xScale": 0.79,
+    "anchorX": -8.4,
+    "mainRoadBounds": {
+      "east": [
+        53.2,
+        58.8
+      ],
+      "west": [
+        -23.6,
+        -18
+      ],
+      "southNorthing": [
+        50,
+        55.6
+      ]
+    },
+    "minimumEastMargin": 2,
+    "supersededRoads": [
+      {
+        "assetId": "shared-00",
+        "nodeName": "Pedestrian connection.026",
+        "reason": "Old straight courtyard connector is wholly covered by the detailed courtyard paving and crosses the photographed L wing; retain source asset but omit this redundant surface in rendering and collision."
+      }
+    ],
+    "limits": "Registration against the existing map-based road model, not a surveyed campus scale.",
+    "fitBasis": {
+      "previousEastEnvelope": 66.71649932861328,
+      "allowedEastEnvelope": 51.2,
+      "calculatedMaximumXScale": 0.79343420596941,
+      "chosenXScale": 0.79,
+      "method": "Round down the maximum common x scale; keep teaching2 west wall anchored and reserve 2 model units before the east main road."
+    }
+  },
+  "placements": [
+    {
+      "key": "library",
+      "buildingId": "56",
+      "scale": [
+        1.2307692307692308,
+        1,
+        1
+      ],
+      "translationBlender": [
+        0,
+        -17.6,
+        0.22
+      ],
+      "positionThree": [
+        -96.8,
+        0,
+        -80.8
+      ],
+      "localBounds": {
+        "min": [
+          -36.16886520385742,
+          0.06999999284744263,
+          -23.7549991607666
+        ],
+        "max": [
+          36.163448333740234,
+          12.30250072479248,
+          22.504985809326172
+        ]
+      }
+    },
+    {
+      "key": "teaching2",
+      "buildingId": "61",
+      "scale": [
+        1.0387037037037037,
+        1.1,
+        1
+      ],
+      "translationBlender": [
+        0,
+        -5.5,
+        0.4
+      ],
+      "positionThree": [
+        14.036,
+        0,
+        -68.8
+      ],
+      "localBounds": {
+        "min": [
+          -23.734378814697266,
+          0.21000000834465027,
+          -31.47100067138672
+        ],
+        "max": [
+          35.62753677368164,
+          11.282499313354492,
+          11.65999984741211
+        ]
+      }
+    },
+    {
+      "key": "teaching3",
+      "buildingId": null,
+      "scale": [
+        0.8690000000000001,
+        1,
+        1
+      ],
+      "translationBlender": [
+        15.300000000000002,
+        103.3,
+        0.4
+      ],
+      "positionThree": [
+        0,
+        0,
+        0
+      ],
+      "localBounds": {
+        "min": [
+          -16.33906364440918,
+          -0.3700000047683716,
+          -124.2699966430664
+        ],
+        "max": [
+          51.0763053894043,
+          14.40999984741211,
+          -57.331336975097656
+        ]
+      }
+    }
+  ],
+  "removedNodes": 1,
+  "removedTriangles": 4428,
+  "cleanupBox": {
+    "min": [
+      -9,
+      -0.1,
+      -76
+    ],
+    "max": [
+      49,
+      18,
+      -60.5
+    ]
+  },
+  "buildingAssets": [
+    {
+      "url": "models/handan-study/56.glb",
+      "bytes": 57301616,
+      "revision": "e7ffc2ad6b24",
+      "id": "56",
+      "name": "理科图书馆",
+      "position": [
+        -96.8,
+        0,
+        -80.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -36.16886520385742,
+          0.06999999284744263,
+          -23.7549991607666
+        ],
+        "max": [
+          36.163448333740234,
+          12.30250072479248,
+          22.504985809326172
+        ]
+      },
+      "labelPosition": [
+        -96.8,
+        14.30250072479248,
+        -80.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "scripts/build_handan_photo_studies.py",
+      "overview": {
+        "url": "models/handan-study/56.glb",
+        "bytes": 57301616,
+        "revision": "e7ffc2ad6b24"
+      }
+    },
+    {
+      "url": "models/handan-study/61.glb",
+      "bytes": 15659636,
+      "revision": "bbf64528e88a",
+      "id": "61",
+      "name": "第二教学楼",
+      "position": [
+        14.036,
+        0,
+        -68.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -23.734378814697266,
+          0.21000000834465027,
+          -31.47100067138672
+        ],
+        "max": [
+          35.62753677368164,
+          11.282499313354492,
+          11.65999984741211
+        ]
+      },
+      "labelPosition": [
+        14.036,
+        13.282499313354492,
+        -68.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "scripts/build_handan_photo_studies.py",
+      "overview": {
+        "url": "models/handan-study/61.glb",
+        "bytes": 15659636,
+        "revision": "bbf64528e88a"
+      }
+    }
+  ],
+  "sharedAssets": [
+    {
+      "id": "02",
+      "name": "02 West academic blocks",
+      "url": "models/handan-study/shared-02.glb",
+      "revision": "5682647ad240",
+      "bytes": 14246356
+    },
+    {
+      "url": "models/handan-study/teaching3.glb",
+      "bytes": 88295780,
+      "revision": "85be41e3d08d",
+      "id": "photo-teaching3",
+      "name": "第三教学楼 · 实景模型",
+      "editableSource": "scripts/build_handan_photo_studies.py",
+      "source": "Multi-view field photographs; unified campus registration"
+    }
+  ],
+  "lodAssets": [
+    {
+      "id": "shared-02",
+      "name": "02 West academic blocks",
+      "sourceRevision": "5682647ad240",
+      "labelPosition": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -393.5249938964844,
+          0,
+          -327.92498779296875
+        ],
+        "max": [
+          285.92498779296875,
+          19.15404510498047,
+          -5.860000133514404
+        ]
+      },
+      "nearDistance": 100,
+      "mediumDistance": 340,
+      "tiers": [
+        {
+          "url": "models/handan-study/shared-02-far.glb",
+          "bytes": 1467480,
+          "revision": "5645fd58cb6f",
+          "triangles": 138806
+        },
+        {
+          "url": "models/handan-study/shared-02-medium.glb",
+          "bytes": 1467480,
+          "revision": "5645fd58cb6f",
+          "triangles": 138806
+        },
+        {
+          "url": "models/handan-study/shared-02-near.glb",
+          "bytes": 14246356,
+          "revision": "5682647ad240",
+          "triangles": 138806
+        }
+      ]
+    },
+    {
+      "id": "buildings-56",
+      "sourceId": "buildings-56",
+      "name": "理科图书馆",
+      "sourceRevision": "e7ffc2ad6b24",
+      "position": [
+        -96.8,
+        0,
+        -80.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -132.6830795288086,
+          0.06999999284744263,
+          -104.5549991607666
+        ],
+        "max": [
+          -60.9169204711914,
+          12.30250072479248,
+          -58.34500007629394
+        ]
+      },
+      "labelPosition": [
+        -96.8,
+        14.30250072479248,
+        -80.8
+      ],
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/buildings-56-far.glb",
+          "bytes": 2658540,
+          "revision": "101a1a36eca5",
+          "triangles": 93698
+        },
+        {
+          "url": "models/handan-study/buildings-56-medium.glb",
+          "bytes": 19092216,
+          "revision": "9b053ab9ce49",
+          "triangles": 93698
+        },
+        {
+          "url": "models/handan-study/buildings-56-near.glb",
+          "bytes": 29044468,
+          "revision": "9abefc0b2acf",
+          "triangles": 93698
+        }
+      ]
+    },
+    {
+      "id": "buildings-61",
+      "sourceId": "buildings-61",
+      "name": "第二教学楼",
+      "sourceRevision": "bbf64528e88a",
+      "position": [
+        14.036,
+        0,
+        -68.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -9.698378814697266,
+          0.21000000834465027,
+          -100.27100067138672
+        ],
+        "max": [
+          49.66353677368164,
+          11.282499313354492,
+          -57.14000015258789
+        ]
+      },
+      "labelPosition": [
+        14.036,
+        13.282499313354492,
+        -68.8
+      ],
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/buildings-61-far.glb",
+          "bytes": 1953168,
+          "revision": "50dd02739abe",
+          "triangles": 103044
+        },
+        {
+          "url": "models/handan-study/buildings-61-medium.glb",
+          "bytes": 5247812,
+          "revision": "9da2a9cb8ce5",
+          "triangles": 103044
+        },
+        {
+          "url": "models/handan-study/buildings-61-near.glb",
+          "bytes": 15659636,
+          "revision": "bbf64528e88a",
+          "triangles": 103044
+        }
+      ]
+    },
+    {
+      "id": "handan-teaching3-structure",
+      "sourceId": "shared-photo-teaching3",
+      "name": "第三教学楼 · 实景试作",
+      "sourceRevision": "85be41e3d08d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -15.569999694824219,
+          -0.3700000047683716,
+          -124.2699966430664
+        ],
+        "max": [
+          51.06999969482422,
+          14.40999984741211,
+          -57.630001068115234
+        ]
+      },
+      "labelPosition": null,
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/handan-teaching3-structure-far.glb",
+          "bytes": 3259724,
+          "revision": "9cc3e92fa6f8",
+          "triangles": 281160
+        },
+        {
+          "url": "models/handan-study/handan-teaching3-structure-medium.glb",
+          "bytes": 5406348,
+          "revision": "43ce450d92ab",
+          "triangles": 281160
+        },
+        {
+          "url": "models/handan-study/handan-teaching3-structure-near.glb",
+          "bytes": 13517764,
+          "revision": "8a4efd25151f",
+          "triangles": 281160
+        }
+      ]
+    },
+    {
+      "id": "handan-teaching3-surface",
+      "sourceId": "shared-photo-teaching3",
+      "name": "第三教学楼 · 实景试作",
+      "sourceRevision": "85be41e3d08d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -8.637001037597656,
+          0.3149999976158142,
+          -118
+        ],
+        "max": [
+          48.79600143432617,
+          0.8499163389205933,
+          -73.70000457763672
+        ]
+      },
+      "labelPosition": null,
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/handan-teaching3-surface-far.glb",
+          "bytes": 348204,
+          "revision": "e0fd5365b499",
+          "triangles": 7546
+        },
+        {
+          "url": "models/handan-study/handan-teaching3-surface-medium.glb",
+          "bytes": 3456436,
+          "revision": "acf939a8db30",
+          "triangles": 7546
+        },
+        {
+          "url": "models/handan-study/handan-teaching3-surface-near.glb",
+          "bytes": 4910028,
+          "revision": "b176e61a9880",
+          "triangles": 7546
+        }
+      ]
+    },
+    {
+      "id": "landscape-tree-handan-teaching3",
+      "sourceId": "shared-photo-teaching3",
+      "name": "第三教学楼 · 实景试作",
+      "sourceRevision": "85be41e3d08d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -16.33906364440918,
+          0.2163698375225067,
+          -124.15514373779297
+        ],
+        "max": [
+          51.0763053894043,
+          11.74597454071045,
+          -57.331336975097656
+        ]
+      },
+      "labelPosition": null,
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/landscape-tree-handan-teaching3-far.glb",
+          "bytes": 2979520,
+          "revision": "fb3eaa818695",
+          "triangles": 142699
+        },
+        {
+          "url": "models/handan-study/landscape-tree-handan-teaching3-medium.glb",
+          "bytes": 8538692,
+          "revision": "e6551df5c960",
+          "triangles": 372717
+        },
+        {
+          "url": "models/handan-study/landscape-tree-handan-teaching3-near.glb",
+          "bytes": 22079156,
+          "revision": "fbaf766da6f1",
+          "triangles": 937081
+        }
+      ]
+    },
+    {
+      "id": "landscape-tree-handan-library",
+      "sourceId": "buildings-56",
+      "name": "理科图书馆",
+      "sourceRevision": "e7ffc2ad6b24",
+      "position": [
+        -96.8,
+        0,
+        -80.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -132.96886520385743,
+          0.3306084871292114,
+          -104.54997520446777
+        ],
+        "max": [
+          -60.63655166625976,
+          8.73005485534668,
+          -58.295014190673825
+        ]
+      },
+      "labelPosition": [
+        -96.8,
+        14.30250072479248,
+        -80.8
+      ],
+      "nearDistance": 90,
+      "mediumDistance": 220,
+      "tiers": [
+        {
+          "url": "models/handan-study/landscape-tree-handan-library-far.glb",
+          "bytes": 1047864,
+          "revision": "83d9d18bca47",
+          "triangles": 31539
+        },
+        {
+          "url": "models/handan-study/landscape-tree-handan-library-medium.glb",
+          "bytes": 3938996,
+          "revision": "fac076d99b7f",
+          "triangles": 106490
+        },
+        {
+          "url": "models/handan-study/landscape-tree-handan-library-near.glb",
+          "bytes": 8952796,
+          "revision": "1bb488ae1445",
+          "triangles": 306375
+        }
+      ]
+    }
+  ],
+  "overviewBytes": 49842944,
+  "overviewTriangles": 2649056
+}

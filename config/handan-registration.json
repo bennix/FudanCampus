@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "revision": "road-fit-20261126",
+  "xScale": 0.79,
+  "anchorX": -8.4,
+  "mainRoadBounds": {
+    "east": [
+      53.2,
+      58.8
+    ],
+    "west": [
+      -23.6,
+      -18
+    ],
+    "southNorthing": [
+      50,
+      55.6
+    ]
+  },
+  "minimumEastMargin": 2.0,
+  "supersededRoads": [
+    {
+      "assetId": "shared-00",
+      "nodeName": "Pedestrian connection.026",
+      "reason": "Old straight courtyard connector is wholly covered by the detailed courtyard paving and crosses the photographed L wing; retain source asset but omit this redundant surface in rendering and collision."
+    }
+  ],
+  "limits": "Registration against the existing map-based road model, not a surveyed campus scale.",
+  "fitBasis": {
+    "previousEastEnvelope": 66.71649932861328,
+    "allowedEastEnvelope": 51.2,
+    "calculatedMaximumXScale": 0.79343420596941,
+    "chosenXScale": 0.79,
+    "method": "Round down the maximum common x scale; keep teaching2 west wall anchored and reserve 2 model units before the east main road."
+  }
+}

@@ -1,0 +1,879 @@
+{
+  "version": 1,
+  "coordinates": "Three.js Y-up; south +Z",
+  "shared": [
+    {
+      "id": "00",
+      "name": "00 Terrain and roads",
+      "url": "models/shared/00-surroundings-refined.glb",
+      "revision": "e63fdbfdf8c3",
+      "bytes": 3413476
+    },
+    {
+      "id": "01",
+      "name": "01 Historic courtyards",
+      "url": "models/shared/01-hanbing-v14-refined.glb",
+      "revision": "25bbd51f8d8e",
+      "bytes": 2438816
+    },
+    {
+      "id": "02",
+      "name": "02 West academic blocks",
+      "url": "models/shared/02-teaching4-photo.glb",
+      "revision": "0a37d6323683",
+      "bytes": 12587972
+    },
+    {
+      "id": "03",
+      "name": "03 North campus",
+      "url": "models/shared/03.glb",
+      "revision": "d537da09f067",
+      "bytes": 8794420
+    },
+    {
+      "id": "04",
+      "name": "04 East campus",
+      "url": "models/shared/04.glb",
+      "revision": "88235469b10d",
+      "bytes": 3978856
+    },
+    {
+      "id": "05",
+      "name": "05 Landscape",
+      "url": "models/shared/05-surroundings-refined.glb",
+      "revision": "68662116032b",
+      "bytes": 4302936
+    },
+    {
+      "id": "guanghua-landscape",
+      "name": "Guanghua branch-led spring cherry and corrected heart chair",
+      "url": "models/landscape/guanghua-spring-volume-v4.glb.parts.json",
+      "revision": "588b6b5b8370",
+      "bytes": 149252900,
+      "closeoutReport": "field-review/guanghua-spring-v1/volume-v4-integration.json"
+    },
+    {
+      "id": "58",
+      "name": "毛主席像",
+      "url": "models/shared/58.glb",
+      "bytes": 8947332,
+      "revision": "8f49e6afda91",
+      "sourceModel": "https://sketchfab.com/3d-models/ef18c25e1e094cf99e2b377ad7377d05",
+      "author": "1821427398",
+      "license": "CC BY 4.0"
+    },
+    {
+      "url": "models/photo/xiyuan.glb",
+      "bytes": 95885680,
+      "revision": "3947464eea00",
+      "id": "photo-xiyuan",
+      "name": "曦园 · 实景模型",
+      "source": "User field photographs; approximate map registration",
+      "editableSource": "field-review/xiyuan-photo-v1/xiyuan.blend"
+    },
+    {
+      "url": "models/photo/yeyaozhen.glb",
+      "bytes": 15505732,
+      "revision": "9629e3d5344a",
+      "id": "photo-yeyaozhen",
+      "name": "叶耀珍楼 · 实景模型",
+      "source": "User field photographs; approximate map registration",
+      "editableSource": "field-review/yeyaozhen-photo-v1/yeyaozhen.blend"
+    },
+    {
+      "url": "models/photo/teaching3.glb",
+      "bytes": 16023248,
+      "revision": "25507c2f7f1e",
+      "id": "photo-teaching3",
+      "name": "第三教学楼 · 实景模型",
+      "source": "User field photographs; approximate map registration",
+      "editableSource": "field-review/teaching3-photo-v1/teaching3.blend"
+    },
+    {
+      "id": "claimed-46-51-landscape",
+      "name": "46/51 实拍景观与道路",
+      "url": "map-review/runtime/landscape-near.glb",
+      "bytes": 39089964,
+      "revision": "a48c22ab61fd",
+      "position": [
+        -167.2,
+        0.5,
+        -116
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -84.4800033569336,
+          -0.20000000298023224,
+          -51.36000061035156
+        ],
+        "max": [
+          93.12000274658203,
+          13.441183090209961,
+          82.08000183105469
+        ]
+      }
+    },
+    {
+      "id": "surroundings-guanghua-wne",
+      "name": "光华楼西·北·东侧周边景观",
+      "url": "models/landscape/surroundings-guanghua-wne.glb",
+      "revision": "5ca7bac4ef7b",
+      "bytes": 1181540,
+      "editableSource": "field-review/building-refinement/surroundings/surroundings-guanghua-wne.blend"
+    },
+    {
+      "id": "surroundings-xianghui-zibin",
+      "name": "相辉堂与子彬院周边景观",
+      "url": "models/landscape/surroundings-xianghui-zibin.glb",
+      "revision": "f4f404ea3d32",
+      "bytes": 1562348,
+      "editableSource": "field-review/building-refinement/surroundings/surroundings-xianghui-zibin.blend"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "3",
+      "name": "北区体育馆",
+      "url": "models/buildings/3.glb",
+      "revision": "e3cce82d50b8",
+      "bytes": 60580,
+      "overview": {
+        "url": "models/overview/3.glb",
+        "revision": "60963d53e0bf",
+        "bytes": 16468
+      },
+      "position": [
+        -460.8,
+        0,
+        -509.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -20.08000488281249,
+          0,
+          -34.07999267578123
+        ],
+        "max": [
+          20.079998779296886,
+          15.149999618530273,
+          24.300012207031273
+        ]
+      },
+      "labelPosition": [
+        -460.8,
+        11.5,
+        -509.6
+      ],
+      "loadDistance": 240
+    },
+    {
+      "id": "5",
+      "name": "北区食堂",
+      "url": "models/buildings/5.glb",
+      "revision": "799648b03a15",
+      "bytes": 118684,
+      "overview": {
+        "url": "models/overview/5.glb",
+        "revision": "03df7518bb63",
+        "bytes": 22436
+      },
+      "position": [
+        -351.20000000000005,
+        0,
+        -514.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -24.90800170898433,
+          0.10000000149011612,
+          -18.800012207031273
+        ],
+        "max": [
+          24.908007812500045,
+          16.075000762939453,
+          27.880010986328102
+        ]
+      },
+      "labelPosition": [
+        -351.20000000000005,
+        11.5,
+        -514.4
+      ],
+      "loadDistance": 240
+    },
+    {
+      "id": "7",
+      "name": "仓库",
+      "url": "models/buildings/7.glb",
+      "revision": "832b487d4596",
+      "bytes": 23104,
+      "overview": {
+        "url": "models/overview/7.glb",
+        "revision": "d1fd65fcdedc",
+        "bytes": 7696
+      },
+      "position": [
+        -364.8,
+        0,
+        -272
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -12.400012207031239,
+          0,
+          -12.399993896484375
+        ],
+        "max": [
+          12.400006103515636,
+          11.729999542236328,
+          12.399993896484375
+        ]
+      },
+      "labelPosition": [
+        -364.8,
+        11.5,
+        -272
+      ],
+      "loadDistance": 240
+    },
+    {
+      "id": "14",
+      "name": "逸夫科技楼",
+      "url": "models/buildings/14.glb",
+      "revision": "0b6bffa0e4fa",
+      "bytes": 256728,
+      "overview": {
+        "url": "models/buildings/14.glb",
+        "revision": "0b6bffa0e4fa",
+        "bytes": 256728
+      },
+      "position": [
+        -208,
+        0,
+        -198.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -22.5,
+          0,
+          -10.299996948242182
+        ],
+        "max": [
+          24,
+          33.400001525878906,
+          11.150000000000006
+        ]
+      },
+      "labelPosition": [
+        -208,
+        37.5,
+        -198.4
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full"
+    },
+    {
+      "id": "16",
+      "name": "逸夫楼",
+      "url": "models/buildings/16.glb",
+      "revision": "31da9550a24f",
+      "bytes": 1963724,
+      "overview": {
+        "url": "models/buildings/16.glb",
+        "revision": "31da9550a24f",
+        "bytes": 1963724
+      },
+      "position": [
+        -120,
+        0,
+        -255.20000000000002
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -15.003005981445312,
+          0,
+          -11.000012207031233
+        ],
+        "max": [
+          16.199996948242188,
+          24.200000762939453,
+          12.200000000000017
+        ]
+      },
+      "labelPosition": [
+        -120,
+        24.5,
+        -255.20000000000002
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full"
+    },
+    {
+      "id": "17",
+      "name": "第四教学楼",
+      "url": "models/buildings/17.glb",
+      "bytes": 3969200,
+      "revision": "28e8ce4db2af",
+      "overview": {
+        "url": "models/buildings/17.glb",
+        "bytes": 3969200,
+        "revision": "28e8ce4db2af"
+      },
+      "overviewMode": "full",
+      "position": [
+        -154.4,
+        0,
+        -204
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -20.75,
+          0.1599999964237213,
+          -8.850000381469727
+        ],
+        "max": [
+          20.75,
+          21.130001068115234,
+          13.013772964477539
+        ]
+      },
+      "labelPosition": [
+        -154.4,
+        22,
+        -204
+      ],
+      "loadDistance": 240,
+      "source": "Eight user photographs; map footprint; dimensions inferred"
+    },
+    {
+      "id": "20",
+      "name": "恒隆物理楼",
+      "url": "models/buildings/20.glb",
+      "revision": "0c39e38a472a",
+      "bytes": 556192,
+      "overview": {
+        "url": "models/buildings/20.glb",
+        "revision": "0c39e38a472a",
+        "bytes": 556192
+      },
+      "position": [
+        -40,
+        0,
+        -202.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -46.400001525878906,
+          0,
+          -7.249993896484369
+        ],
+        "max": [
+          46.40000009536743,
+          20.299999237060547,
+          14.400000000000006
+        ]
+      },
+      "labelPosition": [
+        -40,
+        21.25,
+        -202.4
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full"
+    },
+    {
+      "id": "27",
+      "name": "光华楼",
+      "url": "models/buildings/27-refined.glb",
+      "revision": "67fe55387bcc",
+      "bytes": 12526784,
+      "overview": {
+        "url": "models/buildings/27-refined.glb",
+        "revision": "67fe55387bcc",
+        "bytes": 12526784
+      },
+      "position": [
+        131.20000000000002,
+        0,
+        -224.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -64.9000015258789,
+          0,
+          -15.789999961853027
+        ],
+        "max": [
+          65.4000015258789,
+          99.5999984741211,
+          20.04949951171875
+        ]
+      },
+      "labelPosition": [
+        131.20000000000002,
+        97.5,
+        -224.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "field-review/building-refinement/27-guanghua/refinement-v9/27-pbr-v9-merged.blend",
+      "facadeCorrection": {
+        "version": 9,
+        "source": "光华楼_面向正立面_全景.jpg + 光华楼_面向正立面_左立面.jpg + 27_ROOF-PLAN_fig4-east_fig5-west.gif",
+        "outerShellOnly": true,
+        "mergedMeshObjects": 6,
+        "refinementV9": "Widened outer 5F wings overlapping outermost column of 8F inner windows, inner 8F 1F dual pillar pairs + central passway + flanking solid walls + consolidated mesh buckets",
+        "userDirected": true
+      }
+    },
+    {
+      "id": "42",
+      "name": "寒冰馆（500号）",
+      "url": "models/buildings/42.glb",
+      "revision": "94ab3ba507e6",
+      "bytes": 22768852,
+      "overview": {
+        "url": "models/overview/42.glb",
+        "revision": "8d9f53a24348",
+        "bytes": 3306248
+      },
+      "position": [
+        -258.4,
+        0,
+        -176.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -19.65998802185061,
+          0,
+          -6.554002952575672
+        ],
+        "max": [
+          19.660000228881813,
+          12.957160949707031,
+          8.169981765747082
+        ]
+      },
+      "labelPosition": [
+        -258.4,
+        14.957160949707031,
+        -176.8
+      ],
+      "loadDistance": 240,
+      "source": "web/public/hanbing-final-v14/hanbing-only.glb",
+      "editableSource": "field-review/hanbing-2026-09-20/hanbing-side-swap-v14/FudanCampus-campus-hanbing-v14.blend",
+      "protected": true
+    },
+    {
+      "id": "55",
+      "name": "化学楼",
+      "url": "models/buildings/55.glb",
+      "revision": "95a895241e1c",
+      "bytes": 1007380,
+      "overview": {
+        "url": "models/buildings/55.glb",
+        "revision": "95a895241e1c",
+        "bytes": 1007380
+      },
+      "position": [
+        -97.60000000000001,
+        0,
+        -160.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -32.79999389648437,
+          0,
+          -16.399996948242176
+        ],
+        "max": [
+          38.80000076293946,
+          12.600000381469727,
+          16.719998168945324
+        ]
+      },
+      "labelPosition": [
+        -97.60000000000001,
+        21.25,
+        -160.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full"
+    },
+    {
+      "id": "56",
+      "name": "理科图书馆",
+      "url": "models/buildings/56.glb",
+      "revision": "966a98308aa5",
+      "bytes": 27602000,
+      "overview": {
+        "url": "models/buildings/56.glb",
+        "revision": "966a98308aa5",
+        "bytes": 27602000
+      },
+      "position": [
+        -96.80000000000001,
+        0,
+        -80.80000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -32.0000030517578,
+          0,
+          -19.649996948242176
+        ],
+        "max": [
+          31.9999969482422,
+          11.34000015258789,
+          -3.2820846557617074
+        ]
+      },
+      "labelPosition": [
+        -96.80000000000001,
+        21.25,
+        -80.80000000000001
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full"
+    },
+    {
+      "id": "65",
+      "name": "复旦正门",
+      "url": "models/buildings/65.glb",
+      "revision": "36581b572da4",
+      "bytes": 2467960,
+      "overview": {
+        "url": "models/buildings/65.glb",
+        "revision": "36581b572da4",
+        "bytes": 2467960
+      },
+      "position": [
+        -40,
+        0,
+        -6.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -19.025001525878906,
+          0,
+          -2.9900003433227536
+        ],
+        "max": [
+          19.024999618530273,
+          8.369999885559082,
+          4.7999999761581424
+        ]
+      },
+      "labelPosition": [
+        -40,
+        10,
+        -2.4000000000000004
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full"
+    },
+    {
+      "id": "46",
+      "name": "第一教学楼",
+      "url": "map-review/components/46.glb",
+      "bytes": 2999984,
+      "revision": "d91ed6424afb",
+      "position": [
+        -167.2,
+        0.5,
+        -116
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -25.716190338134766,
+          -2.3841858265427618e-08,
+          -30.033784866333008
+        ],
+        "max": [
+          28.117183685302734,
+          11.15999984741211,
+          12.75475788116455
+        ]
+      },
+      "labelPosition": [
+        -167.2,
+        14.75,
+        -116
+      ],
+      "overview": {
+        "url": "map-review/components/46.glb",
+        "bytes": 2999984,
+        "revision": "d91ed6424afb"
+      },
+      "overviewMode": "full",
+      "loadDistance": 240
+    },
+    {
+      "id": "51",
+      "name": "综合办公楼",
+      "url": "map-review/components/51.glb",
+      "bytes": 2531048,
+      "revision": "41b952620adc",
+      "position": [
+        -167.2,
+        0.5,
+        -116
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -23.225475311279297,
+          -9.536743306171047e-08,
+          20.934595108032227
+        ],
+        "max": [
+          24.202518463134766,
+          20.69999885559082,
+          67.38618469238281
+        ]
+      },
+      "labelPosition": [
+        -165.6,
+        24,
+        -65.6
+      ],
+      "overview": {
+        "url": "map-review/components/51.glb",
+        "bytes": 2531048,
+        "revision": "41b952620adc"
+      },
+      "overviewMode": "full",
+      "loadDistance": 240
+    },
+    {
+      "id": "29",
+      "name": "相辉堂",
+      "url": "models/buildings/29.glb",
+      "revision": "696df350f8a6",
+      "bytes": 7570248,
+      "overview": {
+        "url": "models/buildings/29.glb",
+        "revision": "696df350f8a6",
+        "bytes": 7570248
+      },
+      "position": [
+        -308.8,
+        0,
+        -176.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -14.109999656677246,
+          0,
+          -37.619998931884766
+        ],
+        "max": [
+          13.380000114440918,
+          7.340000152587891,
+          8.312000274658203
+        ]
+      },
+      "labelPosition": [
+        -308.8,
+        9.2,
+        -176.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "field-review/building-refinement/29-xianghui/29-campus-fit-v31-merged.blend",
+      "registrationCorrection": {
+        "horizontalScale": [
+          0.5,
+          0.5
+        ],
+        "verticalScale": 0.5,
+        "isotropic": true,
+        "counterclockwiseRotationFromV26Degrees": 90,
+        "totalBlenderRotationDegrees": 0,
+        "stairsFace": "south",
+        "userDirected": true
+      },
+      "refinementV28": {
+        "version": 28,
+        "mergedMeshObjects": 3,
+        "pbrUpgrade": "Separated lime plaster, concrete fins, and 1024px ceramic panel textures; darkened tile roof; added auditorium HVAC & planted terrace"
+      },
+      "refinementV29": {
+        "version": 29,
+        "mergedMeshObjects": 3,
+        "pbrUpgrade": "Restored 0.50 Z isotropic CAD proportions, asymmetric East portal & West 1F-only wall, South ∧-gable + 4 hui vents + pilasters + red fascia, open North concrete fin colonnade & East canopy"
+      },
+      "refinementV30": {
+        "version": 30,
+        "mergedMeshObjects": 3,
+        "geometryBase": "South Hall genuine recessed reveals + 8 vertical pilaster grooves & downpipes + zigzag stairs (inner->outer lower, bastion w/ 4 pierced 回 screens, outer->inner upper, 2F balcony coping) + flat-crested 相辉堂 spine + E/W sunken Dutch-gablet roofs (歇山)",
+        "pbrUpgrade": "5-col 9-row Art-Deco strip muntins + tripartite 2F doors, East portal 3D sign + fluted twin corner stacks, West 5x1F+2x2F facade + splitline + trench + AC fence, full-height 19-rib skylit Glass Link, two-tone ceramic/anodized-aluminum Stage Tower + alternating concrete fins + NE wing + 8 HVAC & L-green roofs"
+      },
+      "refinementV31": {
+        "version": 31,
+        "mergedMeshObjects": 1,
+        "geometryBase": "South Hall symmetric roof (raised sunken Dutch-gablet on both West & East) + zigzag stairs + 2F balcony coping + flat-crested 相辉堂 spine + Stage Tower + NE wing",
+        "pbrUpgrade": "Symmetric 9-slat West & East gablet crimson louvers + bargeboards + existing Art-Deco strips, East portal, West 5x1F+2x2F facade, Glass Link & Stage fins + single consolidated mesh"
+      }
+    },
+    {
+      "id": "43",
+      "name": "子彬院",
+      "url": "models/buildings/43.glb",
+      "revision": "9160753d6db7",
+      "bytes": 7375668,
+      "overview": {
+        "url": "models/buildings/43.glb",
+        "revision": "9160753d6db7",
+        "bytes": 7375668
+      },
+      "position": [
+        -255.2,
+        0,
+        -144.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -21.58205795288086,
+          -0.32093337178230286,
+          -19.850000381469727
+        ],
+        "max": [
+          21.58205795288086,
+          16.049999237060547,
+          15.479999542236328
+        ]
+      },
+      "labelPosition": [
+        -255.2,
+        17.2,
+        -144.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "field-review/building-refinement/43-zibin/refinement-v17/43-geometry-v17-merged.blend",
+      "refinementV14": {
+        "version": 14,
+        "mergedMeshObjects": 5,
+        "geometryBase": "v13-E multi-wing OSM footprint + straight front roof + side openings",
+        "pbrUpgrade": "Weathered grey stone porch, cool slate-grey window joinery, PBR brownish-red front & wing eaves"
+      },
+      "refinementV15": {
+        "version": 15,
+        "mergedMeshObjects": 5,
+        "geometryBase": "Interlocking Beaux-Arts front slate roof + flush central pediment + flanking 3F hip dormers + bell-scroll end dormers + OSM/satellite rear courtyard compound",
+        "pbrUpgrade": "12-flute Ionic porch columns, curved entablature dentils, outer side & courtyard triangular dormers, painted downspouts & 5-point star hoppers"
+      },
+      "refinementV16": {
+        "version": 16,
+        "mergedMeshObjects": 5,
+        "geometryBase": "Front triangle+notched backing trapezoid slate roof + sunken 3F loggia & aligned 2F + flanking inner-side attics + End Pavilion T/L hip ridges + blind/windowed courtyard openings + cruciform North Hall + projecting limestone rectangular North portico",
+        "pbrUpgrade": "Unburied bell-scroll/outer/back-of-front dormers, mitered chevron pediments, unburied 3-bay North Gallery courtyard attic frames, sunlit limestone North portico + fluted columns + star downspouts"
+      },
+      "refinementV17": {
+        "version": 17,
+        "mergedMeshObjects": 1,
+        "geometryBase": "Widened 2-set dual-window front End Pavilions aligned flush with 1F-2F Central Bay (Y=-11.00) + symmetric 44.9deg opening-side roofs + matching Recessed Wings + widened front backing trapezoid + unburied attics + projecting limestone North portico",
+        "pbrUpgrade": "Alpha-cutout procedural creeping ivy (爬山虎) across North back facade & NE/NW return walls + single consolidated mesh"
+      }
+    }
+  ]
+}
