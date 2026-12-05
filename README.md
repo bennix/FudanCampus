@@ -208,3 +208,11 @@ cd web && npm run test:lod && npm run build:pages
 矮冬青与灌木进一步分成 15 个局部组，近景保留原始完整叶片，独立使用省电 8 组 / 桌面 16 组细节名额，避免整片景观预算导致近景绿篱稀疏。
 
 校园其余树木的 2,690 个多面体树冠簇改为带透明叶形的多层树冠，按 48 个局部区域加载三档叶片密度；原树位与树干保留。矮冬青叶片扩大覆盖面积，中近景增加内层填充，避免稀疏透空。
+
+## Notice for users in the European Union (EU)
+
+The maintainer offers this community release free of charge for education, research and personal experimentation. This describes the maintainer’s non-commercial distribution. Your rights to use, modify and redistribute the software are governed by the applicable licenses.
+
+Back up important files before running experimental workflows. Use copies of your data and review any permissions you grant. Where a feature runs commands, automates a browser or modifies a system, test it in an isolated environment first. Verify AI-generated output before acting on it. If you enable an external service, review which files, prompts or other data it receives.
+
+The software and any pre-built binaries are provided “as is” to the extent permitted by applicable law. Your mandatory rights under EU law remain unaffected.
