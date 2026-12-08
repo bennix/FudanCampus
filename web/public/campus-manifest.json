@@ -19,9 +19,9 @@
     {
       "id": "02",
       "name": "02 West academic blocks",
-      "url": "models/shared/02-teaching4-photo.glb",
-      "revision": "0a37d6323683",
-      "bytes": 12587972
+      "url": "models/handan-study/shared-02.glb",
+      "revision": "5682647ad240",
+      "bytes": 14246356
     },
     {
       "id": "03",
@@ -81,13 +81,13 @@
       "editableSource": "field-review/yeyaozhen-photo-v1/yeyaozhen.blend"
     },
     {
-      "url": "models/photo/teaching3.glb",
-      "bytes": 16023248,
-      "revision": "25507c2f7f1e",
+      "url": "models/handan-study/teaching3.glb",
+      "bytes": 88295780,
+      "revision": "85be41e3d08d",
       "id": "photo-teaching3",
       "name": "第三教学楼 · 实景模型",
-      "source": "User field photographs; approximate map registration",
-      "editableSource": "field-review/teaching3-photo-v1/teaching3.blend"
+      "editableSource": "scripts/build_handan_photo_studies.py",
+      "source": "Multi-view field photographs; unified campus registration"
     },
     {
       "id": "claimed-46-51-landscape",
@@ -566,48 +566,6 @@
       "overviewMode": "full"
     },
     {
-      "id": "56",
-      "name": "理科图书馆",
-      "url": "models/buildings/56.glb",
-      "revision": "966a98308aa5",
-      "bytes": 27602000,
-      "overview": {
-        "url": "models/buildings/56.glb",
-        "revision": "966a98308aa5",
-        "bytes": 27602000
-      },
-      "position": [
-        -96.80000000000001,
-        0,
-        -80.80000000000001
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "orientationBaked": true,
-      "bounds": {
-        "min": [
-          -32.0000030517578,
-          0,
-          -19.649996948242176
-        ],
-        "max": [
-          31.9999969482422,
-          11.34000015258789,
-          -3.2820846557617074
-        ]
-      },
-      "labelPosition": [
-        -96.80000000000001,
-        21.25,
-        -80.80000000000001
-      ],
-      "loadDistance": 240,
-      "overviewMode": "full"
-    },
-    {
       "id": "65",
       "name": "复旦正门",
       "url": "models/buildings/65.glb",
@@ -874,6 +832,97 @@
         "geometryBase": "Widened 2-set dual-window front End Pavilions aligned flush with 1F-2F Central Bay (Y=-11.00) + symmetric 44.9deg opening-side roofs + matching Recessed Wings + widened front backing trapezoid + unburied attics + projecting limestone North portico",
         "pbrUpgrade": "Alpha-cutout procedural creeping ivy (爬山虎) across North back facade & NE/NW return walls + single consolidated mesh"
       }
+    },
+    {
+      "url": "models/handan-study/56.glb",
+      "bytes": 57301616,
+      "revision": "e7ffc2ad6b24",
+      "id": "56",
+      "name": "理科图书馆",
+      "position": [
+        -96.8,
+        0,
+        -80.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -36.16886520385742,
+          0.06999999284744263,
+          -23.7549991607666
+        ],
+        "max": [
+          36.163448333740234,
+          12.30250072479248,
+          22.504985809326172
+        ]
+      },
+      "labelPosition": [
+        -96.8,
+        14.30250072479248,
+        -80.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "scripts/build_handan_photo_studies.py",
+      "overview": {
+        "url": "models/handan-study/56.glb",
+        "bytes": 57301616,
+        "revision": "e7ffc2ad6b24"
+      }
+    },
+    {
+      "url": "models/handan-study/61.glb",
+      "bytes": 15659636,
+      "revision": "bbf64528e88a",
+      "id": "61",
+      "name": "第二教学楼",
+      "position": [
+        14.036,
+        0,
+        -68.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "orientationBaked": true,
+      "bounds": {
+        "min": [
+          -23.734378814697266,
+          0.21000000834465027,
+          -31.47100067138672
+        ],
+        "max": [
+          35.62753677368164,
+          11.282499313354492,
+          11.65999984741211
+        ]
+      },
+      "labelPosition": [
+        14.036,
+        13.282499313354492,
+        -68.8
+      ],
+      "loadDistance": 240,
+      "overviewMode": "full",
+      "editableSource": "scripts/build_handan_photo_studies.py",
+      "overview": {
+        "url": "models/handan-study/61.glb",
+        "bytes": 15659636,
+        "revision": "bbf64528e88a"
+      }
     }
-  ]
+  ],
+  "handanPhotoIntegration": {
+    "version": 1,
+    "baselineManifest": "field-review/handan-campus-integration/campus-manifest-before.json",
+    "report": "field-review/handan-campus-integration/integration.json"
+  }
 }

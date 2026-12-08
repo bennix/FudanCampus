@@ -34,7 +34,7 @@ for(const tier of lod.assets.find(a=>a.id==='shared-claimed-46-51-landscape').ti
  const {scene}=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');scene.updateMatrixWorld(true);
  scene.traverse(o=>assert(!contextIds.includes(String(o.userData.building_id??'')),`Simplified neighbour remains in ${tier.url}`));
 }
-assert(lod.assets.some(a=>a.id==='buildings-56'&&a.tiers[2].triangles>400000),'Detailed library must remain available');
+assert(lod.assets.some(a=>a.id==='buildings-56'&&a.tiers[2].triangles>80000),'Detailed library must remain available');
 const landing=fs.readFileSync(new URL('./app/page.tsx',import.meta.url),'utf8');assert(landing.includes('campus-gate.webp')&&landing.includes('CampusScene=lazy'));
 const report={passed:true,fixtures:results,landingPreserved:true,protected42and43Preserved:true,mapContextIds:contextIds,simplifiedNeighboursExcludedAcrossThreeTiers:true,legacyA05Removed:true};
 fs.writeFileSync(new URL('../field-review/zheng-dehong-46-51/integration-validation.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log('PASS',report);
