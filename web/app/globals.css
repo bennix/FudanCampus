@@ -25,11 +25,11 @@
 .walk-route{display:block;padding:5px;font-size:13px;color:#29483b;font-variant-numeric:tabular-nums}
 .campus-entry{isolation:isolate;overflow:auto;display:flex;align-items:flex-end;background:#183027;color:#fff}
 .entry-photo,.campus-entry::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center}
-.campus-entry::after{content:"";z-index:-1;background:linear-gradient(0deg,rgba(8,27,21,.94),rgba(8,27,21,.62) 30%,transparent 78%)}
-.entry-content{padding:clamp(26px,7vw,110px);max-width:700px}.entry-campus{font-weight:600;letter-spacing:.16em}
-.entry-content h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(3.6rem,8vw,7rem);line-height:1.13;margin:16px 0;font-weight:600;letter-spacing:.04em}
+.campus-entry::after{content:"";z-index:-1;background:linear-gradient(0deg,rgba(8,27,21,.94),rgba(8,27,21,.62) 30%,transparent 78%),linear-gradient(90deg,rgba(8,27,21,.72),rgba(8,27,21,.28) 52%,transparent 75%)}
+.entry-content{padding:clamp(26px,7vw,110px);max-width:860px}.entry-campus{font-weight:600;letter-spacing:.16em}
+.entry-content h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(3rem,2rem + 5vw,6.5rem);line-height:1.13;margin:16px 0;font-weight:600;letter-spacing:.04em}
 .entry-content p{max-width:29em;line-height:1.85;margin:0;color:#f4f3e9}
-.entry-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.entry-links a{color:#fff;text-decoration:none;border:1px solid #ffffffac;border-radius:4px;padding:13px 20px;font-weight:600}.entry-links a:first-child{background:#faf7e9;color:#203a2e;border-color:#faf7e9}.entry-links span{margin-left:9px}.entry-links a:hover,.entry-links a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.entry-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.entry-links a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;border:1px solid #ffffffac;border-radius:4px;padding:13px 20px;font-weight:600}.entry-links a:first-child{background:#faf7e9;color:#203a2e;border-color:#faf7e9}.entry-links span{margin-left:9px}.entry-links a:hover,.entry-links a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 /* Optional immersive browser entry, alongside the existing desktop tour. */
 .xr-entry{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);z-index:35;background:#f6f7ed;border:1px solid #bdcabc;border-radius:6px;padding:9px 14px;color:#29483b}.xr-entry:disabled{opacity:.6}
@@ -60,3 +60,8 @@
 .perf-grid em{display:block;font-style:normal;font-size:10px;color:#9db4a7}
 .perf-grid b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
 @media(max-width:700px){.perf-hud{right:14px;top:76px;width:225px}.vr-panel{bottom:52px;padding:8px 10px}}
+
+.campus-entry{min-height:100dvh}.entry-content{padding-bottom:max(clamp(26px,7vw,110px),env(safe-area-inset-bottom));padding-left:max(clamp(26px,7vw,110px),env(safe-area-inset-left))}
+.entry-stops{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:20px 0 0;font-size:13px;color:#e7e2c8;counter-reset:stop}
+.entry-stops li{counter-increment:stop}.entry-stops li::before{content:"0" counter(stop) " ";color:#d4a34a;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.entry-links a{flex:1 1 calc(50% - 6px);justify-content:center;padding:12px 14px}.entry-links a:first-child{flex-basis:100%}}

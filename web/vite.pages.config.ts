@@ -51,5 +51,5 @@ export default defineConfig({
     },
     react(),
   ],
-  build: { outDir: 'dist-pages' },
+  build: { outDir: 'dist-pages', rollupOptions: { input: { main: path.resolve('index.html'), cinematic: path.resolve('cinematic/index.html') } } },
 });

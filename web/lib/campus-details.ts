@@ -132,6 +132,9 @@ export function detailSurface(m: THREE.MeshStandardMaterial) {
       vec2 edge=.5-abs(fract(course)-.5);
       vec2 seam=smoothstep(vec2(.018,.048),vec2(.055,.12)+fwidth(course)*.5,edge);
       float nearFade=1.-smoothstep(.1,.6,length(fwidth(course)));
+      vec2 unit=floor(course);
+      float fired=fract(sin(dot(mod(unit,197.),vec2(74.7,93.1)))*15973.31);
+      diffuseColor.rgb*=1.+(fired-.5)*.24*(1.-smoothstep(.35,1.2,length(fwidth(course))));
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.39,.34,.29),.43*(1.-min(seam.x,seam.y))*nearFade);`
           : ''
       }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>复旦大学 · 邯郸校区 ｜ 三维漫游</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="world" aria-label="邯郸校区三维场景"></main>
+  <div id="hud">
+    <header>
+      <a class="brand" href="../" title="返回首页"><svg viewBox="0 0 54 42" aria-hidden="true"><path d="M1 39h52M4 36V17h3V8h4V5h9v31m14 0V5h9v3h4v9h3v19M7 17v19m4-28v28m4-28v28m24-28v28m4-28v28m4-19v19M20 17h14M20 21h14M20 36v-6a7 7 0 0 1 14 0v6M23 17V9h8v8M27 9V1"/></svg><div>复旦大学<small>FUDAN UNIVERSITY</small></div></a>
+      <div class="tools">
+        <button id="light" aria-label="切换日照" title="切换日照"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg><span>斜阳</span></button>
+        <button id="hide" title="隐藏界面 (H)" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        <button id="full" title="全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+      </div>
+    </header>
+    <div class="pad" aria-label="步行方向"><button data-key="KeyW" aria-label="前进">↑</button><button data-key="KeyA" aria-label="向左">←</button><button data-key="KeyS" aria-label="后退">↓</button><button data-key="KeyD" aria-label="向右">→</button></div>
+    <footer>
+      <div class="chapter"><div class="overline">邯郸校区 <i></i> <span id="counter"></span></div>
+        <h1 id="place" aria-live="polite"></h1>
+        <nav aria-label="场景选择"><button id="prev" aria-label="上一景">←</button><div id="stops"></div><button id="next" aria-label="下一景">→</button></nav>
+      </div>
+      <div class="modes">
+        <div id="hint"></div>
+        <div class="choices" role="group" aria-label="摄影机模式">
+          <button data-mode="tour"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>巡游</button>
+          <button data-mode="orbit"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2"/></svg>自由</button>
+          <button data-mode="walk"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 14 2-5 5-1 3 5 4 1M13 8l-2 7 5 3 1 4m-6-7-3 5-4 1"/></svg>步行</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <button id="restore" aria-label="显示界面">◉</button>
+  <div id="loading" role="status">正在构建三维校园</div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
