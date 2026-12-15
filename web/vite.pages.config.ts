@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
-import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import path from 'node:path';
 
 const base = '/FudanCampus/';
@@ -53,6 +54,30 @@ export default defineConfig({
               if (packed.length < threshold) fs.writeFileSync(target + '.bin', packed);
             }
             if (sizes.get(target)! < threshold) file.packedBytes = sizes.get(target);
+          }
+        }
+        // Nearby vegetation tiles are often only a few KB. Keep individual GLBs
+        // for fallback, but pay the round-trip cost once per far-view cluster.
+        type Tile = {id:string;bounds:{min:number[]};tiers:{url:string;bytes:number;bundle?:unknown}[]};
+        const tiles:Tile[] = lod.assets.filter((a:Tile)=>/^(campus-tree|landscape-tree|landscape-shrub)-/.test(a.id));
+        const row = (a:Tile)=>Math.floor(a.bounds.min[2]/100);
+        tiles.sort((a,b)=>row(a)-row(b)||a.bounds.min[0]-b.bounds.min[0]);
+        while (tiles.length) {
+          const group = [];
+          let length = 0;
+          do {
+            const file = tiles.shift()!.tiers[0];
+            group.push({file, offset:length, data:fs.readFileSync(path.join(out,file.url))});
+            length += file.bytes;
+          } while (tiles.length && length + tiles[0].tiers[0].bytes <= 1200000);
+          const packed = gzipSync(Buffer.concat(group.map(part=>part.data)));
+          const hash = createHash('sha256').update(packed).digest('hex').slice(0,12);
+          const url = 'models/foliage-' + hash + '.bin';
+          fs.writeFileSync(path.join(out,url),packed);
+          const decoded = gunzipSync(packed);
+          for (const {file,offset,data} of group) {
+            if (!decoded.subarray(offset,offset+file.bytes).equals(data)) throw Error('Incorrect vegetation offset: '+file.url);
+            file.bundle = {url,offset,length};
           }
         }
         fs.writeFileSync(path.join(out, 'campus-lod.json'), JSON.stringify(lod));

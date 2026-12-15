@@ -139,3 +139,33 @@ test('missing compressed files fall back to the original GLB',async t=>{
  assert.deepEqual(requests,['/FudanCampus/models/test.glb.bin','/FudanCampus/models/test.glb']);
  disposeGroup(model);lod.dispose();
 });
+
+test('vegetation tiles share one download and decode their own byte ranges',async t=>{
+ const {gzipSync}=await import('node:zlib');
+ const requests=[],seen=[];
+ const lod=new CampusLod(new THREE.Group(),'https://example.test/FudanCampus/',false,()=>{},()=>{});
+ t.mock.method(globalThis,'fetch',async url=>{
+  requests.push(url.pathname);
+  return new Response(gzipSync(new Uint8Array([1,2,3,4,5])));
+ });
+ lod.loader.parseAsync=async data=>{seen.push([...new Uint8Array(data)]);return {scene:group()};};
+ const tile=(offset,bytes)=>({...asset,tiers:[{url:'tile.glb',bytes,revision:'1',bundle:{url:'trees.bin',offset,length:5}}]});
+ const groups=await Promise.all([tile(0,2),tile(2,3)].map(a=>lod.load(a,0,new AbortController().signal)));
+ assert.deepEqual(requests,['/FudanCampus/trees.bin']);
+ assert.deepEqual(seen,[[1,2],[3,4,5]]);
+ groups.forEach(disposeGroup);lod.dispose();
+});
+
+test('a damaged vegetation bundle falls back to a single model',async t=>{
+ const lod=new CampusLod(new THREE.Group(),'https://example.test/',true,()=>{},()=>{});
+ const urls=[];
+ t.mock.method(globalThis,'fetch',async url=>{
+  urls.push(url.pathname);
+  return new Response(new Uint8Array([8,9]));
+ });
+ lod.loader.parseAsync=async data=>{assert.deepEqual([...new Uint8Array(data)],[8,9]);return {scene:group()};};
+ const file={url:'tree.glb',bytes:2,revision:'1',bundle:{url:'trees.bin',offset:0,length:10}};
+ const model=await lod.load({...asset,tiers:[file]},0,new AbortController().signal);
+ assert.deepEqual(urls,['/trees.bin','/tree.glb']);
+ disposeGroup(model);lod.dispose();
+});

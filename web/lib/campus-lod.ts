@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {allocateTiers,type Tier} from './lod-policy';
-export type LodAsset={id:string;name:string;labelPosition?:[number,number,number];position:[number,number,number];rotation:[number,number,number];bounds:{min:[number,number,number];max:[number,number,number]};nearDistance:number;mediumDistance:number;tiers:{url:string;revision:string;bytes:number;packedBytes?:number;triangles:number}[]};
+export type LodAsset={id:string;name:string;labelPosition?:[number,number,number];position:[number,number,number];rotation:[number,number,number];bounds:{min:[number,number,number];max:[number,number,number]};nearDistance:number;mediumDistance:number;tiers:{url:string;revision:string;bytes:number;packedBytes?:number;bundle?:{url:string;offset:number;length:number};triangles:number}[]};
 export type LodManifest={version:number;assets:LodAsset[]};
 // A preset may look at a landmark from far outside its bounding box.
 const landmarks:Record<string,string>={
@@ -15,6 +15,7 @@ export function viewAssets(key:string):string[]{
  if(building){
   const ids=['buildings-'+building];
   if(['chemistry','library'].includes(key))ids.push('shared-landscape-front-science');
+  if(key==='gym')ids.push('shared-03-north3','shared-03');
   if(stem==='xianghui')ids.push('shared-landscape-front-xianghui');
   if(stem==='guanghua')ids.push('shared-guanghua-landscape');
   return ids;
@@ -50,6 +51,14 @@ export class CampusLod {
  private active=0;
  private camPos=new THREE.Vector3();
  private slowUntil=0;
+ private bundles=new Map<string,Promise<ArrayBuffer|undefined>>();
+ private bundleAbort=new AbortController();
+ private async inflate(url:URL,signal:AbortSignal,length:number){
+  const response=await fetch(url,{signal});
+  if(!response.ok||!response.body)return;
+  const data=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  if(data.byteLength===length)return data;
+ }
  private constrained(){
   const connection=(globalThis.navigator as Navigator & {connection?:{effectiveType?:string;saveData?:boolean}})?.connection;
   return connection?.saveData||['slow-2g','2g','3g'].includes(connection?.effectiveType??'')||performance.now()<this.slowUntil;
@@ -63,26 +72,42 @@ export class CampusLod {
  private async load(asset:LodAsset,tier:Tier,signal:AbortSignal){
   const file=asset.tiers[tier];const url=new URL(file.url,this.base);url.searchParams.set('v',file.revision);
   const started=performance.now();
+  let transferUrl=url;
   let data:ArrayBuffer|undefined;
-  if(file.packedBytes&&typeof DecompressionStream==='function'){
-   const packed=new URL(url);packed.pathname+='.bin';
-   try{
-    const response=await fetch(packed,{signal});
-    if(response.ok&&response.body){
-     const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-     if(bytes.byteLength===file.bytes)data=bytes;
+  if(typeof DecompressionStream==='function'){
+   const bundle=file.bundle;
+   if(bundle){
+    // Only far tiles are bundled. Their requests live until scene disposal,
+    // independently of individual detail upgrades and camera switches.
+    let pending=this.bundles.get(bundle.url);
+    if(!pending){
+     pending=this.inflate(new URL(bundle.url,this.base),this.bundleAbort.signal,bundle.length).catch(()=>undefined);
+     this.bundles.set(bundle.url,pending);
     }
-   }catch(error){if(signal.aborted)throw error;}
+    const bytes=await pending;
+    data=bytes?.slice(bundle.offset,bundle.offset+file.bytes);
+    if(signal.aborted)throw new DOMException('Aborted','AbortError');
+   }
+   if(!data&&file.packedBytes){
+    const packed=new URL(url);packed.pathname+='.bin';
+    try{data=await this.inflate(packed,signal,file.bytes);if(data)transferUrl=packed;}
+    catch(error){if(signal.aborted)throw error;}
+   }
   }
-  const transferred=data?file.packedBytes!:file.bytes;
+  const transferred=transferUrl===url?file.bytes:file.packedBytes!;
   if(!data){
    const response=await fetch(url,{signal});
    if(!response.ok)throw Error(`${asset.name}: ${response.status}`);
    data=await response.arrayBuffer();
   }
   if(signal.aborted)throw new DOMException('Aborted','AbortError');
-  const elapsed=performance.now()-started;
-  if(transferred>=32768&&elapsed>1500&&transferred*this.active/elapsed<180)this.slowUntil=performance.now()+30000;
+  // A delayed first byte on small files is latency, not a bandwidth estimate.
+  if(!file.bundle&&transferred>=256*1024){
+   const records=performance.getEntriesByName(transferUrl.href,'resource');
+   const resource=records[records.length-1] as PerformanceResourceTiming|undefined;
+   const elapsed=resource?.responseStart?resource.responseEnd-resource.responseStart:performance.now()-started;
+   if(elapsed>1500&&transferred*this.active/elapsed<180)this.slowUntil=performance.now()+30000;
+  }
   const gltf=await this.loader.parseAsync(data,new URL('.',url).href);const g=gltf.scene;
   if(this.stopped||signal.aborted){disposeGroup(g);throw new DOMException('Aborted','AbortError');}
   g.userData.lodAssetId=asset.id;g.position.fromArray(asset.position);g.rotation.fromArray(asset.rotation);this.prepare(g);return g;
@@ -167,6 +192,7 @@ export class CampusLod {
    }).catch(error=>{if(!request.signal.aborted&&!this.stopped){console.warn('LOD detail unavailable; overview retained',e.asset.id,error);e.failures++;e.retryAt=performance.now()+Math.min(60000,5000*2**e.failures);}}).finally(()=>{if(e.request===request)e.request=undefined;this.pending.delete(request);this.active--;
     // Refill free network slots without waiting for the camera's next update.
     if(!this.constrained()||e.current===e.target||e.failures)this.drain();
+    if(this.bundles.size&&this.entries.every(item=>item.ready))this.bundles.clear();
     this.report();
    });
   }
@@ -180,5 +206,5 @@ export class CampusLod {
   }
   return {total:this.entries.length,ready,far,medium,near,triangles};
  }
- dispose(){this.stopped=true;this.pause();this.pending.forEach(r=>r.abort());for(const e of this.entries){this.root.remove(e.far);disposeGroup(e.far);if(e.detail){this.root.remove(e.detail);disposeGroup(e.detail);}}this.entries=[];}
+ dispose(){this.stopped=true;this.pause();this.bundleAbort.abort();this.bundles.clear();this.pending.forEach(r=>r.abort());for(const e of this.entries){this.root.remove(e.far);disposeGroup(e.far);if(e.detail){this.root.remove(e.detail);disposeGroup(e.detail);}}this.entries=[];}
 }
