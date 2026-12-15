@@ -29,6 +29,7 @@ where older project-level documentation or package metadata states otherwise.
 地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)。数据取自郭浩伯的 [Fudan World GIS 快照](https://github.com/realhansguo-ai/fudan-world/tree/def48a4ff7f7b3ecd2bfad98c16e91c82d34e0b9/gis)，包括校内和周边地理数据及楼号索引。经筛选、坐标转换、校准和补绘的下列衍生数据库按 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。
 
 - [南侧建筑、场地与周边街道](web/public/south-map.json)
+- [本部与东区建筑轮廓](web/public/main-map.json)
 - [北区建筑与道路](web/public/north-map.json)
 - [全校平面图、道路、植栽与路灯](web/public/campus-plan.json)
 

@@ -74,7 +74,7 @@ const finishes = {
 export function finishSurface(m:MeshStandardMaterial,asset:string){
  if(m.map||m.normalMap)return false;
  const extension=/^shared-(south-|03|landscape-front-)/.test(asset);
- const simple=/^shared-0[0124]$/.test(asset);
+ const simple=/^shared-0[0124]$/.test(asset)||asset==='buildings-3';
  const science=asset==='buildings-55'||asset==='buildings-56';
  if(!extension&&!simple&&!science)return false;
  const name=m.name;
@@ -86,8 +86,8 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
  const kind=/^glass$|Dark blue grey glazing|Chemistry glazing|Library green grey glazing/i.test(name)?'panes'
   :/^(Trunk|Tree bark)$/.test(name)?'bark'
   :name==='S74'?'timber'
-  :/^(?:[NS]\d+|1|2|6N|bridge)$|Warm ivory plaster/.test(name)?'wall'
-  :/Charcoal grey roof tiles/.test(name)?'tiles'
+  :/^(?:[NSA]?\d+[A-Z]?|bridge)$|Warm ivory plaster/.test(name)?'wall'
+  :/^tiles$|Charcoal grey roof tiles/.test(name)?'tiles'
   :/^(paving|lawn)$|Walkway stone|asphalt|Dry olive lawn|Courtyard lawn/i.test(name)?'ground':null;
  if(!kind)return false;
  if(kind==='panes'){m.roughness=.25;m.metalness=.26;}

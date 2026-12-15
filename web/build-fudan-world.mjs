@@ -446,10 +446,128 @@ function science(){
  hedge(-127,-86,20,.76);hedge(-72,-86,6.5,.77);
  lamp(-106,-82.5);lamp(-70,-82.5);
 }
+// Fit facades to the registered map plots, including the re-entrant walls.
+function sash(f,x,y,w,h,trim,panels,depth=.065){
+ pane(f,x,y,depth,w+.17,h+.17,trim);
+ pane(f,x,y,depth+.018,w,h,glass);
+ if(!tier)return;
+ for(let j=1;j<panels;j++)pane(f,x+w*(j/panels-.5),y,depth+.04,.052,h,trim);
+ pane(f,x,y+h*.23,depth+.045,w,.056,trim);
+ if(tier===2){
+  box('trim',trim,f,x,y-h/2-.04,depth+.04,w+.26,.105,.245);
+  pane(f,x,y+h*.45,depth+.036,w,h*.094,0x304654);
+ }
+}
+function gym(ring){
+ // The athletic hall is a skew quadrilateral, with its entrance facing southeast.
+ const wall=13.6,facades=edges(ring),front=facades[0].f;
+ shell('3',ring,0,wall,0xb6bcba,0x95a2a3);
+ for(const [i,{f,w}] of facades.entries()){
+  const n=i%2?8:16,step=(w-.55)/n;
+  for(let j=0;j<n;j++){
+   const x=(j+.5-n/2)*step;
+   for(const level of [0,1]){
+    if(!i&&!level&&Math.abs(x)<6.8)continue;
+    sash(f,x,3.65+level*6.8,step*.91,5.16,stone,3);
+   }
+   if(i||Math.abs(x)>6.8)box('posts',pale,f,x,6.92,.44,.21,13.84,1.14);
+   else box('posts',pale,f,x,10.22,.44,.21,7.24,1.14);
+  }
+  for(const h of [.54,6.73,13.53])box('trim',h<1?stone:pale,f,0,h,.21,w+.3,.38,.76);
+ }
+ const f=front;
+ box('paving',0xbcae9c,f,0,.193,5,20,.38,10);
+ for(const side of [-1,1]){
+  box('trim',stone,f,side*9.25,.58,5,1.42,.47,6.6);
+  for(let j=-4;j<=4;j++)tuft(f(side*9.25,1,5+j*.71),.84,.54,j%2?0x526d32:0x708543,6);
+ }
+ sash(f,0,2.36,12.45,4.45,iron,10,.36);
+ for(const s of [-1,1])box('posts',stone,f,6.47*s,2.53,2.33,.38,5,.46);
+ box('trim',pale,f,0,5,1.36,13.87,.31,3.05);
+ box('trim',iron,f,0,5.2,2.9,13.91,.76,.14);
+ for(let j=-5;j<=5;j++)box('trim',pale,f,j*1.24,2.44,.42,.073,4.57,.085);
+ box('trim',pale,f,0,3.04,.42,12.46,.1,.1);
+ const mid=mean(ring),angle=Math.atan2(ring[0][1]-ring[1][1],ring[0][0]-ring[1][0]);
+ const roofPlane=frame(mid,angle);
+ box('trim',0x74939f,roofPlane,0,14.03,0,60,.24,30);
+ for(let i=-5;i<=5;i++)box('trim',pale,roofPlane,i*5.98,14.14,0,.5,1.15,34);
+}
+function hipRoof(ring,h){
+ const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]);
+ const l=Math.min(...xs)-.42,r=Math.max(...xs)+.42,n=Math.min(...zs)-.42,s=Math.max(...zs)+.42;
+ const x=(l+r)/2,z=(n+s)/2,d=Math.min(r-l,s-n),top=h+Math.min(3.28,d*.23);
+ const a=v(l,h,n),b=v(l,h,s),c=v(r,h,s),e=v(r,h,n);
+ const p=r-l>s-n?v(l+d*.38,top,z):v(x,top,n+d*.38);
+ const q=r-l>s-n?v(r-d*.38,top,z):v(x,top,s-d*.38);
+ const loop=r-l>s-n?[a,b,c,e]:[e,a,b,c],tiles=0x505c60;
+ for(const i of [0,2]){
+  const start=i?q:p,end=i?p:q;
+  face('tiles',tiles,loop[i],loop[i+1],start);
+  face('tiles',tiles,loop[i+1],loop[(i+2)%4],end,start);
+  if(tier)for(const corner of [loop[i],loop[i+1]])beam('tiles',iron,corner,start,.18);
+ }
+ beam('tiles',iron,p,q,.27);
+ return top;
+}
+const storeys={
+  '5E':4,'6M':2,11:4,15:5,18:5,19:6,21:5,22:5,24:5,30:3,31:3,32:3,44:4,45:5,
+  47:2,48:4,50:2,63:1,64:1,66:1,70:3,72:3,77:4,78:3,81:3,84:4,89:2
+};
+function district({id,ring,floors,hip}){
+ const historic=hip&&!id.startsWith('87'),house=id.startsWith('87')||['70','71','72','73','77','78','79','81','83','88'].includes(id);
+ const pitched=hip||['50','52','70','71','72','77','78','81'].includes(id);
+ const red=['21','22','45','59','61','63','64','66','74','91','93','95'].includes(id);
+ const fins=['19','23','44','5E','85','91','92','95'].includes(id);
+ const bands=['22','24','45','61','74','85','85W','89','91','92','93','94','96'].includes(id);
+ const wall=historic?0xb4aea1:red?0x944f3e:house?0xc2b4a0:bands?0xb1b2ad:fins?0xd8d3be:0xd3c6ac;
+ const frameColor=historic?0x734333:house?0xe1d6bd:red?0xcac3b6:0x9fa8a6;
+ const count=storeys[id]??floors,floor=historic?3.55:house?3.08:id==='5E'?4.16:count===1?3.95:3.44;
+ const height=count*floor;
+ shell(id,ring,-.08,height,wall);
+ const sides=edges(ring).sort((a,b)=>b.w*(1+.62*b.south)-a.w*(1+.62*a.south));
+ for(const {f,w,south} of sides){
+  const entry=f===sides[0].f;
+  const bays=Math.max(1,Math.floor((w+.85)/(house?3.05:bands?3.85:3.45)));
+  const step=(w-.54)/bays;
+  box('trim',stone,f,0,.36,.04,w,.67,.19);
+  box('trim',pitched?iron:pale,f,0,height-.12,.09,w+.19,.25,pitched?.82:.48);
+  if(step<1.25)continue;
+  const gallery=house&&south>.74&&w>15&&['73','79','83','88'].includes(id);
+  for(let j=0;j<bays;j++){
+   const x=(j+.5-bays*.5)*step;
+   if(fins)box('posts',pale,f,x-step/2,height/2,.24,.19,height,.65);
+   for(let k=0;k<count;k++){
+    if(entry&&!k&&Math.abs(x)<3.6)continue;
+    const width=step*(bands?.92:historic?.49:house?.57:.7);
+    const h=floor*(historic?.6:bands?.62:.53);
+    sash(f,x,(k+.52)*floor,width,h,frameColor,width>2.02?3:2);
+    if(tier===2&&house&&k&&j%2===0&&w>10)
+     box('trim',0xbfb9aa,f,x+step*.39,k*floor+.62,.24,.55,.47,.42);
+    if(historic&&tier)box('trim',cream,f,x,(k+.52)*floor+h/2+.11,.1,width+.37,.17,.27);
+   }
+  }
+  for(let k=1;k<count;k++){
+   if(gallery){
+    box('trim',pale,f,0,k*floor,.49,w,.17,1.16);
+    box('trim',stone,f,0,k*floor+.38,.99,w,.65,.12);
+    if(tier)box('trim',iron,f,0,k*floor+.94,.99,w,.07,.08);
+   }else if(bands||historic||k===1)box('trim',historic?stone:pale,f,0,k*floor-.04,.105,w,.18,bands?.52:.29);
+  }
+  if(entry&&w>4){
+   portal(f,w,historic?stone:pale);
+   if(historic||fins||id==='59'){
+    for(const s of [-1,1])for(const d of [0,.52])
+     box('posts',historic?stone:cream,f,s*(3.76+d),height/2,.26,.3,height,.71);
+    box('trim',stone,f,0,3.14,.89,8.97,.33,2.16);
+   }
+  }
+ }
+ return pitched?hipRoof(ring,height):height;
+}
 async function writeTier(key){
  for(const [group,b] of batches){
   const node=doc.createNode(group);
-  if(/^(S|N|1$|2$|6N$)/.test(group))node.setExtras({building_id:group});
+  if(/^[NSA]?\d+[A-Z]?$/.test(group))node.setExtras({building_id:group});
   if(['Canopy','Trunk','Tree bark','flower'].includes(group))node.setExtras({campusVegetation:true});
   const material=doc.createMaterial(group).setMetallicFactor(group==='glass'?.26:0)
     .setRoughnessFactor(group==='glass'?.31:.87).setDoubleSided(group.startsWith('bridge'));
@@ -488,6 +606,76 @@ fs.mkdirSync(new URL('models/handan/',pub),{recursive:true});
 manifest.shared=manifest.shared.filter(a=>!a.id.startsWith('south-')&&!a.id.startsWith('landscape-front-'));
 lod.assets=lod.assets.filter(a=>!a.id.startsWith('shared-03')&&!a.id.startsWith('shared-south-')&&!a.id.startsWith('shared-landscape-front-'));
 labels.buildings=labels.buildings.filter(b=>!['south-map','north-map'].includes(b.source)&&!/^N[0-9]+$/.test(b.id)&&b.id!=='1');
+// The untouched Blender exports remain the source of the coordinate frames.
+// Replace every delivery tier, so no batched windows from the old blocks survive.
+const plots=read('main-map.json').buildings;
+const labelFor=id=>labels.buildings.find(b=>b.id===id);
+const rename={
+ '5E':'本部食堂（旦苑餐厅）',13:'抹云楼',30:'景莱堂（蔡冠深人文馆，300号）',
+ 33:'复旦科教供应服务中心（900号）',37:'运动场',39:'校史馆',49:'燕园',59:'立人生物楼',
+ 74:'学生活动中心',89:'艺教中心',92:'新闻学院',94:'新闻学院综合楼',95:'屠海鸣图书馆'
+};
+for(const [id,name] of Object.entries(rename))labelFor(id).name=name;
+labels.buildings=labels.buildings.filter(b=>b.source!=='map-index'&&b.id!=='49G'&&b.id!=='A05');
+labels.version='handan-map-2';
+labelFor('57').position=[-40,4,-151];
+labelFor('57').mapPixel=[1150,811.25];
+for(const [id,name,x,z] of [
+ ['4','北区学生公寓',-406,-507],['26','停车场',177,-285],['27G','光华楼前草坪',126.4,-149.6],
+ ['41','老校门',-259.2,-41.6],['67','宣传栏',-13.6,-35.2],['67B','宣传栏（篮球场西侧）',202,-100],
+ ['80','篮球场',216,-100],['87','燕园宾馆',324,-221],
+ ['RW','日月西路',-56,-101],['RE','日月东路',-20,-101],['GA','光华大道',36,-120],
+]){
+ labels.buildings.push({id,name,position:[x,4,z],source:'map-index',category:'landmark'});
+}
+for(const a of lod.assets.filter(a=>a.id.startsWith('buildings-'))){
+ const id=a.id.slice(10);
+ if(id==='55')a.labelPosition=[-97.6,14.5,-160.8];
+ if(id==='56')a.labelPosition=[-96.8,12.5,-94];
+ if(id==='3')a.labelPosition=[mean(north.gym.ring)[0],16,mean(north.gym.ring)[1]];
+ if(id==='46'||id==='51'){
+  const entry=read('map-review/labels.json').buildings.find(b=>b.id===id);
+  a.labelPosition=entry.position.map((n,i)=>n+a.position[i]);
+ }
+ labelFor(id).position=a.labelPosition;
+}
+function region(b){
+ const [x,z]=mean(b.ring);
+ return x>280?'shared-04':x< -130&&z> -184?'shared-01':'shared-02';
+}
+for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
+ const asset=lod.assets.find(a=>a.id===id),key=id==='buildings-3'?'gym':'district-'+id.slice(-2);
+ const tiers=[];
+ const group=plots.filter(b=>region(b)===id);
+ for(tier=key==='gym'?2:0;tier<3;tier++){
+  doc=new Document();scene=doc.createScene(asset.name);buffer=doc.createBuffer();batches=new Map();
+  if(key==='gym'){
+   // One detailed tier for this small building. Use the same local origin at every distance.
+   gym(north.gym.ring.map(([x,z])=>[x-asset.position[0],z-asset.position[2]]));
+  }
+  for(const b of group){
+   const h=district(b);
+   if(b.id==='19'||b.id==='59'||b.id==='95'){
+    const [x,z]=b.id==='19'?[-39,-255]:b.id==='59'?[19,-148]:[430,-69];
+    const half=b.id==='95'?10:17;
+    for(const side of [-1,1]){
+     hedge(x+side*half-4,z,8,.77,true);
+     lamp(x+side*(half-5),z+1.5);
+    }
+    box('paving',0xb8b2a2,frame([x,z]),0,.13,0,9,.34,b.id==='95'?6:13);
+   }
+   const [x,z]=b.anchor;
+   labelFor(b.id).position=[x,+(h+1.2).toFixed(2),z];
+   labelFor(b.id).asset=id;
+  }
+  tiers.push(await writeTier(key));
+ }
+ asset.tiers=key==='gym'?Array(3).fill(tiers[0]):tiers;
+ const bounds=getBounds(scene);
+ for(const end of ['min','max'])bounds[end]=bounds[end].map((n,i)=>n+asset.position[i]);
+ asset.bounds=bounds;
+ console.log(key,group.length,tiers.map(t=>[t.triangles,t.bytes]));
+}
 const northBuildings=north.buildings.map(b=>{
  const id=b.osm==='302226353'?'1':'N'+b.name.match(/[0-9]+/)[0].padStart(3,'0');
  return {...b,id,dorm:true};
@@ -506,7 +694,7 @@ for(const [key,name] of Object.entries(names)){
     const [x,z]=mean(b.ring);
     if((x>-375?'north2':z<-483?'north1':'north3')!==key)continue;
     const height=halls(b);
-    if(!tier&&b.dorm)labels.buildings.push({id:b.id,name:b.name,position:[+x.toFixed(2),+(height+1).toFixed(2),+z.toFixed(2)],source:'north-map',category:'building'});
+    if(!tier&&b.dorm)labels.buildings.push({id:b.id,name:b.name,position:[+x.toFixed(2),+(height+1).toFixed(2),+z.toFixed(2)],source:'north-map',category:'building',asset:key==='north1'?'shared-03':'shared-03-'+key});
    }
   }
   if(key==='avenues'){
@@ -531,7 +719,7 @@ for(const [key,name] of Object.entries(names)){
    if(!tier){
     const [x,z]=mean(b.ring);
     labels.buildings.push({id:b.id,name:b.name,position:[+x.toFixed(2),+(height+1).toFixed(2),+z.toFixed(2)],
-      source:'south-map',category:b.osm==='14884525'?'landmark':'building'});
+      source:'south-map',asset:'shared-'+id,category:b.osm==='14884525'?'landmark':'building'});
    }
   }
   tiers.push(await writeTier(key));

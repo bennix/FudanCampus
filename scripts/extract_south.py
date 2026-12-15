@@ -1,4 +1,4 @@
-"""Extract the south precincts from Fudan World's ODbL GIS snapshot (Shapely 2)."""
+"""Extract the Handan precincts from Fudan World's ODbL GIS snapshot (Shapely 2)."""
 import csv
 import json
 import math
@@ -162,7 +162,9 @@ names = {row[1]: row[0] for row in csv.reader((gis/'dorms.csv').open(encoding='u
 names['302226353']='留学生公寓'
 for f in features:
     oid = f['id'].split('/')[1]
-    if oid in names:
+    if oid == '296012278':
+        north['gym'] = dict(osm=oid,ring=coords(orient(north_shape(f)).exterior))
+    elif oid in names:
         g = north_shape(f)
         # Local clearances along the gym's west and east walls.
         def clearance(x):
@@ -174,3 +176,72 @@ for f in features:
             if line.length>5:
                 north['roads'].append([[round(x,2),round(z,2)] for x,z in line.simplify(.45).coords])
 out.with_name('north-map.json').write_text(json.dumps(north,ensure_ascii=False,separators=(',',':'))+'\n')
+
+# Register each matching footprint to its plot on the older campus illustration.
+# Some plots have since changed occupants. Keep the map-era names and numbers.
+matches = {
+    '8':302089574, '9':302897745, '11':302897782, '12':1423491902, '13':1423491903,
+    '15':302928384, '18':302928378, '19':302928379, '21':302928375, '22':100234317,
+    '23':100234258, '24':302928371, '25':302928376, '5E':301674317, '6M':1423491897,
+    '30':302897755, '31':302897767, '32':1423491905, '39':302897765,
+    '44':302897780, '45':302897772, '47':302897742, '48':302897776, '50':1423500403,
+    '52':302214182, '53':302214195, '59':301674319, '61':52519809,
+    '63':302532394, '66':302532395, '70':52519929, '71':52519932, '72':52519928,
+    '73':52519921, '74':301674311, '77':301674308, '78':301674309, '79':301674305,
+    '80B':301674315, '81':52519858, '82':301674303, '83':301674310, '84':301674318,
+    '87A':496440256, '87B':496440254, '87C':496440257, '87D':496440255,
+    '87E':496441474, '87F':19482186, '87G':19482187,
+    '89':369194005, '6E':369193842, '91':496441476,
+    '93':369193921, '94':369193956, '95':369193891, '96':1423500431,
+    'A01':302897786, 'A03':302897740, 'A04':302897784, 'A06':302928387,
+    'A12':496439918, 'A13':369193999, 'A14':496439920
+}
+# Clear the photo-aligned buildings, sidewalks, basketball court and neighbours.
+plots = {
+ 'A06':(105,-260,9,12), '6E':(417,-242,18,10), 'A01':(-332,-285,33,10), 'A04':(-345,-245,22,10),
+ '9':(-300,-253,58,25), '10':(-236,-254,54,29), '11':(-270,-224,31,12),
+ '18':(-99,-287,39,12), '21':(19,-287,41,12),
+ '36':(-371,-121,12,44), '37':(-363,-83,17,17), '38':(-314,-51,21,16),
+ '40':(-281,-36,19,24), '44':(-211,-150,23,12), '45':(-175,-159,38,13),
+ '47':(-245,-71,31,26), '48':(-233,-49,20,13), '50':(-202,-79,17,14),
+ '52':(-141,-39,14,10), '53':(-139,-23,14,10), '59':(19,-159,61,32),
+ '61':(18,-69,58,10), '64':(-72,-15,16,8), '66':(-10,-15,16,8),
+ '70':(94,-101,49,12), '71':(158,-101,49,12), '72':(94,-73,49,12), '73':(158,-73,49,12),
+ '77':(226,-178,45,11), '78':(266,-155,9,44), '79':(226,-138,45,11),
+ '80B':(238,-100,23,11), '81':(226,-72,46,12), '83':(274,-40,14,18),
+ '84':(273,-19,27,8), '85':(398,-281,44,20), '85W':(312,-281,27,23),
+ '86':(467,-283,25,31), '87F':(390,-193,26,13), '88':(392,-229,26,18),
+ '90':(326,-137,22,43), '91':(355,-137,26,39), '92':(410,-104,43,13),
+ '93':(462,-105,32,15), '94':(402,-80,25,13), '95':(430,-80,24,13),
+ 'A12':(354,-270,18,9), 'A13':(436,-274,24,10), 'A14':(354,-293,21,10)
+}
+records = json.loads((out.parents[2]/'references/buildings.json').read_text())
+ways = {f['id'].split('/')[1]: f for f in features if f['geometry']['type'] in ('Polygon','MultiPolygon')}
+main = dict(credit=data['credit'],source=data['source'],buildings=[])
+for b in records:
+    i = b['id']
+    if i.startswith('N') or i in '1 2 3 5 6N 7 14 16 17 20 27 29 42 43 46 51 55 56 60 75 A05'.split():
+        continue
+    x,z,w,d = plots.get(i,((b['x']-1200)*.8,(b['y']-1000)*.8,b['w']*.8,b['d']*.8))
+    oid = str(matches[i]) if i in matches else None
+    if oid:
+        g = max(parts(project(ways[oid])),key=lambda part: part.area).simplify(.25)
+        # Align the grid to the local plot, keeping the stepped returns and wings.
+        edge = list(g.minimum_rotated_rectangle.exterior.coords)
+        a,c = max(zip(edge,edge[1:]),key=lambda p:math.dist(*p))
+        angle = math.degrees(math.atan2(c[1]-a[1],c[0]-a[0]))
+        turn = ((90 if d>w else 0) - angle + 90) % 180 - 90
+        g = affinity.rotate(g, turn, origin='center')
+        l,t,r,s = g.bounds
+        g = affinity.affine_transform(g,[w/(r-l),0,0,d/(s-t),x-w/2-l*w/(r-l),z-d/2-t*d/(s-t)])
+    else:
+        g = geometry.box(x-w/2,z-d/2,x+w/2,z+d/2)
+        if b['form'] in ('H','U'):
+            g = g.difference(geometry.box(x-w*.28,z-d,x+w*.28,z-d*.14))
+            if b['form']=='H':
+                g = g.difference(geometry.box(x-w*.28,z+d*.14,x+w*.28,z+d))
+    assert g.is_valid and g.area>1
+    point = geometry.Point(x,z) if g.contains(geometry.Point(x,z)) else g.representative_point()
+    main['buildings'].append(dict(id=i,osm=oid,ring=coords(orient(g).exterior),
+                                  anchor=[round(point.x,2),round(point.y,2)],floors=b['floors'],hip=b['form']=='hip'))
+out.with_name('main-map.json').write_text(json.dumps(main,ensure_ascii=False,separators=(',',':'))+'\n')

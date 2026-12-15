@@ -68,36 +68,36 @@
       ],
       "bounds": {
         "min": [
-          -375.5249938964844,
-          0,
-          -183.125
+          -377.3299865722656,
+          -0.0801541557211003,
+          -165.8661921337271
         ],
         "max": [
-          -130.14999389648438,
-          14.702174186706543,
-          -18.260000228881836
+          -131.499755859375,
+          17.517932366745647,
+          -16.028814046082474
         ]
       },
       "nearDistance": 100,
       "mediumDistance": 340,
       "tiers": [
         {
-          "url": "models/lod/shared-01-far.glb",
-          "revision": "6d0a09e41316",
-          "bytes": 484964,
-          "triangles": 35612
+          "url": "models/handan/district-01-far.glb",
+          "revision": "cc1e7226f241",
+          "bytes": 143668,
+          "triangles": 9526
         },
         {
-          "url": "models/lod/shared-01-medium.glb",
-          "revision": "6d0a09e41316",
-          "bytes": 484964,
-          "triangles": 35612
+          "url": "models/handan/district-01-medium.glb",
+          "revision": "e50092bd8bf5",
+          "bytes": 257484,
+          "triangles": 20164
         },
         {
-          "url": "models/shared/01-hanbing-v14-refined.glb",
-          "revision": "25bbd51f8d8e",
-          "bytes": 2438816,
-          "triangles": 35612
+          "url": "models/handan/district-01-near.glb",
+          "revision": "54d7dbce2e5b",
+          "bytes": 427052,
+          "triangles": 33952
         }
       ]
     },
@@ -118,36 +118,36 @@
       ],
       "bounds": {
         "min": [
-          287.67498779296875,
-          0,
-          -299.125
+          287.6688971454421,
+          -0.13845706127885715,
+          -298.8299865722656
         ],
         "max": [
-          480.32501220703125,
-          22.351186752319336,
-          -21.459999084472656
+          479.8311028545579,
+          20.645101398435777,
+          -22.8700008392334
         ]
       },
       "nearDistance": 100,
       "mediumDistance": 340,
       "tiers": [
         {
-          "url": "models/lod/shared-04-far.glb",
-          "revision": "fcf63fe1ba04",
-          "bytes": 903388,
-          "triangles": 69414
+          "url": "models/handan/district-04-far.glb",
+          "revision": "708baf1dd457",
+          "bytes": 295192,
+          "triangles": 18808
         },
         {
-          "url": "models/lod/shared-04-medium.glb",
-          "revision": "fcf63fe1ba04",
-          "bytes": 903388,
-          "triangles": 69414
+          "url": "models/handan/district-04-medium.glb",
+          "revision": "491307cc29e4",
+          "bytes": 423944,
+          "triangles": 31436
         },
         {
-          "url": "models/shared/04.glb",
-          "revision": "88235469b10d",
-          "bytes": 3978856,
-          "triangles": 69414
+          "url": "models/handan/district-04-near.glb",
+          "revision": "9e09d94020f4",
+          "bytes": 806668,
+          "triangles": 65012
         }
       ]
     },
@@ -183,21 +183,21 @@
       "tiers": [
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 50904,
-          "revision": "e6696c3a05be",
-          "triangles": 4690
+          "bytes": 50752,
+          "revision": "bb054949dde3",
+          "triangles": 4678
         },
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 50904,
-          "revision": "e6696c3a05be",
-          "triangles": 4690
+          "bytes": 50752,
+          "revision": "bb054949dde3",
+          "triangles": 4678
         },
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 50904,
-          "revision": "e6696c3a05be",
-          "triangles": 4690
+          "bytes": 50752,
+          "revision": "bb054949dde3",
+          "triangles": 4678
         }
       ]
     },
@@ -256,9 +256,9 @@
       "name": "北区体育馆",
       "sourceRevision": "e3cce82d50b8",
       "labelPosition": [
-        -460.8,
-        11.5,
-        -509.6
+        -467.8505,
+        16,
+        -514.66475
       ],
       "position": [
         -460.8,
@@ -272,36 +272,36 @@
       ],
       "bounds": {
         "min": [
-          -480.88001708984376,
-          0,
-          -543.6799865722656
+          -501.33272171994355,
+          0.00023218111774081507,
+          -554.2285858154297
         ],
         "max": [
-          -440.7200134277344,
-          15.149999618530273,
-          -485.29998168945315
+          -434.3682742975125,
+          14.715136346598435,
+          -475.10041961669924
         ]
       },
       "nearDistance": 100,
       "mediumDistance": 340,
       "tiers": [
         {
-          "url": "models/lod/buildings-3-far.glb",
-          "revision": "3abdbc594262",
-          "bytes": 22808,
-          "triangles": 948
+          "url": "models/handan/gym-near.glb",
+          "revision": "01a6a6245b81",
+          "bytes": 90252,
+          "triangles": 3564
         },
         {
-          "url": "models/lod/buildings-3-medium.glb",
-          "revision": "3abdbc594262",
-          "bytes": 22808,
-          "triangles": 948
+          "url": "models/handan/gym-near.glb",
+          "revision": "01a6a6245b81",
+          "bytes": 90252,
+          "triangles": 3564
         },
         {
-          "url": "models/buildings/3.glb",
-          "revision": "e3cce82d50b8",
-          "bytes": 60580,
-          "triangles": 948
+          "url": "models/handan/gym-near.glb",
+          "revision": "01a6a6245b81",
+          "bytes": 90252,
+          "triangles": 3564
         }
       ]
     },
@@ -688,8 +688,8 @@
       "name": "化学楼",
       "sourceRevision": "95a895241e1c",
       "labelPosition": [
-        -97.60000000000001,
-        21.25,
+        -97.6,
+        14.5,
         -160.8
       ],
       "position": [
@@ -742,9 +742,9 @@
       "name": "理科图书馆",
       "sourceRevision": "966a98308aa5",
       "labelPosition": [
-        -96.80000000000001,
-        21.25,
-        -80.80000000000001
+        -96.8,
+        12.5,
+        -94
       ],
       "position": [
         -96.80000000000001,
@@ -4111,36 +4111,36 @@
       ],
       "bounds": {
         "min": [
-          -393.5249938964844,
-          0,
-          -327.92498779296875
+          -393.5301208496094,
+          -0.13822306772297155,
+          -327.93184956792084
         ],
         "max": [
-          285.92498779296875,
-          19.15404510498047,
-          -5.860000133514404
+          286.8302001953125,
+          20.643578082189517,
+          -9.273142726390716
         ]
       },
       "nearDistance": 100,
       "mediumDistance": 340,
       "tiers": [
         {
-          "url": "models/lod/shared-02-far-photo.glb",
-          "revision": "34d068aefeae",
-          "bytes": 2372288,
-          "triangles": 143246
+          "url": "models/handan/district-02-far.glb",
+          "revision": "5cbe970f9ba2",
+          "bytes": 529736,
+          "triangles": 38454
         },
         {
-          "url": "models/lod/shared-02-medium-photo.glb",
-          "revision": "34d068aefeae",
-          "bytes": 2372288,
-          "triangles": 143246
+          "url": "models/handan/district-02-medium.glb",
+          "revision": "731ea8fa1e67",
+          "bytes": 785508,
+          "triangles": 67062
         },
         {
-          "url": "models/shared/02-teaching4-photo.glb",
-          "revision": "0a37d6323683",
-          "bytes": 12587972,
-          "triangles": 143246
+          "url": "models/handan/district-02-near.glb",
+          "revision": "f14f7a92a8ac",
+          "bytes": 1570840,
+          "triangles": 141182
         }
       ]
     },
@@ -7553,9 +7553,9 @@
       "name": "第一教学楼",
       "sourceRevision": "d91ed6424afb",
       "labelPosition": [
-        -167.2,
-        14.75,
-        -116
+        -168.99999995231627,
+        12.5,
+        -128.00899982452393
       ],
       "position": [
         -167.2,
@@ -7607,9 +7607,9 @@
       "name": "综合办公楼",
       "sourceRevision": "41b952620adc",
       "labelPosition": [
-        -165.6,
-        24,
-        -65.6
+        -164.0457143306732,
+        21.6,
+        -74.3085708618164
       ],
       "position": [
         -167.2,
@@ -8696,21 +8696,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--4_-1-far.glb",
-          "bytes": 117288,
-          "triangles": 5248,
-          "revision": "0fa77ae5d291"
+          "bytes": 110524,
+          "triangles": 4928,
+          "revision": "0254165ce41a"
         },
         {
           "url": "models/lod/campus-tree--4_-1-middle.glb",
-          "bytes": 255708,
-          "triangles": 11808,
-          "revision": "23898dbbd719"
+          "bytes": 240560,
+          "triangles": 11088,
+          "revision": "c88624f3ae75"
         },
         {
           "url": "models/lod/campus-tree--4_-1-near.glb",
-          "bytes": 449184,
-          "triangles": 20992,
-          "revision": "4ec22cf0a01c"
+          "bytes": 422308,
+          "triangles": 19712,
+          "revision": "e12bd32c4f46"
         }
       ]
     },
@@ -10369,7 +10369,7 @@
     },
     {
       "id": "shared-south-avenues",
-      "sourceRevision": "225ca835fb21",
+      "sourceRevision": "37a15803e784",
       "name": "光华大道与日月路等校园道路",
       "labelPosition": null,
       "position": [
@@ -10386,11 +10386,11 @@
         "min": [
           -545.0999755859375,
           -0.17922207821860603,
-          -626.365551694143
+          -626.3511120065414
         ],
         "max": [
           482.1000061035156,
-          13.623653252620585,
+          13.623827253571253,
           -6.003181259840289
         ]
       },
@@ -10399,21 +10399,21 @@
       "tiers": [
         {
           "url": "models/handan/avenues-far.glb",
-          "revision": "f87e5c2f60a7",
-          "bytes": 545924,
-          "triangles": 45116
+          "revision": "e93b8ab312dd",
+          "bytes": 562588,
+          "triangles": 46743
         },
         {
           "url": "models/handan/avenues-medium.glb",
-          "revision": "95305d8a7a0c",
-          "bytes": 1188604,
-          "triangles": 100424
+          "revision": "cf5144e67446",
+          "bytes": 1235100,
+          "triangles": 104795
         },
         {
           "url": "models/handan/avenues-near.glb",
-          "revision": "225ca835fb21",
-          "bytes": 1602856,
-          "triangles": 134570
+          "revision": "37a15803e784",
+          "bytes": 1656032,
+          "triangles": 139587
         }
       ]
     },

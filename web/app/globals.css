@@ -65,3 +65,5 @@
 .entry-stops{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:20px 0 0;font-size:13px;color:#e7e2c8;counter-reset:stop}
 .entry-stops li{counter-increment:stop}.entry-stops li::before{content:"0" counter(stop) " ";color:#d4a34a;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.entry-links a{flex:1 1 calc(50% - 6px);justify-content:center;padding:12px 14px}.entry-links a:first-child{flex-basis:100%}}
+.building-label.focused{background:#23493d;color:white;border-color:#f5efd6;opacity:1}
+.building-label.focused .label-id{background:#eae1be;color:#23493d}

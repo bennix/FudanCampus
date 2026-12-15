@@ -90,3 +90,42 @@ test('south passage, gate approach and main avenues stay walkable after planting
  assert(world.blocked(-158,316));
  assert(!world.blocked(-60,99));
 });
+
+test('campus index, roof clicks and scene anchors resolve to the same places',()=>{
+ const read=name=>JSON.parse(fs.readFileSync(new URL('../public/'+name+'.json',import.meta.url)));
+ const places=new Map(read('buildings').buildings.map(b=>[b.id,b]));
+ const plan=read('campus-plan'),assets=read('campus-lod').assets;
+ assert.equal(plan.buildings.length,plan.buildingIds.length);
+ for(const id of plan.buildingIds)if(id)assert(places.has(id),id);
+ for(const [id,b] of places){
+  if(b.category==='building')assert(plan.buildingIds.includes(id),b.name);
+  if(b.asset)assert(assets.some(a=>a.id===b.asset),b.name);
+ }
+ for(const a of assets.filter(a=>a.id.startsWith('buildings-'))){
+  assert.deepEqual(places.get(a.id.slice(10)).position,a.labelPosition,a.name);
+ }
+ for(const [id,name] of Object.entries({13:'抹云楼',41:'老校门',49:'燕园',57:'国旗坪',59:'立人生物楼',74:'学生活动中心',80:'篮球场',95:'屠海鸣图书馆','27G':'光华楼前草坪'})){
+  assert.equal(places.get(id).name,name);
+ }
+ assert.equal(places.get('57').position[0],-40);
+ assert(places.get('27G').position[0]>100);
+ for(const block of read('main-map').buildings){
+  const {asset,position}=places.get(block.id);
+  assert.deepEqual([position[0],position[2]],block.anchor);
+  assert(assets.find(a=>a.id===asset).tiers.every(t=>t.url.startsWith('models/handan/district-')));
+ }
+});
+
+test('the new north gym has a sealed diagonal footprint and a clear approach',()=>{
+ const read=name=>JSON.parse(fs.readFileSync(new URL('../public/'+name+'.json',import.meta.url)));
+ const gym=read('campus-lod').assets.find(a=>a.id==='buildings-3');
+ assert(gym.tiers.every(t=>t.url==='models/handan/gym-near.glb'));
+ const plan=read('campus-plan');
+ assert(plan.buildingIds.some((id,i)=>id==='3'&&plan.buildings[i][0].length===4));
+ const data=fs.readFileSync(new URL('../public/walk-collision.bin',import.meta.url));
+ const world=new WalkWorld(new Float32Array(data.buffer,data.byteOffset,data.length/4),read('walk-interiors'));
+ assert(world.blocked(-468,-515));
+ assert(world.blocked(-446,-532));
+ assert(!world.blocked(-443,-494));
+ assert(!world.blocked(-478,-540));
+});

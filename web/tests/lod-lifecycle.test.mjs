@@ -7,7 +7,7 @@ import * as THREE from 'three';
 let source=await readFile(new URL('../lib/campus-lod.ts',import.meta.url),'utf8');
 source=source.replace("'three'",JSON.stringify(import.meta.resolve('three'))).replace("'three/addons/loaders/GLTFLoader.js'",JSON.stringify(import.meta.resolve('three/addons/loaders/GLTFLoader.js'))).replace("'three/addons/libs/meshopt_decoder.module.js'",JSON.stringify(import.meta.resolve('three/addons/libs/meshopt_decoder.module.js'))).replace("'./lod-policy'",JSON.stringify(new URL('../lib/lod-policy.ts',import.meta.url).href));
 const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
-const {CampusLod,disposeGroup}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const {CampusLod,disposeGroup,viewAssets}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 const tick=()=>new Promise(r=>setImmediate(r));
 const asset={id:'statue',name:'Statue',position:[0,0,0],rotation:[0,0,0],bounds:{min:[0,0,0],max:[1,8,1]},nearDistance:35,mediumDistance:140,tiers:[{triangles:1000},{triangles:30000},{triangles:400000}]};
 const camera=new THREE.PerspectiveCamera();
@@ -38,12 +38,13 @@ test('instanced foliage releases instance buffers as well as geometry',()=>{
 });
 
 test('all queued assets have boxes before downloads complete, replaced only when ready',async()=>{
- const root=new THREE.Group(),lod=new CampusLod(root,'http://localhost/',true,()=>{},()=>{});let resolve;
- lod.load=()=>new Promise(r=>{resolve=r;});lod.initialize({assets:[asset,{...asset,id:'second'}]});camera.position.set(0,0,1000);lod.update(camera);
+ const root=new THREE.Group(),lod=new CampusLod(root,'http://localhost/',true,()=>{},()=>{});
+ const requests=[];
+ lod.load=()=>new Promise(r=>requests.push(r));lod.initialize({assets:[asset,{...asset,id:'second'}]});camera.position.set(0,0,1000);lod.update(camera);
  assert.equal(root.children.length,2);assert(root.children.every(g=>g.userData.loadingPlaceholder&&g.children.length===1));
  const box=root.children[0];let disposed=false;box.children[0].geometry.addEventListener('dispose',()=>disposed=true);
- const far=group();resolve(far);await tick();assert(root.children.includes(far));assert(!root.children.includes(box));assert(disposed);
- lod.update(camera);resolve(group());await tick();assert(root.children.every(g=>!g.userData.loadingPlaceholder));lod.dispose();assert.equal(root.children.length,0);
+ const far=group();requests[0](far);await tick();assert(root.children.includes(far));assert(!root.children.includes(box));assert(disposed);
+ lod.update(camera);requests[1](group());await tick();assert(root.children.every(g=>!g.userData.loadingPlaceholder));lod.dispose();assert.equal(root.children.length,0);
 });
 test('failed overview retains placeholder, allows other assets and retries successfully',async(t)=>{
  t.mock.method(console,'warn',()=>{});const root=new THREE.Group(),lod=new CampusLod(root,'http://localhost/',false,()=>{},()=>{});
@@ -54,6 +55,7 @@ test('failed overview retains placeholder, allows other assets and retries succe
 
 test('a nearby building progresses through all three tiers before distant downloads on one connection',async()=>{
  const lod=new CampusLod(new THREE.Group(),'http://localhost/',true,()=>{},()=>{});
+ lod.constrained=()=>true;
  const log=[];lod.load=async(a,tier)=>{log.push([a.id,tier]);return group();};
  const distant={...asset,id:'distant',bounds:{min:[800,0,800],max:[810,8,810]}};
  const near={...asset,tiers:[{triangles:1000},{triangles:2000},{triangles:3000}]};
@@ -88,4 +90,52 @@ test('failed resources are reported and never count as complete',async(t)=>{
  lod.load=async()=>{throw Error('offline');};lod.initialize({assets:[asset]});camera.position.set(0,0,1000);lod.update(camera);await tick();
  assert.equal(progress.failed,1);assert.equal(progress.complete,false);assert.equal(progress.loaded,0);
  lod.entries[0].retryAt=0;lod.load=async()=>group();lod.update(camera);await tick();assert.equal(progress.complete,true);assert.equal(progress.failed,0);lod.dispose();
+});
+
+test('mobile prioritizes the chosen landmark, refills free slots and pauses for the map',async()=>{
+ const lod=new CampusLod(new THREE.Group(),'http://localhost/',true,()=>{},()=>{});
+ const calls=[],finish=[];
+ lod.load=a=>new Promise(resolve=>{calls.push(a.id);finish.push(()=>resolve(group()));});
+ const ids=['tree','shared-00','shared-05','shared-south-avenues','other','buildings-55'];
+ lod.initialize({assets:ids.map(id=>({...asset,id}))});
+ camera.position.set(0,0,1000);
+ lod.update(camera,viewAssets('chemistry'));
+ assert.equal(calls[0],'buildings-55');
+ assert.equal(calls.length,3);
+ finish.shift()();await tick();
+ assert.equal(calls.length,4);
+ lod.pause();
+ finish.splice(0).forEach(done=>done());await tick();
+ assert.equal(calls.length,4);
+ lod.update(camera);
+ assert.equal(calls.length,6);
+ finish.forEach(done=>done());await tick();
+ assert.equal(lod.stats().ready,6);
+ lod.dispose();
+});
+
+test('tiers with identical revisions share a single model load',async()=>{
+ const lod=new CampusLod(new THREE.Group(),'http://localhost/',false,()=>{},()=>{});
+ const calls=[];
+ lod.load=async(a,tier)=>{calls.push(tier);return group();};
+ const tiers=[0,1,2].map(()=>({revision:'same',bytes:1000,triangles:100}));
+ lod.initialize({assets:[{...asset,tiers}]});
+ camera.position.set(0,0,10);
+ for(let i=0;i<4;i++){lod.update(camera);await tick();}
+ assert.deepEqual(calls,[0]);
+ lod.dispose();
+});
+
+test('missing compressed files fall back to the original GLB',async t=>{
+ const lod=new CampusLod(new THREE.Group(),'https://example.test/FudanCampus/',false,()=>{},()=>{});
+ const requests=[];
+ t.mock.method(globalThis,'fetch',async url=>{
+  requests.push(url.pathname);
+  return requests.length===1?new Response(null,{status:404}):new Response(new Uint8Array([1,2,3]));
+ });
+ lod.loader.parseAsync=async bytes=>{assert.deepEqual([...new Uint8Array(bytes)],[1,2,3]);return {scene:group()};};
+ const tier={url:'models/test.glb',revision:'rev',bytes:3,packedBytes:2,triangles:100};
+ const model=await lod.load({...asset,tiers:[tier]},0,new AbortController().signal);
+ assert.deepEqual(requests,['/FudanCampus/models/test.glb.bin','/FudanCampus/models/test.glb']);
+ disposeGroup(model);lod.dispose();
 });

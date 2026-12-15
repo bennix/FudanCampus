@@ -4,15 +4,22 @@ import './campus-map.css';
 export type Place={id:string;name:string;x:number;z:number};
 export type Location={x:number;z:number;angle:number;places:Place[]};
 type Point=[number,number];
-type Plan=Record<'land'|'roads'|'buildings'|'green',Point[][][]>&{context:Point[][]};
+// Internal IDs disambiguate repeated index numbers and separate campus zones.
+export function mapNumber(id:string){
+ if(['27G','GA','RW','RE','80B','85W'].includes(id))return '';
+ return id.match(/^([0-9]+)[A-Z]?$/)?.[1]??'';
+}
+type Plan=Record<'land'|'roads'|'buildings'|'green',Point[][][]>&{context:Point[][];buildingIds:(string|null)[]};
 const categories={
- 地标:(p:Place)=>['27','57','29','43','49G','54','65','17','59','S07'].includes(p.id),
- 教学楼:(p:Place)=>/教学楼|图书馆|物理楼|化学楼|文科楼|科学楼/.test(p.name),
+ 地标:(p:Place)=>['27','27G','57','29','43','49','54','65','17','59','S07','3','55','56','41','58'].includes(p.id),
+ 全部:()=>true,
+ 本部:(p:Place)=>p.x<=280&&p.z>=-340&&p.z<=15,
+ 教学楼:(p:Place)=>/教学楼|图书馆|物理楼|化学楼|文科楼|科学楼|生物楼|学院|实验室|研究所|材料|物理所|抹云楼/.test(p.name),
  宿舍:(p:Place)=>/宿舍|公寓|(?:南区(?:一期)?|北区)\d+号楼/.test(p.name),
  南区:(p:Place)=>p.z>15,
  北区:(p:Place)=>p.z< -340,
  园景:(p:Place)=>/园|国旗坪|草坪/.test(p.name),
- 街景:(p:Place)=>/门|书局|礼品|邮局|食堂|银行/.test(p.name),
+ 街景:(p:Place)=>/门|书局|礼品|邮局|食堂|银行|大道|日月|停车场|宣传栏/.test(p.name),
  东区:(p:Place)=>p.x>280,
  文体:(p:Place)=>/体育|球场|游泳|活动|艺术|相辉堂|博物|书局/.test(p.name)
 };
@@ -30,7 +37,7 @@ export function markVisit(ids:Set<string>,id:string){
 
 export default function CampusMap({location:here,go,close}:{location:Location;go:(x:number,z:number,id?:string)=>void;close:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null),svg=useRef<SVGSVGElement>(null);
- const [layers,setLayers]=useState<Record<string,string>>();
+ const [layers,setLayers]=useState<{context:string;land:string;green:string;roads:string;roofs:{d:string;id?:string}[]}>();
  const [category,setCategory]=useState<keyof typeof categories>('地标');
  const [view,setView]=useState(overview);
  const [visited]=useState(visitedPlaces);
@@ -48,7 +55,7 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
   });
   observer.observe(svg.current!);
   fetch('./campus-plan.json',{signal:ctrl.signal}).then(r=>r.json() as Promise<Plan>).then((data:Plan)=>{
-   setLayers({context:data.context.map(r=>'M'+r.join('L')).join(''),land:path(data.land),green:path(data.green),roads:path(data.roads),buildings:path(data.buildings)});
+   setLayers({context:data.context.map(r=>'M'+r.join('L')).join(''),land:path(data.land),green:path(data.green),roads:path(data.roads),roofs:data.buildings.map((poly,i)=>({d:path([poly]),id:data.buildingIds?.[i]??undefined}))});
   }).catch(()=>{if(!ctrl.signal.aborted)setNotice('地图暂不可用，仍可按建筑前往。');});
   return ()=>{observer.disconnect();ctrl.abort();modal.close();};
  },[]);
@@ -82,18 +89,32 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
   if(dragged.current)return;
   const target=document.elementFromPoint(e.clientX,e.clientY);
   const id=target?.closest('[data-place]')?.getAttribute('data-place');
-  const p=places.find(place=>place.id===id);
+  const p=here.places.find(place=>place.id===id);
   if(p){jump(p);return;}
   const pos=world(e.clientX,e.clientY);
   if(!target?.closest('[data-campus]')){setNotice('请选择校区范围内的位置。');return;}
-  const nearby=here.places.find(p=>Math.hypot(p.x-pos.x,p.z-pos.y)<7);
-  go(pos.x,pos.y,nearby?.id);
+  const distance=(p:Place)=>Math.hypot(p.x-pos.x,p.z-pos.y);
+  const nearby=here.places.filter(p=>distance(p)<7).sort((a,b)=>distance(a)-distance(b))[0];
+  if(nearby)jump(nearby);
+  else go(pos.x,pos.y);
  }
  const w=1240/view.zoom,h=1320/view.zoom;
  const px=scale*view.zoom;
  const metres=[200,100,50,25,10,5].find(n=>n*px<=120)??5;
- const r=Math.min(19,6.8/scale)/view.zoom;
- const names:Point[]=[];
+ const r=Math.min(19,(places.length>50&&view.zoom<3?3.6:6.4)/scale)/view.zoom;
+ const font=Math.max(r*2,11/px);
+ const names=places.map(p=>({x:p.x,z:p.z,width:r*2,height:r*2}));
+ names.push({x:here.x,z:here.z,width:r*2.5,height:r*3});
+ const textOffset=(p:Place)=>{
+  const width=Array.from(p.name).reduce((n,ch)=>n+(ch.charCodeAt(0)>255?1:.62),0)*font;
+  for(const dz of [-r-font*.82,r+font*.82]){
+   const z=p.z+dz;
+   if(names.some(b=>Math.abs(p.x-b.x)<(width+b.width)/2+font*.55&&Math.abs(z-b.z)<(font+b.height)/2+font*.24))continue;
+   names.push({x:p.x,z,width,height:font});
+   return dz;
+  }
+ };
+ const title=(p:Place)=>mapNumber(p.id)?mapNumber(p.id)+' · '+p.name:p.name;
  return <dialog ref={dialog} className="campus-map" aria-labelledby="map-title" onCancel={close}>
   <button className="map-close" onClick={close} aria-label="关闭校园地图">×</button>
   <div className="map-menu">
@@ -107,10 +128,11 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
    <div className="map-tabs">{(Object.keys(categories) as (keyof typeof categories)[]).map(k=><button key={k} aria-pressed={category===k} onClick={()=>setCategory(k)}>{k}</button>)}</div>
    <select aria-label="按建筑前往" value="" onChange={e=>jump(here.places.find(p=>p.id===e.target.value)!)}>
     <option value="" disabled>按建筑前往 · 全校 {here.places.length} 处</option>
-    {here.places.map(p=><option key={p.id} value={p.id}>{p.name} · {p.id}</option>)}
+    {here.places.map(p=><option key={p.id} value={p.id}>{title(p)}</option>)}
+    <option disabled>97 · 宣传文化干部培训中心（原图位置待核）</option>
    </select>
    <div className="map-list">{places.map(p=><button key={p.id} className={visited.has(p.id)?'done':''} onClick={()=>jump(p)}>{visited.has(p.id)?'✓ ':''}{p.name} ↗</button>)}</div>
-   <small role="status">{notice||'金色为待打卡地点，绿色为已到访。位置仅用于虚拟漫游。'}</small>
+   <small role="status">{notice||'放大可见更多楼名。金色为待打卡地点，绿色为已到访。'}</small>
   </div>
   <div className="map-pane">
    <svg ref={svg} viewBox={[view.x-w/2,view.z-h/2,w,h].join(' ')} aria-label="校园平面图"
@@ -123,16 +145,17 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
       <path d={layers.land} fill="#fdf8e8" stroke="#938b70" strokeWidth="1.5"/>
       <path d={layers.green} fill="#accc92"/>
       <path d={layers.roads} fill="#d6c8b7"/>
-      <path d={layers.buildings} fill="#a5bed6" stroke="#667d96" strokeWidth=".75"/>
+      <g fill="#a5bed6" stroke="#667d96" strokeWidth=".75">
+       {layers.roofs.map(({d,id},i)=><path key={i} data-place={id} d={d}/>)}
+      </g>
      </>}
     </g>
     {places.map(p=>{
-     const label=!names.some(([x,z])=>Math.abs(p.x-x)<r*11&&Math.abs(p.z-z)<r*3);
-     if(label)names.push([p.x,p.z]);
+     const offset=textOffset(p);
      return <g key={p.id} data-place={p.id} transform={`translate(${p.x},${p.z})`} style={{cursor:'pointer'}}>
-      <title>{p.name}</title>
+      <title>{title(p)}</title>
       <circle r={r} fill={visited.has(p.id)?'#137967':'#ef9519'} stroke="white" strokeWidth={r*.24}/>
-      {label&&<text y={-r*1.65} textAnchor="middle" fontSize={Math.max(r*2.05,11/px)} fontWeight="700" fill="#17354b" stroke="white" strokeWidth={r*.47} paintOrder="stroke">{p.name}</text>}
+      {offset!==undefined&&<text y={offset} dominantBaseline="central" textAnchor="middle" fontSize={font} fontWeight="700" fill="#17354b" stroke="white" strokeWidth={r*.47} paintOrder="stroke">{p.name}</text>}
      </g>;
     })}
     <path d="M0 -22L16 16L0 10L-16 16Z" transform={`translate(${here.x} ${here.z}) rotate(${here.angle}) scale(${r/13})`} stroke="white" strokeWidth={3} fill="#245bd5" pointerEvents="none"/>

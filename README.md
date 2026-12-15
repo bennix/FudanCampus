@@ -2,11 +2,11 @@
 
 ## 邯郸校区地图与街景
 
-[校园地图](https://bennix.github.io/FudanCampus/?map) · [日月西路](https://bennix.github.io/FudanCampus/?view=riyue) · [光华大道](https://bennix.github.io/FudanCampus/?view=avenue) · [相辉堂正面](https://bennix.github.io/FudanCampus/?view=xianghui-front) · [理科图书馆](https://bennix.github.io/FudanCampus/?view=library) · [化学楼](https://bennix.github.io/FudanCampus/?view=chemistry)
+[校园地图](https://bennix.github.io/FudanCampus/?map) · [北区体育馆](https://bennix.github.io/FudanCampus/?view=gym) · [立人生物楼](https://bennix.github.io/FudanCampus/?view=liren) · [屠海鸣图书馆](https://bennix.github.io/FudanCampus/?view=tu-library) · [日月西路](https://bennix.github.io/FudanCampus/?view=riyue) · [光华大道](https://bennix.github.io/FudanCampus/?view=avenue) · [相辉堂正面](https://bennix.github.io/FudanCampus/?view=xianghui-front) · [理科图书馆](https://bennix.github.io/FudanCampus/?view=library) · [化学楼](https://bennix.github.io/FudanCampus/?view=chemistry)
 
 在首页选择「校园地图」，或在鸟瞰和步行模式按 M。拖动地图，用滚轮、双指或加减按钮缩放，选择建筑或点选校园内的位置即可前往。「我的位置」显示当前虚拟视角或步行位置。打卡记录保存在当前浏览器。地图与三维场景共用坐标，比例尺仅用于场景内估距。
 
-保留原校门和照片确认过的建筑细节，补充相辉堂南立面、理科图书馆与化学楼入口、道路铺装、绿化和路灯。南侧有 128 处建筑轮廓，其中 54 处暂未核实名称。北区按 121 个宿舍编号及留学生公寓重建。缺少实测数据的楼高、门窗、道路和植栽为近似复原。
+保留原校门和照片确认过的建筑细节，补充相辉堂南立面、理科图书馆与化学楼入口、道路铺装、绿化和路灯。南侧有 128 处建筑轮廓，其中 54 处暂未核实名称。北区按 121 个宿舍编号及留学生公寓重建。北区体育馆采用斜向轮廓、两层大窗、白色竖肋和采光屋面。本部、老校园与东区重建了 87 栋原来共用方窗的建筑。其中 64 栋将开放轮廓配准到旧图地块，其余 23 栋保留旧图地块，按楼型制作立面。缺少实测数据的楼高、门窗、道路和植栽为近似复原。
 
 ### 致谢
 
@@ -14,9 +14,13 @@
 
 ### 重新生成邯郸校区补充模型
 
-在仓库根目录执行。需要 Node.js 22.13 以上、web 依赖及 Python 3.10 以上和 Shapely 2.1。南北区地图 JSON 已随仓库提交。仅在重新提取数据时，先检出 Fudan World 的 `def48a4ff7f7b3ecd2bfad98c16e91c82d34e0b9` 版本，再运行 `python3 scripts/extract_south.py /path/to/fudan-world`。
+在仓库根目录执行。需要 Node.js 22.13 以上、web 依赖及 Python 3.10 以上和 Shapely 2.1。各区地图 JSON 已随仓库提交。仅在重新提取数据时，先检出 Fudan World 的 `def48a4ff7f7b3ecd2bfad98c16e91c82d34e0b9` 版本，再运行 `python3 scripts/extract_south.py /path/to/fudan-world`。
 
 ```sh
+# 轮廓改变后，先更新楼体和屋顶投影，再按新轮廓铺路、清理树木。
+node web/build-fudan-world.mjs
+node web/build-walk-collision.mjs
+python3 scripts/union_walk_interiors.py
 python3 scripts/build_campus_plan.py
 node web/build-campus-tree-lods.mjs
 node web/build-fudan-world.mjs
@@ -35,7 +39,7 @@ npm --prefix web run build:pages
 
 ### 弱网加载
 
-首页按屏幕尺寸选择校门照片，进入场景后才下载三维渲染代码。校园先显示楼栋轮廓，模型请求按当前位置排序。近处楼栋依次加载远景、中景、近景模型。浏览器报告慢速网络、开启节省流量，或实际模型传输持续偏慢时，同时只下载一个模型，并暂缓超过 1 MiB 的细节层。失败的请求退避重试，已显示的模型仍可浏览。步行碰撞数据独立压缩传输，准备好即可起步。
+首页按屏幕尺寸选择校门照片，进入场景后才下载三维渲染代码。单独打开地图时暂停三维下载。进入场景优先加载目标建筑和地面，步行与电影巡游先准备首景。Pages 构建为适合压缩的远景和中景 GLB 生成 gzip 副本，浏览器不支持解压或下载失败时回退到原模型。相同内容的精度档只下载一次。近处楼栋依次加载远景、中景、近景模型。浏览器报告慢速网络、开启节省流量，或实际模型传输持续偏慢时，同时只下载一个模型，并暂缓超过 1 MiB 的细节层。失败的请求退避重试，已显示的模型仍可浏览。步行碰撞数据先按毫米做坐标差分再压缩，构建时逐字节验证还原结果。
 
 ## 实景校园与室外步行漫游
 
@@ -96,7 +100,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## 建筑标签
 
-149 栋建筑各有一个标签，另有 10 个庭院、校门等地标标签。自动详略模式在远景显示编号、近景显示名称；悬停显示名称，点击标签靠近建筑。可选“全部名称”或关闭。N / A 编号是为了唯一标识地图中原编号不清或未标名的楼栋，不代表校方正式编号。
+地图和三维场景共用 `web/public/buildings.json` 的名称和锚点。自动详略模式优先显示选中目标和附近地标。点击楼体或标签可前往，放大地图可见更多楼名。国旗坪和光华楼前草坪分别标注。旧图中 97 号宣传文化干部培训中心仅见图例，坐标待核。N、S、A 前缀为内部索引。
 
 ## 文件
 
@@ -138,7 +142,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## 北区体育馆、北区食堂与仓库（3 / 5 / 7）
 
-三栋位于北区公共分区 `03`，地图 footprint 与标签编号不变。造型数据在 `scripts/north_buildings_specs.json`，Blender 完整重建时由 `scripts/north_buildings_common.py` 生成；无照片处按典型校园体育馆、食堂与仓储库房推断立面。
+网页版北区体育馆采用 Fudan World 整理的开放轮廓（OSM way 296012278），在 `web/build-fudan-world.mjs` 中按地图配准重建。三档共用 `models/handan/gym-near.glb`。校门、食堂和仓库的实景成果保留。以下流程用于维护原始 Blender 模块，重新导出后请按本页顶部步骤生成网页版。
 
 在无 Blender 时可从仓库根目录生成／更新 GLB 与清单：
 
@@ -151,7 +155,7 @@ powershell -ExecutionPolicy Bypass -File scripts/strip_modular_from_shared.ps1
 
 ## 多人协作：分栋模型
 
-网页读取 `web/public/campus-manifest.json`。原八栋地标的远景网格曾因 2.5% 全局减面而缺墙、碎裂，现首屏直接复用完整单体，不再二次加载同一文件；寒冰馆保留独立验收的远景模型，240 米内加载完整单体。标签沿用原建筑编号。正门朝外仍为正南。
+网页从 `web/public/campus-lod.json` 读取实际渲染的模型，`web/public/campus-manifest.json` 记录原模块。原八栋地标的远景网格曾因 2.5% 全局减面而缺墙、碎裂，现首屏直接复用完整单体，不再二次加载同一文件；寒冰馆保留独立验收的远景模型，240 米内加载完整单体。标签沿用原建筑编号。正门朝外仍为正南。
 
 光华楼前庭当前使用独立交付模型。东花园采光顶前的大树依实拍重建低分叉、横向粗枝及枝梢粉白花簇，保留冠层透空；爱心雕塑完整移至蓝色椅背后，网页间距约 7.7 厘米。可用 `?view=cherry` 或 `?view=heart` 直达预览。当前可编辑源为 [春樱场景](field-review/guanghua-spring-v1/guanghua-spring-branch-led-v2.blend)，目标与保护说明见 [修正记录](field-review/guanghua-spring-v1/edit-contract.md)。
 
@@ -194,7 +198,7 @@ RENDER_VIEWS=none /Applications/Blender.app/Contents/MacOS/Blender -b -t 8 --pyt
 
 桌面与移动浏览器统一使用远、中、近三档模型。首屏仅加载 132 个总览资源（约 35.02 MB、2,043,041 个三角面）；靠近后按距离、覆盖范围和面数预算加载细节，远离时恢复总览并释放细节几何、材质与贴图。切换边界保留 25% 缓冲区，快速跳转取消过期请求；失败保留现有模型并延迟重试。
 
-自动适配根据粗指针和 CPU 核数选择省电档，也可手动选择省电或高画质。省电档总可见几何预算 350 万三角面、普通单体细节不超过 18 万面，独立春樱近景允许 75 万面、最多 3 个细节和 1 个并发请求，像素比最高 1.25、30 FPS 上限、关闭阴影。桌面高画质预算 500 万面、最多 6 个细节和 2 个并发请求，60 FPS 上限、2048 阴影。静止时不重复渲染，后台标签页暂停渲染。预算不包含升级过程中短暂共存的旧模型和解析缓冲；这不是实际手机帧率保证。
+自动适配根据粗指针和 CPU 核数选择省电档，也可手动选择省电或高画质。省电档总可见几何预算 350 万三角面、普通单体细节不超过 18 万面，独立春樱近景允许 75 万面、最多 3 个普通建筑细节和 3 个并发请求，像素比最高 1.25、30 FPS 上限、关闭阴影。桌面高画质预算 500 万面、最多 6 个普通建筑细节和 5 个并发请求，60 FPS 上限、2048 阴影。静止时不重复渲染，后台标签页暂停渲染。预算不包含升级过程中短暂共存的旧模型和解析缓冲；这不是实际手机帧率保证。
 
 源模型更新后重建 LOD，再发布（构建前自动校验源版本与资源哈希，防止发布过期模型）：
 

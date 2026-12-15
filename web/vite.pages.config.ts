@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 
 const base = '/FudanCampus/';
@@ -38,6 +39,23 @@ export default defineConfig({
             for (const part of descriptor.parts) copy(path.join(path.dirname(asset.url), part.url));
           }
         }
+        // Pages does not reliably apply HTTP compression to binary GLBs.
+        // Keep originals available for older browsers and for direct model links.
+        const sizes = new Map<string, number>();
+        for (const {tiers} of lod.assets) {
+          for (const [tier, file] of tiers.slice(0, 2).entries()) {
+            const target = path.join(out, file.url);
+            // Reserve Pages storage for the original high-resolution models.
+            const threshold = file.bytes * (tier === 0 ? .9 : .7);
+            if (!sizes.has(target)) {
+              const packed = gzipSync(fs.readFileSync(target));
+              sizes.set(target, packed.length);
+              if (packed.length < threshold) fs.writeFileSync(target + '.bin', packed);
+            }
+            if (sizes.get(target)! < threshold) file.packedBytes = sizes.get(target);
+          }
+        }
+        fs.writeFileSync(path.join(out, 'campus-lod.json'), JSON.stringify(lod));
       },
     },
     {

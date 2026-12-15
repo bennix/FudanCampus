@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "triangles": 561235,
-  "bytes": 20204460,
-  "sha256": "2cabe01ce68ea746cb249686c5fa8fa9242153d18e96fcb2e0aa4f68580f8280",
+  "triangles": 467430,
+  "bytes": 16827480,
+  "sha256": "43638a6fd6e4c3b9ef9824f4d26de72deec27437ce3db34d52433dc3e35cebb7",
   "sourceRevisions": [
     [
       "shared-00",
@@ -10,15 +10,15 @@
     ],
     [
       "shared-01",
-      "6d0a09e41316"
+      "cc1e7226f241"
     ],
     [
       "shared-04",
-      "fcf63fe1ba04"
+      "708baf1dd457"
     ],
     [
       "shared-05",
-      "e6696c3a05be"
+      "bb054949dde3"
     ],
     [
       "shared-58",
@@ -26,7 +26,7 @@
     ],
     [
       "buildings-3",
-      "3abdbc594262"
+      "01a6a6245b81"
     ],
     [
       "buildings-5",
@@ -330,7 +330,7 @@
     ],
     [
       "shared-02",
-      "34d068aefeae"
+      "5cbe970f9ba2"
     ],
     [
       "buildings-17",
@@ -694,7 +694,7 @@
     ],
     [
       "campus-tree--4_-1",
-      "0fa77ae5d291"
+      "0254165ce41a"
     ],
     [
       "campus-tree--3_-1",
@@ -830,7 +830,7 @@
     ],
     [
       "shared-south-avenues",
-      "f87e5c2f60a7"
+      "e93b8ab312dd"
     ],
     [
       "shared-south-academic",

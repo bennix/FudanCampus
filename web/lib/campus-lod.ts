@@ -2,8 +2,35 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {allocateTiers,type Tier} from './lod-policy';
-export type LodAsset={id:string;name:string;labelPosition?:[number,number,number];position:[number,number,number];rotation:[number,number,number];bounds:{min:[number,number,number];max:[number,number,number]};nearDistance:number;mediumDistance:number;tiers:{url:string;revision:string;bytes:number;triangles:number}[]};
+export type LodAsset={id:string;name:string;labelPosition?:[number,number,number];position:[number,number,number];rotation:[number,number,number];bounds:{min:[number,number,number];max:[number,number,number]};nearDistance:number;mediumDistance:number;tiers:{url:string;revision:string;bytes:number;packedBytes?:number;triangles:number}[]};
 export type LodManifest={version:number;assets:LodAsset[]};
+// A preset may look at a landmark from far outside its bounding box.
+const landmarks:Record<string,string>={
+ gate:'65',chemistry:'55',library:'56',physics:'20',guanghua:'27',xianghui:'29',zibin:'43',
+ teaching4:'17',teaching:'46',office:'51',hanbing:'42',yifu:'16','yifu-science':'14',
+ canteen:'5',gym:'3',warehouse:'7',
+};
+export function viewAssets(key:string):string[]{
+ const stem=key.split('-')[0],building=landmarks[key]??landmarks[stem];
+ if(building){
+  const ids=['buildings-'+building];
+  if(['chemistry','library'].includes(key))ids.push('shared-landscape-front-science');
+  if(stem==='xianghui')ids.push('shared-landscape-front-xianghui');
+  if(stem==='guanghua')ids.push('shared-guanghua-landscape');
+  return ids;
+ }
+ if(['teaching3','yeyaozhen','xiyuan'].includes(stem))return ['photo-'+stem+'-structure','photo-'+stem+'-surface'];
+ if(['wenke','bookstore','teaching5','teaching6','arts-library','south'].includes(key))return ['shared-south-academic'];
+ if(['zhengda','south-pool','south-campus'].includes(key))return ['shared-south-sports'];
+ if(key==='south-dining')return ['shared-south-residences'];
+ if(key==='dormitories')return ['shared-03','shared-03-north2','shared-03-north3'];
+ if(stem==='cherry'||stem==='heart')return ['shared-guanghua-landscape','guanghua-cherry'];
+ if(stem==='claimed')return ['buildings-46','buildings-51','shared-claimed-46-51-landscape'];
+ if(key==='riyue'||key==='avenue')return ['shared-south-avenues'];
+ if(key==='statue')return ['shared-58'];
+ if(key==='overview'||key==='map')return ['shared-00','buildings-27','shared-south-avenues','shared-south-landscape'];
+ return [];
+}
 export function disposeGroup(group:THREE.Object3D){
  const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>(),textures=new Set<THREE.Texture>();
  group.traverse(o=>{if(o instanceof THREE.Mesh){if(o instanceof THREE.InstancedMesh)o.dispose();geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material]){materials.add(m);for(const v of Object.values(m))if(v instanceof THREE.Texture)textures.add(v);}}});
@@ -29,14 +56,33 @@ export class CampusLod {
  }
  private entries:{asset:LodAsset;box:THREE.Box3;far:THREE.Group;ready:boolean;detail?:THREE.Group;current:Tier;target:Tier;wanted:Tier;request?:AbortController;retryAt:number;failures:number}[]=[];
  private pending=new Set<AbortController>();
+ private queue:typeof this.entries=[];
+ private cursor=0;
+ pause(){this.queue=[];}
  constructor(private root:THREE.Group,private base:string,private mobile:boolean,private prepare:(g:THREE.Group)=>void,private changed:()=>void,private onProgress:(progress:LodProgress)=>void=()=>{}){}
  private async load(asset:LodAsset,tier:Tier,signal:AbortSignal){
   const file=asset.tiers[tier];const url=new URL(file.url,this.base);url.searchParams.set('v',file.revision);
   const started=performance.now();
-  const response=await fetch(url,{signal});if(!response.ok)throw Error(`${asset.name}: ${response.status}`);
-  const data=await response.arrayBuffer();if(signal.aborted)throw new DOMException('Aborted','AbortError');
+  let data:ArrayBuffer|undefined;
+  if(file.packedBytes&&typeof DecompressionStream==='function'){
+   const packed=new URL(url);packed.pathname+='.bin';
+   try{
+    const response=await fetch(packed,{signal});
+    if(response.ok&&response.body){
+     const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+     if(bytes.byteLength===file.bytes)data=bytes;
+    }
+   }catch(error){if(signal.aborted)throw error;}
+  }
+  const transferred=data?file.packedBytes!:file.bytes;
+  if(!data){
+   const response=await fetch(url,{signal});
+   if(!response.ok)throw Error(`${asset.name}: ${response.status}`);
+   data=await response.arrayBuffer();
+  }
+  if(signal.aborted)throw new DOMException('Aborted','AbortError');
   const elapsed=performance.now()-started;
-  if(data.byteLength>=32768&&elapsed>1500&&data.byteLength/elapsed<180)this.slowUntil=performance.now()+30000;
+  if(transferred>=32768&&elapsed>1500&&transferred*this.active/elapsed<180)this.slowUntil=performance.now()+30000;
   const gltf=await this.loader.parseAsync(data,new URL('.',url).href);const g=gltf.scene;
   if(this.stopped||signal.aborted){disposeGroup(g);throw new DOMException('Aborted','AbortError');}
   g.userData.lodAssetId=asset.id;g.position.fromArray(asset.position);g.rotation.fromArray(asset.rotation);this.prepare(g);return g;
@@ -59,32 +105,56 @@ export class CampusLod {
 
  }
 
- update(camera:THREE.Camera){
+ update(camera:THREE.Camera,focus:readonly string[]=[],essentialsOnly=false){
   if(this.stopped)return;
   camera.updateMatrixWorld();
   const camPos=camera.getWorldPosition(this.camPos);
   const items=this.entries.map(e=>({id:e.asset.id,distance:e.box.distanceToPoint(camPos),priority:e.box.distanceToPoint(camPos)+e.box.getSize(new THREE.Vector3()).length()*.075,current:e.current,nearDistance:e.asset.nearDistance,mediumDistance:e.asset.mediumDistance,triangles:e.asset.tiers.map(t=>t.triangles)}));
+  // Reserve detail for the selected facade before nearby street furniture.
+  for(const item of items){
+   const rank=focus.indexOf(item.id);
+   if(rank>=0)item.priority=-1000+rank;
+  }
   const limited=this.constrained();
   const targets=allocateTiers(items,this.mobile||!!limited);
   for(const e of this.entries){
    let wanted=targets.get(e.asset.id)!;
    if(limited&&wanted>0&&e.asset.tiers[wanted].bytes>1024*1024)wanted=e.asset.tiers[1].bytes<=1024*1024?1:0;
+   // Some tiers point at byte-identical files. Keep the existing GPU objects.
+   const tiers=e.asset.tiers;
+   while(wanted>0&&tiers[wanted].revision&&tiers[wanted].revision===tiers[wanted-1].revision)wanted=(wanted-1) as Tier;
    e.target=wanted;
    if(!e.ready)wanted=0;
-   if(wanted===2&&e.current===0)wanted=1;
+   if(wanted===2&&e.current===0&&(!tiers[1].revision||tiers[0].revision!==tiers[1].revision))wanted=1;
    if(e.wanted!==wanted){e.request?.abort();e.retryAt=0;e.failures=0;}
    e.wanted=wanted;
    // Downgrade immediately, retain the overview while a replacement is loading.
    if(e.current>wanted){if(e.detail){this.root.remove(e.detail);disposeGroup(e.detail);e.detail=undefined;}e.far.visible=true;e.current=0;this.changed();}
   }
-  // Load the street surface and trunks before floating crowns or facade detail.
-  for(const [index,e] of this.entries.entries()){
-   if(!e.ready&&['shared-00','shared-05','shared-south-avenues','shared-south-landscape'].includes(e.asset.id))
-    items[index].priority=items[index].distance-500;
-  }
-  for(const item of items.sort((a,b)=>a.priority-b.priority)){
-   if(this.active>=(this.mobile||limited?1:2))break;
-   const e=this.entries.find(e=>e.asset.id===item.id)!;
+  // Load visible ground with the selected landmark. Only then upgrade trees
+  // or transfer distant districts. The camera can reprioritize pending work.
+  const street=camPos.z>32?'shared-south-landscape':'shared-south-avenues';
+  const ranked=items.map((item,i)=>{
+   const entry=this.entries[i];
+   let priority=item.priority;
+   if(!entry.ready){
+    if(item.id==='shared-00'||item.id===street||item.id==='shared-05')priority=Math.min(priority,-900);
+    else if(item.id.startsWith('buildings-'))priority-=25;
+   }else priority=priority<0?-800:priority+16;
+   return {entry,priority};
+  });
+  this.queue=ranked.filter(({entry,priority})=>!essentialsOnly||(!entry.ready&&priority< -850))
+   .sort((a,b)=>a.priority-b.priority).map(item=>item.entry);
+  this.cursor=0;
+  this.drain();
+  this.report();
+ }
+
+ private drain(){
+  if(this.stopped)return;
+  const limit=this.constrained()?1:this.mobile?3:5;
+  while(this.cursor<this.queue.length&&this.active<limit){
+   const e=this.queue[this.cursor++];
    if(e.request||(e.ready&&e.wanted===e.current)||performance.now()<e.retryAt)continue;
    const tier=e.wanted,request=new AbortController();e.request=request;this.pending.add(request);this.active++;
    this.load(e.asset,tier,request.signal).then(g=>{
@@ -94,9 +164,12 @@ export class CampusLod {
     if(tier===0){this.root.remove(e.far);disposeGroup(e.far);e.far=g;e.ready=true;}
     else{e.detail=g;e.far.visible=false;}
     e.current=tier;e.failures=0;this.changed();
-   }).catch(error=>{if(!request.signal.aborted&&!this.stopped){console.warn('LOD detail unavailable; overview retained',e.asset.id,error);e.failures++;e.retryAt=performance.now()+Math.min(60000,5000*2**e.failures);}}).finally(()=>{if(e.request===request)e.request=undefined;this.pending.delete(request);this.active--;this.report();});
+   }).catch(error=>{if(!request.signal.aborted&&!this.stopped){console.warn('LOD detail unavailable; overview retained',e.asset.id,error);e.failures++;e.retryAt=performance.now()+Math.min(60000,5000*2**e.failures);}}).finally(()=>{if(e.request===request)e.request=undefined;this.pending.delete(request);this.active--;
+    // Refill free network slots without waiting for the camera's next update.
+    if(!this.constrained()||e.current===e.target||e.failures)this.drain();
+    this.report();
+   });
   }
-  this.report();
  }
  stats(){
   let ready=0,far=0,medium=0,near=0,triangles=0;
@@ -107,5 +180,5 @@ export class CampusLod {
   }
   return {total:this.entries.length,ready,far,medium,near,triangles};
  }
- dispose(){this.stopped=true;this.pending.forEach(r=>r.abort());for(const e of this.entries){this.root.remove(e.far);disposeGroup(e.far);if(e.detail){this.root.remove(e.detail);disposeGroup(e.detail);}}this.entries=[];}
+ dispose(){this.stopped=true;this.pause();this.pending.forEach(r=>r.abort());for(const e of this.entries){this.root.remove(e.far);disposeGroup(e.far);if(e.detail){this.root.remove(e.detail);disposeGroup(e.detail);}}this.entries=[];}
 }

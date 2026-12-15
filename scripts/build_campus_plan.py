@@ -10,7 +10,7 @@ north = json.loads((pub/'north-map.json').read_text())
 interiors = json.loads((pub/'walk-interiors.json').read_text())
 shells = [geo.Polygon(p['rings'][0], p['rings'][1:]) for p in interiors if -340 < p['bounds'][1] < 0]
 shells.extend(geo.Polygon(b['ring']) for b in north['buildings'])
-shells.extend([geo.box(-481,-544,-441,-485),geo.box(-376,-533,-326,-487),geo.box(-510,-492,-501,-482),geo.box(-320,-460,-307,-444)])
+shells.extend([geo.Polygon(north["gym"]["ring"]),geo.box(-376,-533,-326,-487),geo.box(-510,-492,-501,-482),geo.box(-320,-460,-307,-444)])
 plan = {'credit': south['credit'], 'source': south['source'], 'surface': [], 'trees': [], 'lamps': []}
 
 def rings(g):
@@ -132,6 +132,14 @@ for x,z,angle in [(-56,-111,0),(-56,-129,0),(-20,-111,0),(-20,-129,0),(-40,-27,0
 plan['context'] = south['context']
 plan['land'] = polygons(union_all(land).buffer(3).simplify(1))
 plan['buildings'] = [rings(p.simplify(.3)) for p in shells if p.area>6] + [[b['ring']] for b in south['buildings']]
+# Associate each clickable roof with the same destination as its 3D label.
+places = json.loads((pub/'buildings.json').read_text())['buildings']
+points = [(b['id'],geo.Point(b['position'][::2])) for b in places if b['category']=='building']
+plan['buildingIds'] = []
+for ring,*holes in plan['buildings']:
+    shape = geo.Polygon(ring,holes)
+    dist,identity = min((shape.distance(point),name) for name,point in points)
+    plan['buildingIds'].append(identity if dist<7 else None)
 plan['roads'] = polygons(asphalt) + [[r,*holes] for kind,r,*holes in south['ground'] if kind=='road']
 plan['roads'] += [[list(geo.box(-449,-5,505,13).exterior.coords)]]
 plan['green'] = [[r,*holes] for kind,r,*holes in south['ground'] if kind in ['court','field']]

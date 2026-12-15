@@ -1,7 +1,8 @@
+import {loadVertices} from '../lib/walk-transfer.mjs';
 import * as T from 'three';
 import { finish,skyline } from './finish';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { CampusLod } from '../lib/campus-lod';
+import { CampusLod, viewAssets } from '../lib/campus-lod';
 import { WalkWorld, Walker } from '../lib/campus-walk';
 import { createGateArms } from '../lib/gate-arms.mjs';
 import { lightRig, prepare } from './lighting';
@@ -85,11 +86,9 @@ async function change(next){
   if(next==='walk'&&!world){
     const button=$('[data-mode=walk]');button.disabled=true;$('#hint').textContent='正在加载室外碰撞…';
     try{
-      const zip=typeof DecompressionStream==='function';
-      const [mesh,areas]=await Promise.all([fetch(zip?'../walk-collision-packed.bin':'../walk-collision.bin'),fetch('../walk-interiors.json')]);
-      if(!mesh.ok||!areas.ok)throw Error('碰撞数据不可用');
-      const buffer=await (zip?new Response(mesh.body.pipeThrough(new DecompressionStream('gzip'))):mesh).arrayBuffer();
-      world=new WalkWorld(new Float32Array(buffer),await areas.json());
+      const [vertices,areas]=await Promise.all([loadVertices('../'),fetch('../walk-interiors.json')]);
+      if(!areas.ok)throw Error('碰撞数据不可用');
+      world=new WalkWorld(vertices,await areas.json());
     }catch(error){$('#hint').textContent='无法载入步行数据，请重试';console.error(error);return;}
     finally{button.disabled=false;}
   }
@@ -139,12 +138,13 @@ function travel(dt){
   camera.position.y+=Math.sin(Math.PI*t)*(index===0?5:.45);camera.lookAt(shot.t);
 }
 const url=new URL('../campus-lod.json',location.href);
+const shotAssets=['guanghua','cherry','gate','xiyuan','teaching3','library','overview'].map(viewAssets);
 const lod=new CampusLod(model,url.href,mobile,prepare,()=>dirty=true);
 function frame(now){
   if(document.hidden)return;
   const dt=Math.min(.075,(now-last)*.001);last=now;clock+=dt;
   if(walker)move(dt);else if(mode==='tour'&&ready)travel(dt);else controls.update();
-  if(now-refresh>180||refresh<0||dirty){lod.update(camera);refresh=now;}
+  if(now-refresh>180||refresh<0||dirty){lod.update(camera,walker?[]:shotAssets[index],!ready&&index===0);refresh=now;}
   if(dirty){
     renderer.shadowMap.needsUpdate=true;dirty=false;
     if(!ready&&['shared-00','buildings-27','shared-guanghua-landscape'].every(id=>model.children.some(g=>g.userData.lodAssetId===id))){

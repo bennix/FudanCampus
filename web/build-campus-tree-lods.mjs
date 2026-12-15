@@ -16,6 +16,7 @@ const tiles=new Map();let crowns=0;
 // legacy planting. Process trunks first so each crown follows its own tree.
 const plan=JSON.parse(fs.readFileSync(new URL('campus-plan.json',pub)));
 const streets=plan.surface.filter(([type])=>type==='shoulder');
+const plots=JSON.parse(fs.readFileSync(new URL('main-map.json',pub))).buildings;
 function contains(ring,x,z){
  let inside=false;
  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
@@ -40,7 +41,7 @@ for(const node of [...source.getRoot().listNodes()].sort((a,b)=>Number(isCrown(a
    const lo=new Vector3(Infinity,Infinity,Infinity),hi=new Vector3(-Infinity,-Infinity,-Infinity);for(const v of points){lo.min(v);hi.max(v);}const center=lo.clone().add(hi).multiplyScalar(.5),radius=hi.clone().sub(lo).multiplyScalar(.5);
    const {x,z}=center;
    if(!isCrown(node)){
-    const clear=z< -345||streets.some(([,outer,...holes])=>contains(outer,x,z)&&!holes.some(h=>contains(h,x,z)));
+    const clear=z< -345||plots.some(b=>contains(b.ring,x,z))||streets.some(([,outer,...holes])=>contains(outer,x,z)&&!holes.some(h=>contains(h,x,z)));
     if(clear)removed.add(id);
     trunks.push({x,z,clear});
     continue;

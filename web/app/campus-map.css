@@ -50,3 +50,4 @@
  footer .note a:nth-last-child(-n+2){display:none}
  .xr-entry:disabled{display:none}
 }
+.map-pane path[data-place]:hover{cursor:pointer;fill:#759cbb}

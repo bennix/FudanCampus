@@ -2,6 +2,25 @@ import * as THREE from 'three';
 
 // Dimensions in metres, relative to the centre used by chemistry_geometry.py.
 export function buildingDetails(id: string) {
+  if (id === 'buildings-3') {
+    // The front frame runs along the long southeast wall in the local gym coordinates.
+    const canvas = document.createElement('canvas');
+    canvas.width = 768;
+    canvas.height = 96;
+    const ctx = canvas.getContext('2d')!;
+    ctx.font = '600 68px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fff0cb';
+    ctx.fillText('北 区 体 育 馆', 384, 72);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(6, .75),
+      new THREE.MeshBasicMaterial({map, transparent: true, depthWrite: false}));
+    sign.rotation.y = Math.atan2(54.504, 40.088);
+    sign.position.set(5.823, 5.2, 6.711);
+    sign.translateZ(3.01);
+    return sign;
+  }
   if (!['buildings-20', 'buildings-55', 'buildings-56'].includes(id)) return;
   const parts: THREE.Matrix4[] = [];
   const box = (
