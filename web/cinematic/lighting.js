@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {finishSurface} from '../lib/campus-surfaces';
+import {finishSurface,prepareGuanghuaMaterial} from '../lib/campus-surfaces';
 import { buildingDetails, detailSurface } from '../lib/campus-details';
 import { removeBakedArms } from '../lib/gate-arms.mjs';
 import { patchIds, pruneLegacyPatch } from '../app/CampusPatch';
@@ -151,7 +151,11 @@ export function prepare(group){
     const road=id==='shared-00'&&/road|path/i.test(o.name);
     const terrain=id==='shared-guanghua-landscape'&&o.userData.feature_id==='GROUND';
     for(const m of [o.material].flat()){
-      if(!seen.has(m)){if(!finishSurface(m,id))surface(m,!claimed&&!refined);seen.add(m);}
+      if(!seen.has(m)){
+        if(!finishSurface(m,id))surface(m,!claimed&&!refined);
+        if(id==='buildings-27')prepareGuanghuaMaterial(m);
+        seen.add(m);
+      }
       if(road||terrain){m.polygonOffset=true;m.polygonOffsetFactor=road?0:2;m.polygonOffsetUnits=road?-1:4;}
     }
     o.castShadow=!road&&!terrain&&!o.name.includes('Continuous');o.receiveShadow=true;

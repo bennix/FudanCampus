@@ -1,4 +1,22 @@
-import type {MeshStandardMaterial} from 'three';
+import {ShaderChunk,type MeshStandardMaterial} from 'three';
+
+// Guanghua stores occlusion, roughness and metalness in one RGB texture.
+// Keep one sampler and UV varying across LOD changes, including the tour's glass shader.
+export function prepareGuanghuaMaterial(m:MeshStandardMaterial){
+ if(!m.aoMap||m.aoMap!==m.roughnessMap||m.aoMap!==m.metalnessMap)return;
+ const compile=m.onBeforeCompile,key=m.customProgramCacheKey();
+ m.roughnessMap=m.metalnessMap=null;
+ m.customProgramCacheKey=()=>key+'-guanghua-orm';
+ m.onBeforeCompile=function(shader,renderer){
+  compile.call(this,shader,renderer);
+  shader.fragmentShader=shader.fragmentShader
+   .replace('#include <roughnessmap_fragment>',`
+    vec3 guanghuaOrm = texture2D( aoMap, vAoMapUv ).rgb;
+    float roughnessFactor = roughness * guanghuaOrm.g;`)
+   .replace('#include <metalnessmap_fragment>','float metalnessFactor = metalness * guanghuaOrm.b;')
+   .replace('#include <aomap_fragment>',ShaderChunk.aomap_fragment.replace('texture2D( aoMap, vAoMapUv )','guanghuaOrm'));
+ };
+}
 
 // Work in world metres. Meshopt stores quantized positions with a different
 // transform on every mesh, so local repeats would jump between detail tiers.

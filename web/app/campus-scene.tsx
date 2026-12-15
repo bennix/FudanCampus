@@ -1,6 +1,6 @@
 'use client';
 import CampusMap,{mapNumber,markVisit,visitedPlaces,type Location} from './CampusMap';
-import {finishSurface} from '../lib/campus-surfaces';
+import {finishSurface,prepareGuanghuaMaterial} from '../lib/campus-surfaces';
 import FieldPhotos from './FieldPhotos';
 import {createCampusXR} from './CampusXR';
 import {patchIds,patchPose,pruneLegacyPatch} from './CampusPatch';
@@ -312,6 +312,7 @@ export default function CampusScene(){
    if(o instanceof THREE.Mesh){
     const materials=Array.isArray(o.material)?o.material:[o.material];
     for(const material of materials){
+     if(assetId==='buildings-27'&&material instanceof THREE.MeshStandardMaterial)prepareGuanghuaMaterial(material);
      for(const value of Object.values(material)){
       if(value instanceof THREE.Texture){
        value.anisotropy=textureAnisotropy;value.minFilter=THREE.LinearMipmapLinearFilter;value.magFilter=THREE.LinearFilter;value.needsUpdate=true;
