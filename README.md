@@ -1,5 +1,32 @@
 # 校园场景复原
 
+## 邯郸校区地图与街景
+
+[校园地图](https://bennix.github.io/FudanCampus/?map) · [日月西路](https://bennix.github.io/FudanCampus/?view=riyue) · [光华大道](https://bennix.github.io/FudanCampus/?view=avenue) · [相辉堂正面](https://bennix.github.io/FudanCampus/?view=xianghui-front) · [理科图书馆](https://bennix.github.io/FudanCampus/?view=library) · [化学楼](https://bennix.github.io/FudanCampus/?view=chemistry)
+
+在首页选择「校园地图」，或在鸟瞰和步行模式按 M。拖动地图，用滚轮、双指或加减按钮缩放，选择建筑或点选校园内的位置即可前往。「我的位置」显示当前虚拟视角或步行位置。打卡记录保存在当前浏览器。地图与三维场景共用坐标，比例尺仅用于场景内估距。
+
+保留原校门和照片确认过的建筑细节，补充相辉堂南立面、理科图书馆与化学楼入口、道路铺装、绿化和路灯。南侧有 128 处建筑轮廓，其中 54 处暂未核实名称。北区按 121 个宿舍编号及留学生公寓重建。缺少实测数据的楼高、门窗、道路和植栽为近似复原。
+
+### 致谢
+
+感谢复旦大学国际关系与公共事务学院（国务学院）硕士研究生郭浩伯。项目使用 [Fudan World](https://github.com/realhansguo-ai/fudan-world) 整理的开放地图数据，参考其楼号、街景和实景校对记录，自行实现模型、材质及地图交互。地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，衍生数据库按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 发布。[数据下载与完整署名](https://bennix.github.io/FudanCampus/model-credits.html#thanks)
+
+### 重新生成邯郸校区补充模型
+
+在仓库根目录执行。需要 Node.js 22.13 以上、web 依赖及 Python 3.10 以上和 Shapely 2.1。南北区地图 JSON 已随仓库提交。仅在重新提取数据时，先检出 Fudan World 的 `def48a4ff7f7b3ecd2bfad98c16e91c82d34e0b9` 版本，再运行 `python3 scripts/extract_south.py /path/to/fudan-world`。
+
+```sh
+python3 scripts/build_campus_plan.py
+node web/build-campus-tree-lods.mjs
+node web/build-fudan-world.mjs
+node web/build-walk-collision.mjs
+python3 scripts/union_walk_interiors.py
+npm --prefix web run test:lod
+npm --prefix web run test:walk
+npm --prefix web run build:pages
+```
+
 ## 本地第一人称漫游
 
 双击 **启动校园.command**，打开校门实景首页，点击「开始步行漫游」从复旦校门外出发。使用 WASD 或方向键走动、Shift 快走，拖动环视；桌面也可点击「鼠标环视」锁定指针。触屏使用方向按钮。步行面板可在校门、化学楼、恒隆物理楼、理科图书馆和光华楼之间切换，打开各站实景照片，或按方向与直线距离步行到下一站。点击「退出步行」返回鸟瞰。
@@ -12,7 +39,7 @@
 
 ## 实景校园与室外步行漫游
 
-首页更新：2026-11-03。建筑视角支持独立网址，切换后可复制地址分享；[化学楼视角](https://bennix.github.io/FudanCampus/?view=chemistry)。化学楼仍为现有模型，10 月 28 日补充照片尚未用于改模。
+建筑视角支持独立网址，切换后可复制地址分享。
 
 [进入校园](https://bennix.github.io/FudanCampus/) · [曦园](https://bennix.github.io/FudanCampus/?view=xiyuan) · [叶耀珍楼](https://bennix.github.io/FudanCampus/?view=yeyaozhen) · [第三教学楼](https://bennix.github.io/FudanCampus/?view=teaching3)
 

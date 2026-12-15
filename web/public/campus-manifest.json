@@ -133,6 +133,69 @@
       "revision": "f4f404ea3d32",
       "bytes": 1562348,
       "editableSource": "field-review/building-refinement/surroundings/surroundings-xianghui-zibin.blend"
+    },
+    {
+      "id": "south-extraSouth",
+      "name": "南侧住宅与附属建筑",
+      "url": "models/handan/extraSouth-near.glb",
+      "revision": "70a9652e5517",
+      "bytes": 783932
+    },
+    {
+      "id": "south-extraAcademic",
+      "name": "南侧教学区附属建筑",
+      "url": "models/handan/extraAcademic-near.glb",
+      "revision": "4f813bf9b840",
+      "bytes": 397464
+    },
+    {
+      "id": "south-avenues",
+      "name": "光华大道与日月路等校园道路",
+      "url": "models/handan/avenues-near.glb",
+      "revision": "225ca835fb21",
+      "bytes": 1602856
+    },
+    {
+      "id": "south-academic",
+      "name": "邯郸路南侧教学区",
+      "url": "models/handan/academic-near.glb",
+      "revision": "9f0c80c86748",
+      "bytes": 951372
+    },
+    {
+      "id": "south-sports",
+      "name": "正大体育馆、南区泳池与一期宿舍",
+      "url": "models/handan/sports-near.glb",
+      "revision": "03744f51f70d",
+      "bytes": 491796
+    },
+    {
+      "id": "south-residences",
+      "name": "南区食堂、学活与宿舍",
+      "url": "models/handan/residences-near.glb",
+      "revision": "122a275c1e80",
+      "bytes": 1535936
+    },
+    {
+      "id": "south-landscape",
+      "name": "南区道路与绿化",
+      "url": "models/handan/landscape-near.glb",
+      "revision": "808db3643817",
+      "bytes": 1178688
+    },
+    {
+      "id": "landscape-front-xianghui",
+      "name": "相辉堂南立面与花境",
+      "url": "models/handan/xianghui-near.glb",
+      "revision": "ea68ad4f58ef",
+      "bytes": 85264
+    },
+    {
+      "id": "landscape-front-science",
+      "name": "理科图书馆与化学楼入口",
+      "url": "models/handan/science-near.glb",
+      "revision": "55632acb03c5",
+      "bytes": 107376
     }
   ],
   "buildings": [
@@ -668,7 +731,7 @@
       "bounds": {
         "min": [
           -25.716190338134766,
-          -2.3841858265427618e-08,
+          -2.3841858265427618e-8,
           -30.033784866333008
         ],
         "max": [
@@ -709,7 +772,7 @@
       "bounds": {
         "min": [
           -23.225475311279297,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           20.934595108032227
         ],
         "max": [

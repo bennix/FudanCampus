@@ -1,0 +1,142 @@
+"""Fit the Handan street network to our preserved buildings. Units are scene metres."""
+import json
+import math
+from pathlib import Path
+from shapely import geometry as geo, union_all
+
+pub = Path(__file__).resolve().parents[1] / 'web/public'
+south = json.loads((pub/'south-map.json').read_text())
+north = json.loads((pub/'north-map.json').read_text())
+interiors = json.loads((pub/'walk-interiors.json').read_text())
+shells = [geo.Polygon(p['rings'][0], p['rings'][1:]) for p in interiors if -340 < p['bounds'][1] < 0]
+shells.extend(geo.Polygon(b['ring']) for b in north['buildings'])
+shells.extend([geo.box(-481,-544,-441,-485),geo.box(-376,-533,-326,-487),geo.box(-510,-492,-501,-482),geo.box(-320,-460,-307,-444)])
+plan = {'credit': south['credit'], 'source': south['source'], 'surface': [], 'trees': [], 'lamps': []}
+
+def rings(g):
+    return [[[round(x, 2), round(z, 2)] for x, z in r.coords[:-1]] for r in [g.exterior, *g.interiors]]
+
+def polygons(g):
+    return [rings(p) for p in getattr(g, 'geoms', [g]) if p.area > .15]
+
+# Same network topology as the avenue survey. Bend and split at local junctions,
+# leaving the gate apron, existing gardens and the 46/51 frontage intact.
+streets = [
+ ('光华大道',7.5,[(-133,-120),(-56,-120),(-20,-120),(56,-120),(126,-116),(192,-117),(257,-119)]),
+ ('日月路',9.4,[(-40,-13),(-40,-27),(-40,-37)]),
+ ('日月西路',6.6,[(-40,-37),(-41,-44),(-46,-49),(-53,-53),(-56,-61),(-56,-120),(-56,-187)]),
+ ('日月东路',6.6,[(-40,-37),(-39,-44),(-34,-49),(-26,-53),(-20,-61),(-20,-120),(-20,-187)]),
+ ('望道路',6.55,[(-132,-53),(-53,-53),(-26,-53),(-12,-53),(16,-55),(56,-56),(191,-58),(257,-58)]),
+ ('相伯路',5.6,[(-214,-185),(-137,-187),(-56,-187),(-20,-187),(54,-186)]),
+ ('理图南路',4.8,[(-132,-77),(-56,-77)]),
+ ('教学区东路',5.6,[(56,-12),(56,-120),(55,-185),(54,-263)]),
+ ('宿舍区西路',4.8,[(126,-116),(126,-58)]),
+ ('宿舍区东路',5.6,[(191,-15),(191,-58),(192,-117),(192,-184)]),
+ ('本部东路',5.6,[(257,-15),(257,-119),(257,-184),(255,-264)]),
+ ('东区北路',5.6,[(282,-257),(370,-256),(477,-256)]),
+ ('东区中路',5.6,[(282,-169),(374,-167),(476,-167)]),
+ ('东区南北路',5.6,[(375,-256),(374,-167),(375,-18)]),
+ ('北区通道',5.6,[(-394,-285),(-392,-340),(-394,-385)]),
+
+]
+roads = [(name, width, geo.LineString(points)) for name,width,points in streets]
+roads += [('北区支路',3.6,geo.LineString(r)) for r in north['roads']]
+mask = union_all(shells).buffer(.45)
+def union_width(extra):
+    return union_all([line.buffer(width/2+extra,quad_segs=4) for name,width,line in roads]).difference(mask).simplify(.075)
+
+asphalt = union_width(0)
+curb = union_width(.18)
+sidewalk = union_width(1.9)
+for key,g in [('shoulder',union_width(2.3)), ('walkway',sidewalk.difference(curb)), ('curb',curb.difference(asphalt)), ('asphalt',asphalt)]:
+    plan['surface'] += [[key,*r] for r in polygons(g)]
+
+# Grass verges and the two long medians. Preserve entrances, sculpture podium,
+# paths to the lawns and the photo-modelled eastern garden.
+verges = union_all([geo.box(-64,-184,-12,-60),geo.box(-131,-133,53,-109),geo.box(-78,-53,-8,-20)])
+paths = union_all([geo.box(-64,-166,-55,-155),geo.box(-43,-189,-36,-48),
+                   geo.box(-50,-74,-30,-59),geo.box(-64,-123,55,-117)])
+lawn = verges.difference(union_all([sidewalk,mask,paths])).simplify(.08)
+plan['surface'] += [['lawn',*r] for r in polygons(lawn)]
+# The surveyed library apron sits at +0.45 m. Fit its driveway between the
+# existing curved ramps and the through lane without burying the lower steps.
+forecourt = geo.box(-131,-87,-64,-58.5).difference(mask)
+drive = geo.box(-99,-86,-78,-77).buffer(1.6).intersection(forecourt)
+for kind,g in [('plaza',forecourt.difference(sidewalk)),('verge',geo.box(-130,-87,-65,-81.6).difference(drive)),
+               ('libraryWalk',sidewalk.intersection(forecourt)),('libraryRoad',asphalt.intersection(forecourt).union(drive))]:
+    plan['surface'] += [[kind,*r] for r in polygons(g)]
+
+# Align paired plane trees to the footways, leaving junctions and doors clear.
+plan['planes'] = []
+for name,width,line in roads:
+    if name not in ('光华大道','日月西路','日月东路'):
+        continue
+    for i in range(5 if name=='光华大道' else 32, int(line.length)-5, 8):
+        a,b=line.interpolate(i),line.interpolate(i+.2)
+        angle=math.atan2(b.y-a.y,b.x-a.x)
+        for side in [-1,1]:
+            r=side*(width/2+1.08)
+            x,z=round(a.x-r*math.sin(angle),2),round(a.y+r*math.cos(angle),2)
+            pt=geo.Point(x,z)
+            if pt.distance(asphalt)<.92 or pt.distance(mask)<1.72 or (-64<x<-50 and -167<z<-154):
+                continue
+            if any(math.hypot(x-p,z-q)<5 for p,q,*_ in plan['planes']):
+                continue
+            plan['planes'].append([x,z,round(11.25+math.sin(i+x+side)*1.03,2)])
+
+for name,width,line in roads:
+    for i in range(2,int(line.length)-2,6):
+        dash = geo.LineString([line.interpolate(i),line.interpolate(i+2)])
+        if asphalt.contains(dash):
+            mark = 'libraryMark' if name=='理图南路' and dash.centroid.x< -64 else 'dash'
+            plan['surface'] += [[mark,*r] for r in polygons(dash.buffer(.055,cap_style='flat'))]
+    if name in ['日月路','理图南路','北区通道']:
+        continue
+    start, spacing = (9,24) if name=='光华大道' else (10,12)
+    for i in range(start,int(line.length)-6,spacing):
+        a,b = line.interpolate(i),line.interpolate(i+.5)
+        angle = math.atan2(b.y-a.y,b.x-a.x)
+        for s in [-1,1]:
+            radius = s*(width/2+2.5)
+            x,z = round(a.x-math.sin(angle)*radius,2),round(a.y+math.cos(angle)*radius,2)
+            pt = geo.Point(x,z)
+            if name in ('日月西路','日月东路') and i>=30 and i//12%2==0:
+                continue
+            if (-134<x<-60 and -181<z<-78 and name!='光华大道') or (x>62 and x<194 and z<-116):
+                continue
+            if pt.distance(asphalt)<2 or pt.distance(mask)<2.3:
+                continue
+            if any(math.hypot(x-a,z-b)<6 for a,b,*_ in plan['trees']+plan['lamps']):
+                continue
+            if any(math.hypot(x-p,z-q)<2.1 for p,q,*_ in plan['planes']):
+                continue
+            if name in ('日月西路','日月东路','光华大道') or (i//12+s)%3==0:
+                plan['lamps'].append([x,z])
+            else:
+                plan['trees'].append([x,z,round(6.6+math.sin(i+x),2)])
+
+# Use the same roof profiles and aligned south polygons in the interactive plan.
+land = [geo.box(-398,-340,281,0),geo.box(281,-307,490,-13),
+        geo.Polygon([(-534,-541),(-453,-669),(-361,-658),(-218,-536),(-253,-351),(-286,-329),(-393,-325)]),
+        geo.box(-449,-11,505,14),geo.box(-49,12,-31,80)]
+for kind,r,*holes in south['ground']:
+    if kind in ['lawn','plaza','road']:
+        land.append(geo.Polygon(r,holes))
+land.extend(p.buffer(4) for p in shells if p.centroid.y< -340)
+land.append(asphalt.buffer(4))
+for x,z,angle in [(-56,-111,0),(-56,-129,0),(-20,-111,0),(-20,-129,0),(-40,-27,0),(-47,-120,1),(-28,-120,1),(48,-120,1)]:
+    for offset in range(-3,4):
+        dx,dz = (0,offset*.78) if angle else (offset*.78,0)
+        w,h = (1.3,.215) if angle else (.215,1.3)
+        plan['surface'] += [['dash',*r] for r in polygons(geo.box(x+dx-w,z+dz-h,x+dx+w,z+dz+h).intersection(asphalt))]
+plan['context'] = south['context']
+plan['land'] = polygons(union_all(land).buffer(3).simplify(1))
+plan['buildings'] = [rings(p.simplify(.3)) for p in shells if p.area>6] + [[b['ring']] for b in south['buildings']]
+plan['roads'] = polygons(asphalt) + [[r,*holes] for kind,r,*holes in south['ground'] if kind=='road']
+plan['roads'] += [[list(geo.box(-449,-5,505,13).exterior.coords)]]
+plan['green'] = [[r,*holes] for kind,r,*holes in south['ground'] if kind in ['court','field']]
+plan['green'] += polygons(lawn.simplify(.45))
+for bounds in [(-319,-160,-285,-97),(-278,-127,-227,-96),(65,-203,189,-126),(-219,-49,-178,-15),(-8,-51,49,-12)]:
+    plan['green'].append(rings(geo.box(*bounds)))
+(pub/'campus-plan.json').write_text(json.dumps(plan,ensure_ascii=False,separators=(',',':'))+'\n')
+print(len(plan['buildings']),'map polygons,',len(plan['trees']),'trees,',len(plan['planes']),'plane trees,',len(plan['lamps']),'lamps')

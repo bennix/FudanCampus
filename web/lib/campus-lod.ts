@@ -77,6 +77,11 @@ export class CampusLod {
    // Downgrade immediately, retain the overview while a replacement is loading.
    if(e.current>wanted){if(e.detail){this.root.remove(e.detail);disposeGroup(e.detail);e.detail=undefined;}e.far.visible=true;e.current=0;this.changed();}
   }
+  // Load the street surface and trunks before floating crowns or facade detail.
+  for(const [index,e] of this.entries.entries()){
+   if(!e.ready&&['shared-00','shared-05','shared-south-avenues','shared-south-landscape'].includes(e.asset.id))
+    items[index].priority=items[index].distance-500;
+  }
   for(const item of items.sort((a,b)=>a.priority-b.priority)){
    if(this.active>=(this.mobile||limited?1:2))break;
    const e=this.entries.find(e=>e.asset.id===item.id)!;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-export default function FieldPhotos() {
- const [visible,setVisible]=useState(true);
+export default function FieldPhotos({expanded}:{expanded:boolean}) {
+ const [visible,setVisible]=useState(expanded);
  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==='Escape'){setBuilding(null);setVisible(false);}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[]);
  const [building, setBuilding] = useState<'46'|'51'|null>(null);
  if(!visible)return <button className="field-photos-reopen" onClick={()=>setVisible(true)}>建筑实拍</button>;

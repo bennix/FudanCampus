@@ -17,6 +17,7 @@ export function inClaimedPlanting(x,z){
 }
 export function legacyClaimedTriangle(assetId,buildingId,name,vertices){
  if(['buildings-46','buildings-51','shared-claimed-46-51-landscape'].includes(assetId))return false;
+ if(assetId==='shared-00'&&/^North[ _]residence/i.test(name))return true;
  if(replacedIds.includes(String(buildingId??'')))return true;
  const x=vertices.reduce((s,v)=>s+v[0],0)/3,z=vertices.reduce((s,v)=>s+v[2],0)/3;
  if(assetId==='shared-01'&&/details/i.test(name))return legacyFacadeBounds.some(b=>x>=b[0]&&x<=b[2]&&z>=b[1]&&z<=b[3]);

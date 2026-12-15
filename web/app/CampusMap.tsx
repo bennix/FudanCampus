@@ -1,0 +1,145 @@
+import {useEffect,useRef,useState,type PointerEvent} from 'react';
+import './campus-map.css';
+
+export type Place={id:string;name:string;x:number;z:number};
+export type Location={x:number;z:number;angle:number;places:Place[]};
+type Point=[number,number];
+type Plan=Record<'land'|'roads'|'buildings'|'green',Point[][][]>&{context:Point[][]};
+const categories={
+ 地标:(p:Place)=>['27','57','29','43','49G','54','65','17','59','S07'].includes(p.id),
+ 教学楼:(p:Place)=>/教学楼|图书馆|物理楼|化学楼|文科楼|科学楼/.test(p.name),
+ 宿舍:(p:Place)=>/宿舍|公寓|(?:南区(?:一期)?|北区)\d+号楼/.test(p.name),
+ 南区:(p:Place)=>p.z>15,
+ 北区:(p:Place)=>p.z< -340,
+ 园景:(p:Place)=>/园|国旗坪|草坪/.test(p.name),
+ 街景:(p:Place)=>/门|书局|礼品|邮局|食堂|银行/.test(p.name),
+ 东区:(p:Place)=>p.x>280,
+ 文体:(p:Place)=>/体育|球场|游泳|活动|艺术|相辉堂|博物|书局/.test(p.name)
+};
+const overview={x:-25,z:-62,zoom:1};
+const path=(paths:Point[][][])=>paths.map(poly=>poly.map(r=>'M'+r.join('L')+'Z').join('')).join('');
+const visitedKey='fudan-campus-visits';
+export function visitedPlaces():Set<string>{
+ try{return new Set(JSON.parse(localStorage.getItem(visitedKey)??'[]'));}catch{return new Set();}
+}
+export function markVisit(ids:Set<string>,id:string){
+ if(ids.has(id))return;
+ ids.add(id);
+ try{localStorage.setItem(visitedKey,JSON.stringify([...ids]));}catch{/* Private mode */}
+}
+
+export default function CampusMap({location:here,go,close}:{location:Location;go:(x:number,z:number,id?:string)=>void;close:()=>void}){
+ const dialog=useRef<HTMLDialogElement>(null),svg=useRef<SVGSVGElement>(null);
+ const [layers,setLayers]=useState<Record<string,string>>();
+ const [category,setCategory]=useState<keyof typeof categories>('地标');
+ const [view,setView]=useState(overview);
+ const [visited]=useState(visitedPlaces);
+ const [notice,setNotice]=useState('');
+ const [scale,setScale]=useState(.5);
+ const points=useRef(new Map<number,Point>()),dragged=useRef(false);
+ const places=here.places.filter(categories[category]);
+ const jump=(p:Place)=>go(p.x,p.z,p.id);
+ useEffect(()=>{
+  const ctrl=new AbortController();
+  const modal=dialog.current!;
+  modal.showModal();
+  const observer=new ResizeObserver(([{contentRect:rect}])=>{
+   if(rect.width&&rect.height)setScale(Math.min(rect.width/1240,rect.height/1320));
+  });
+  observer.observe(svg.current!);
+  fetch('./campus-plan.json',{signal:ctrl.signal}).then(r=>r.json() as Promise<Plan>).then((data:Plan)=>{
+   setLayers({context:data.context.map(r=>'M'+r.join('L')).join(''),land:path(data.land),green:path(data.green),roads:path(data.roads),buildings:path(data.buildings)});
+  }).catch(()=>{if(!ctrl.signal.aborted)setNotice('地图暂不可用，仍可按建筑前往。');});
+  return ()=>{observer.disconnect();ctrl.abort();modal.close();};
+ },[]);
+ function zoom(ratio:number,x=view.x,z=view.z){
+  setView(v=>{
+   const zoom=Math.min(16,Math.max(1,v.zoom*ratio));
+   return zoom===1?overview:{x:x+(v.x-x)*v.zoom/zoom,z:z+(v.z-z)*v.zoom/zoom,zoom};
+  });
+ }
+ function world(x:number,y:number){
+  return new DOMPoint(x,y).matrixTransform(svg.current!.getScreenCTM()!.inverse());
+ }
+ function move(e:PointerEvent<SVGSVGElement>){
+  const prev=points.current.get(e.pointerId);
+  if(!prev)return;
+  const {clientX:x,clientY:y}=e;
+  if(!dragged.current&&Math.hypot(x-prev[0],y-prev[1])<5)return;
+  dragged.current=true;
+  points.current.set(e.pointerId,[x,y]);
+  const other=[...points.current].find(([id])=>id!==e.pointerId)?.[1];
+  if(other){
+   const mid=world((x+other[0])/2,(y+other[1])/2);
+   zoom(Math.hypot(x-other[0],y-other[1])/Math.max(1,Math.hypot(prev[0]-other[0],prev[1]-other[1])),mid.x,mid.y);
+  }else{
+   const a=world(...prev),b=world(x,y);
+   setView(v=>({...v,x:Math.max(-560,Math.min(510,v.x+a.x-b.x)),z:Math.max(-670,Math.min(550,v.z+a.y-b.y))}));
+  }
+ }
+ function pick(e:PointerEvent<SVGSVGElement>){
+  points.current.delete(e.pointerId);
+  if(dragged.current)return;
+  const target=document.elementFromPoint(e.clientX,e.clientY);
+  const id=target?.closest('[data-place]')?.getAttribute('data-place');
+  const p=places.find(place=>place.id===id);
+  if(p){jump(p);return;}
+  const pos=world(e.clientX,e.clientY);
+  if(!target?.closest('[data-campus]')){setNotice('请选择校区范围内的位置。');return;}
+  const nearby=here.places.find(p=>Math.hypot(p.x-pos.x,p.z-pos.y)<7);
+  go(pos.x,pos.y,nearby?.id);
+ }
+ const w=1240/view.zoom,h=1320/view.zoom;
+ const px=scale*view.zoom;
+ const metres=[200,100,50,25,10,5].find(n=>n*px<=120)??5;
+ const r=Math.min(19,6.8/scale)/view.zoom;
+ const names:Point[]=[];
+ return <dialog ref={dialog} className="campus-map" aria-labelledby="map-title" onCancel={close}>
+  <button className="map-close" onClick={close} aria-label="关闭校园地图">×</button>
+  <div className="map-menu">
+   <h2 id="map-title">邯郸校区</h2>
+   <p>拖动或缩放地图，点校内任意位置前往。</p>
+   <div className="map-tools">
+    <button onClick={()=>zoom(1.6)} aria-label="放大地图">＋</button><button onClick={()=>zoom(.625)} aria-label="缩小地图">−</button>
+    <button onClick={()=>setView(overview)}>全校</button>
+    <button onClick={()=>setView({x:here.x,z:here.z,zoom:4})}>我的位置</button>
+   </div>
+   <div className="map-tabs">{(Object.keys(categories) as (keyof typeof categories)[]).map(k=><button key={k} aria-pressed={category===k} onClick={()=>setCategory(k)}>{k}</button>)}</div>
+   <select aria-label="按建筑前往" value="" onChange={e=>jump(here.places.find(p=>p.id===e.target.value)!)}>
+    <option value="" disabled>按建筑前往 · 全校 {here.places.length} 处</option>
+    {here.places.map(p=><option key={p.id} value={p.id}>{p.name} · {p.id}</option>)}
+   </select>
+   <div className="map-list">{places.map(p=><button key={p.id} className={visited.has(p.id)?'done':''} onClick={()=>jump(p)}>{visited.has(p.id)?'✓ ':''}{p.name} ↗</button>)}</div>
+   <small role="status">{notice||'金色为待打卡地点，绿色为已到访。位置仅用于虚拟漫游。'}</small>
+  </div>
+  <div className="map-pane">
+   <svg ref={svg} viewBox={[view.x-w/2,view.z-h/2,w,h].join(' ')} aria-label="校园平面图"
+    onWheel={e=>{const p=world(e.clientX,e.clientY);zoom(Math.exp(-e.deltaY*.002),p.x,p.y);}}
+    onPointerDown={e=>{svg.current!.setPointerCapture(e.pointerId);points.current.set(e.pointerId,[e.clientX,e.clientY]);dragged.current=points.current.size>1;}}
+    onPointerMove={move} onPointerUp={pick} onPointerCancel={e=>points.current.delete(e.pointerId)}>
+    {layers&&<path d={layers.context} stroke="#c6d5da" strokeWidth={4} fill="none" pointerEvents="none"/>}
+    <g data-campus="" fillRule="evenodd" strokeLinejoin="round">
+     {layers&&<>
+      <path d={layers.land} fill="#fdf8e8" stroke="#938b70" strokeWidth="1.5"/>
+      <path d={layers.green} fill="#accc92"/>
+      <path d={layers.roads} fill="#d6c8b7"/>
+      <path d={layers.buildings} fill="#a5bed6" stroke="#667d96" strokeWidth=".75"/>
+     </>}
+    </g>
+    {places.map(p=>{
+     const label=!names.some(([x,z])=>Math.abs(p.x-x)<r*11&&Math.abs(p.z-z)<r*3);
+     if(label)names.push([p.x,p.z]);
+     return <g key={p.id} data-place={p.id} transform={`translate(${p.x},${p.z})`} style={{cursor:'pointer'}}>
+      <title>{p.name}</title>
+      <circle r={r} fill={visited.has(p.id)?'#137967':'#ef9519'} stroke="white" strokeWidth={r*.24}/>
+      {label&&<text y={-r*1.65} textAnchor="middle" fontSize={Math.max(r*2.05,11/px)} fontWeight="700" fill="#17354b" stroke="white" strokeWidth={r*.47} paintOrder="stroke">{p.name}</text>}
+     </g>;
+    })}
+    <path d="M0 -22L16 16L0 10L-16 16Z" transform={`translate(${here.x} ${here.z}) rotate(${here.angle}) scale(${r/13})`} stroke="white" strokeWidth={3} fill="#245bd5" pointerEvents="none"/>
+   </svg>
+   <strong>▲ N</strong>
+   <span className="map-scale" style={{width:metres*px}} title="按场景距离估算">约 {metres} m</span>
+   <a href="./model-credits.html" target="_blank" rel="noreferrer">© OpenStreetMap 贡献者 · 致谢</a>
+  </div>
+ </dialog>;
+}

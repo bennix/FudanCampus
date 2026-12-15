@@ -54,3 +54,39 @@ test('jump collides with low ceilings, walls and sealed interiors',()=>{
  const other=new Walker(sealed,new THREE.Vector3());for(let i=0;i<10;i++)other.move(new THREE.Vector3(),1/60);
  for(let i=0;i<120;i++){other.jump();other.move(new THREE.Vector3(1,0,0),1/60);assert(!sealed.blocked(other.eye().x,other.eye().z));}
 });
+
+test('Handan map destinations have unique IDs and reachable outdoor spawns',()=>{
+ const read=name=>JSON.parse(fs.readFileSync(new URL('../public/'+name+'.json',import.meta.url)));
+ const places=read('buildings').buildings.filter(b=>b.id!=='A05');
+ assert.equal(new Set(places.map(b=>b.id)).size,places.length);
+ assert.equal(places.filter(b=>b.source==='north-map'&&/^N\d+$/.test(b.id)).length,121);
+ assert(places.some(b=>b.id==='1'&&b.name==='留学生公寓'));
+ assert.equal(places.filter(b=>b.source==='south-map').length,128);
+ const bytes=fs.readFileSync(new URL('../public/walk-collision.bin',import.meta.url));
+ const world=new WalkWorld(new Float32Array(bytes.buffer,bytes.byteOffset,bytes.length/4),read('walk-interiors'));
+ const anchors=new Map(read('campus-lod').assets.map(a=>[a.id,a.labelPosition]));
+ for(const b of read('map-review/labels').buildings){
+  if(b.id==='46'||b.id==='51')anchors.set('buildings-'+b.id,[b.position[0]-167.2,0,b.position[2]-116]);
+ }
+ for(const b of places){
+  const [x,,z]=anchors.get('buildings-'+b.id)??b.position;
+  const {start}=world.spawn(new THREE.Vector3(x,0,z));
+  assert(!world.blocked(start.x,start.z),b.name);
+  assert(Math.hypot(start.x-x,start.z-z)<45,b.name);
+ }
+});
+
+test('south passage, gate approach and main avenues stay walkable after planting',()=>{
+ const bytes=fs.readFileSync(new URL('../public/walk-collision.bin',import.meta.url));
+ const interiors=JSON.parse(fs.readFileSync(new URL('../public/walk-interiors.json',import.meta.url)));
+ const world=new WalkWorld(new Float32Array(bytes.buffer,bytes.byteOffset,bytes.length/4),interiors);
+ for(const [x,z,dx,dz] of [[-72,99,24,0],[-40,19,0,50],[-56,-62,0,-117],[-20,-62,0,-117],[-12,-120,69,0]]){
+  const walker=new Walker(world,new THREE.Vector3(x,0,z));
+  const dir=new THREE.Vector3(dx,0,dz).normalize();
+  for(let i=0;i<Math.hypot(dx,dz)*15;i++)walker.move(dir,1/60,4);
+  assert(Math.hypot(walker.eye().x-x-dx,walker.eye().z-z-dz)<.5,JSON.stringify(walker.eye()));
+ }
+ assert(world.blocked(-45,118));
+ assert(world.blocked(-158,316));
+ assert(!world.blocked(-60,99));
+});

@@ -12,8 +12,22 @@ await Promise.all([MeshoptDecoder.ready,MeshoptEncoder.ready]);
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
 const source=await io.read(new URL(asset.url,pub).pathname);await source.transform(dequantize());
 const tiles=new Map();let crowns=0;
-for(const node of [...source.getRoot().listNodes()]){
- if(!/Canopy/i.test(node.getName())||!node.getMesh())continue;
+// Drop whole trees where the new street network or north housing replaces
+// legacy planting. Process trunks first so each crown follows its own tree.
+const plan=JSON.parse(fs.readFileSync(new URL('campus-plan.json',pub)));
+const streets=plan.surface.filter(([type])=>type==='shoulder');
+function contains(ring,x,z){
+ let inside=false;
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const [a,b]=ring[i],[c,d]=ring[j];
+  if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside;
+ }
+ return inside;
+}
+const trunks=[];
+const isCrown=n=>/Canopy/i.test(n.getName());
+for(const node of [...source.getRoot().listNodes()].sort((a,b)=>Number(isCrown(a))-Number(isCrown(b)))){
+ if(!node.getMesh()||(!isCrown(node)&&!/Tree bark/i.test(node.getName())))continue;
  const matrix=new Matrix4().fromArray(node.getWorldMatrix());
  for(const p of node.getMesh().listPrimitives()){
   const pos=p.getAttribute('POSITION').getArray(),idx=p.getIndices().getArray(),keys=new Map(),verts=[],parent=[],canonical=[];
@@ -21,12 +35,28 @@ for(const node of [...source.getRoot().listNodes()]){
   const root=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i];}return i;};
   for(let i=0;i<idx.length;i+=3){const a=root(canonical[idx[i]]);parent[root(canonical[idx[i+1]])]=a;parent[root(canonical[idx[i+2]])]=a;}
   const parts=new Map();for(let i=0;i<verts.length;i++){const r=root(i),a=parts.get(r)??[];a.push(verts[i]);parts.set(r,a);}
-  for(const points of parts.values()){
+  const removed=new Set();
+  for(const [id,points] of parts){
    const lo=new Vector3(Infinity,Infinity,Infinity),hi=new Vector3(-Infinity,-Infinity,-Infinity);for(const v of points){lo.min(v);hi.max(v);}const center=lo.clone().add(hi).multiplyScalar(.5),radius=hi.clone().sub(lo).multiplyScalar(.5);
-   const key=`${Math.floor(center.x/80)}_${Math.floor(center.z/80)}`,a=tiles.get(key)??[];a.push({center,radius,color:p.getMaterial().getBaseColorFactor(),seed:crowns++});tiles.set(key,a);
+   const {x,z}=center;
+   if(!isCrown(node)){
+    const clear=z< -345||streets.some(([,outer,...holes])=>contains(outer,x,z)&&!holes.some(h=>contains(h,x,z)));
+    if(clear)removed.add(id);
+    trunks.push({x,z,clear});
+    continue;
+   }
+   const seed=crowns++;
+   let nearest=Infinity,clear=false;
+   for(const trunk of trunks){
+    const dist=(trunk.x-x)**2+(trunk.z-z)**2;
+    if(dist<nearest){nearest=dist;clear=trunk.clear;}
+   }
+   if(clear)continue;
+   const key=`${Math.floor(center.x/80)}_${Math.floor(center.z/80)}`,a=tiles.get(key)??[];a.push({center,radius,color:p.getMaterial().getBaseColorFactor(),seed});tiles.set(key,a);
   }
+  if(removed.size)p.getIndices().setArray(idx.filter(i=>!removed.has(root(canonical[i]))));
  }
- node.dispose();
+ if(isCrown(node))node.dispose();
 }
 await source.transform(prune(),meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16}));
 const trunkBytes=await io.writeBinary(source),trunkUrl='models/lod/shared-05-trunks.glb';fs.writeFileSync(new URL(trunkUrl,pub),trunkBytes);

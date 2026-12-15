@@ -25,6 +25,7 @@ export function pruneLegacyPatch(group:THREE.Group,assetUrl:string){
   names.add('第一教学楼');
  }
  group.traverse(o=>{
+  if(assetUrl==='shared-00'&&/^North[ _]residence/i.test(o.name))bodies.push(o);
   if(o instanceof THREE.Mesh&&patchIds.has(identity(o))){
    bodies.push(o);bounds.push(new THREE.Box3().setFromObject(o).expandByScalar(1.3));
    if(o.userData.building_name)names.add(o.userData.building_name);
