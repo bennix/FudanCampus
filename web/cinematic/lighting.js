@@ -119,19 +119,14 @@ function surface(mat,legacy){
     };
     return;
   }
-  const plant=/leaf|leaves|blossom|canopy|foliage|^plant \d|WEB VEG1/i.test(mat.name);
   const grass=/lawn|grass|turf/i.test(mat.name);
   const paving=/asphalt|walkway|pavers/i.test(mat.name);
-  if(!plant&&!grass&&!paving)return;
-  mat.customProgramCacheKey=()=>plant?'wind':grass?'turf':'paving';
+  if(!grass&&!paving)return;
+  mat.customProgramCacheKey=()=>grass?'turf':'paving';
   mat.onBeforeCompile=shader=>{
-    shader.uniforms.campusTime=time;
-    shader.vertexShader='varying vec3 localP;uniform float campusTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+    shader.vertexShader='varying vec3 localP;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
-      localP=position;
-      ${plant?`float wind=sin(position.x*.72+campusTime*1.55+position.z*.48)+.41*sin(position.y*2.5+campusTime*2.38);
-        transformed.xz+=vec2(.044,.021)*wind;`:''}`);
-    if(plant)return;
+      localP=position;`);
     shader.fragmentShader='varying vec3 localP;\n'+noise+'\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       vec2 land=localP.xz;
