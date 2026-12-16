@@ -2,7 +2,7 @@
 'use client';
 import CampusMap,{mapNumber,markVisit,visitedPlaces,type Location} from './CampusMap';
 import {prepareLandmarkGeometry} from '../lib/landmark-geometry';
-import {finishSurface,prepareGuanghuaMaterial} from '../lib/campus-surfaces';
+import {finishSurface,preparePackedMaterial} from '../lib/campus-surfaces';
 import FieldPhotos from './FieldPhotos';
 import {createCampusXR} from './CampusXR';
 import {patchIds,patchPose,pruneLegacyPatch} from './CampusPatch';
@@ -26,6 +26,7 @@ type PerfSnapshot={
  mode:string;view:string;
 };
 const destinations:Record<string,string>={
+ '74':'yeyaozhen','75':'yeyaozhen-south','5':'canteen','7':'warehouse',
  '5E':'danyuan','SD':'sundial','56':'library','39':'yizhu','41':'oldgate','48':'japan','49':'yanyuan','H01':'history','58':'statue',
  '29':'xianghui-front','65':'gate','27G':'guanghua-lawn','S06':'south-pool','S07':'zhengda',
  'S02':'wenke','S15':'south-dining','S27':'arts-library','42':'hanbing','46':'teaching','51':'office',
@@ -35,6 +36,8 @@ const approaches:Record<string,[number,number]>={
  danyuan:[230.4,-246],'danyuan-area':[230.4,-246],'danyuan-door':[230.4,-257.9],sundial:[-39.13,-232.8],'sundial-dial':[-41.25,-233.5],'sundial-pools':[-40,-230],
  library:[-88.5,-77.8],'library-entry':[-88.5,-80.8],
  gate:[-40,26],'yanyuan-bell':[-204.9,-27],history:[-337.5,-114],'history-door':[-337.5,-114],'yizhu-door':[-289.6,-73],yizhu:[-289.6,-82],oldgate:[-259.2,-26],'oldgate-tablet':[-259.2,-36.65],'oldgate-seal':[-259.2,-39],japan:[-229,-33],yanyuan:[-220,-21],
+ yeyaozhen:[69.6,-53.7],'yeyaozhen-rear':[75,-30.5],'yeyaozhen-south':[78.4,-7.6],
+ canteen:[-351.2,-483.3],'canteen-door':[-346.2,-484],warehouse:[-364.8,-254],
  gym:[-443,-494],liren:[19,-135],'science-hall':[-39,-246],'tu-library':[430,-59],
  south:[-40,52],wenke:[-42,100],teaching5:[-34,130],teaching6:[-52,126],bookstore:[6,116],'arts-library':[36,105],
  'south-campus':[-219,325],zhengda:[-195,326],'south-pool':[-284,330],'south-dining':[-430,320],
@@ -65,7 +68,9 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'文科图书馆',key:'arts-library',p:[47,12,124],t:[35,6,96],fov:51},
  {name:'第三教学楼',key:'teaching3',p:[-10,26,-66],t:[21,6,-102],fov:50},
  {name:'三教金属球',key:'teaching3-sphere',p:[31.5,2.5,-89.9],t:[30.4,2.52,-94.7],fov:35},
- {name:'叶耀珍楼',key:'yeyaozhen',p:[58,13,9],t:[73,5,-18],fov:48},
+ {name:'叶耀珍学生活动中心',key:'yeyaozhen',p:[75.6,5,-69],t:[69.6,6.72,-42.4],fov:55},
+ {name:'叶耀珍楼与连廊',key:'yeyaozhen-rear',p:[38,26,-17],t:[70.4,6.4,-30.5],fov:54},
+ {name:'叶耀珍楼（南楼）',key:'yeyaozhen-south',p:[89,9,14],t:[73,7.2,-18],fov:49},
  {name:'燕园',key:'yanyuan',p:[-226,13,-12],t:[-216,2,-29.5],fov:52},
  {name:'燕园小桥',key:'yanyuan-bridge',p:[-218,2.35,-20.3],t:[-214,1.32,-30],fov:48},
  {name:'燕园世纪钟亭',key:'yanyuan-bell',p:[-209.1,3.34,-24.47],t:[-204.9,3.36,-33.65],fov:52},
@@ -87,9 +92,10 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'日晷与双池',key:'sundial-pools',p:[-33.7,9.2,-223.4],t:[-40,1.52,-241.7],fov:48},
  {name:'科学楼',p:[-65,23,-216],t:[-43,10,-266],fov:52,key:'science-hall'},
  {name:'屠海鸣图书馆',p:[445,14,-45],t:[430,6,-80],fov:48,key:'tu-library'},
- {name:'北区食堂',p:[-351.2,22,-438.4],t:[-351.2,7,-514.4],fov:45,key:'canteen'},
+ {name:'北区食堂',p:[-385,28,-449],t:[-351.2,7,-512.4],fov:47,key:'canteen'},
+ {name:'北区食堂入口',p:[-351.2,4.8,-474.6],t:[-351.2,6.67,-493.5],fov:79,key:'canteen-door'},
  {name:'北区体育馆',p:[-392,24,-499],t:[-461,6,-513],fov:45,key:'gym'},
- {name:'仓库',p:[-394.8,23,-217],t:[-364.8,5,-272],fov:43,key:'warehouse'},
+ {name:'仓库',p:[-393.8,19,-236],t:[-364.8,5,-272],fov:40,key:'warehouse'},
  {name:'毛主席像',p:[-35,3,-45],t:[-40,4.1,-66.4],fov:36,key:'statue'},
  {name:'光华楼',key:'guanghua',p:[131.2,12,-129],t:[131.2,46,-224.8],fov:68},
  {name:'光华楼塔顶',key:'guanghua-roof',p:[167.2,99,-156.8],t:[131.2,84,-224.8],fov:35},
@@ -316,6 +322,7 @@ export default function CampusScene(){
  function forView(key:string){
   const view=views.find(v=>v.key===key);
   const direct=labels.find(({data})=>destinations[data.id]===key||data.name===view?.name);
+  if(key==='yeyaozhen-rear')return forView('yeyaozhen');
   if(key.startsWith('sundial-'))return forView('sundial');
   if(key==='danyuan-area')return forView('danyuan');
   if(key.startsWith('oldgate-'))return forView('oldgate');
@@ -369,7 +376,7 @@ export default function CampusScene(){
    if(o instanceof THREE.Mesh){
     const materials=Array.isArray(o.material)?o.material:[o.material];
     for(const material of materials){
-     if(assetId==='buildings-27'&&material instanceof THREE.MeshStandardMaterial)prepareGuanghuaMaterial(material);
+     if(material instanceof THREE.MeshStandardMaterial)preparePackedMaterial(material);
      for(const value of Object.values(material)){
       if(value instanceof THREE.Texture){
        value.anisotropy=textureAnisotropy;value.minFilter=THREE.LinearMipmapLinearFilter;value.magFilter=THREE.LinearFilter;value.needsUpdate=true;
@@ -447,6 +454,10 @@ export default function CampusScene(){
     delta.y=0;
     transition.p.addScaledVector(delta.normalize(),Math.max(0,framing[activeViewKey]-transition.p.distanceTo(transition.t)));
     camera.fov=activeViewKey==='guanghua-roof'?60:83;camera.updateProjectionMatrix();
+   }
+   else if(['yeyaozhen','yeyaozhen-south','yeyaozhen-rear','canteen','canteen-door','warehouse'].includes(activeViewKey)){
+    const framing:Record<string,number>={yeyaozhen:110,'yeyaozhen-south':106,'yeyaozhen-rear':110,canteen:105,'canteen-door':112,warehouse:100};
+    camera.fov=framing[activeViewKey];camera.updateProjectionMatrix();
    }
    else if(activeViewKey==='danyuan-area'){
     transition.p.set(349,139,-107);transition.t.set(191,28,-241);
@@ -604,7 +615,7 @@ export default function CampusScene(){
     button.hidden=true;continue;
    }
    const x=(projected.x*.5+.5)*width,y=(-projected.y*.5+.5)*height;
-   if(!chosen&&mode==='auto'&&(y<(width<=700?172:95)||y>height-48||width>700&&x<170)){
+   if(!chosen&&mode==='auto'&&(y<(width<=700?180:108)||y>height-(width<=1050?123:100)||width>700&&x<285)){
     button.hidden=true;continue;
    }
    if(walker&&walkWorld&&mode==='auto'&&labelBehindFacade(worldCamPos,point,walkWorld.interiors)){
@@ -617,7 +628,7 @@ export default function CampusScene(){
   candidates.sort((a,b)=>a.priority-b.priority);
   for(const {button,x,y,half,expanded,chosen} of candidates){
    const px=Math.max(half+3,Math.min(width-half-3,x));
-   const py=chosen?Math.max(width<=700?177:116,Math.min(height-95,y)):y;
+   const py=chosen?Math.max(width<=700?(height<=450?147:181):116,Math.min(height-(width<=1050?123:98),y)):y;
    if(!chosen&&mode==='auto'&&occupied.some(b=>Math.abs(b.x-px)<b.half+half&&Math.abs(b.y-py)<28)){
     button.hidden=true;continue;
    }
@@ -632,9 +643,13 @@ export default function CampusScene(){
  return()=>{canceled=true;window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',clearKeys);window.removeEventListener('pointerup',clearKeys);document.removeEventListener('visibilitychange',clearKeys);renderer.domElement.removeEventListener('pointerdown',lookDown);renderer.domElement.removeEventListener('pointermove',lookMove);renderer.domElement.removeEventListener('pointerup',lookUp);renderer.domElement.removeEventListener('contextmenu',preventContext);abort.abort();api.current=null;observer.disconnect();renderer.setAnimationLoop(null);vrSim.dispose();controls.dispose();xr.dispose();delete qa.__claimedReview;delete qa.__campusMetrics;lod?.dispose();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});sky.dispose();metalEnvironment.dispose();skyEnvironment.dispose();renderer.dispose();el.removeChild(renderer.domElement);el.removeChild(layer);};
  },[quality]);
  const vrActive=xrState.mode!=='off';
+ useEffect(()=>{
+  const picker=mount.current?.parentElement?.querySelector('nav[aria-label="视角"]');
+  picker?.querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ },[active]);
  const photoView=['teaching','teaching-rear','office','office-court','claimed','claimed-top'].includes(views[active]?.key??'');
  const sourceKey=views[active]?.key?.split('-')[0]??'';
- const sources:Record<string,string>={danyuan:'旦苑实景资料',sundial:'日晷与双池资料',history:'新馆实景资料',yizhu:'老馆实景资料',oldgate:'老校门资料'};
+ const sources:Record<string,string>={yeyaozhen:'叶耀珍楼资料',canteen:'北区食堂资料',warehouse:'仓库建模说明',danyuan:'旦苑实景资料',sundial:'日晷与双池资料',history:'新馆实景资料',yizhu:'老馆实景资料',oldgate:'老校门资料'};
  const vrStereo=xrState.mode==='stereo';
  return <main className={vrActive?'vr-active':walking?'walking':''}><div className="viewport" ref={mount}/>
  {vrActive&&<div className={`vr-overlay ${vrStereo?'stereo':'mono'}`} aria-hidden="true">{vrStereo?<><div className="vr-eye left"><span className="vr-eye-tag">L · 64mm IPD</span><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div><div className="vr-eye right"><span className="vr-eye-tag">R · 64mm IPD</span><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div></>:<div className="vr-eye mono-eye"><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div>}</div>}
@@ -655,7 +670,7 @@ export default function CampusScene(){
   <button className="field-photos-reopen" onClick={()=>setReference('library')}>理图入口实拍</button>:
   sources[sourceKey]?<a className="field-photos-reopen" href={`./model-credits.html#${sourceKey}`} target="_blank" rel="noreferrer">{sources[sourceKey]}</a>:
   <FieldPhotos key={String(photoView)} expanded={photoView}/>}
- {!vrActive&&<div className="label-hint">选择左侧建筑探索 · 点击“WebVR 体验”或“步行漫游”进入沉浸视角</div>}
+ {!vrActive&&<div className="label-hint">选择左侧建筑探索 · 也可步行漫游或体验 WebVR</div>}
  <div className="campus-compass" role="img" aria-label="校园方向：正门朝外为正南，方向随视角旋转">
   <svg ref={compass} viewBox="0 0 128 128" aria-hidden="true">
    <circle cx="64" cy="64" r="56" fill="none" stroke="#b7c4b7"/>

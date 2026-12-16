@@ -1,8 +1,8 @@
 import {ShaderChunk,type MeshStandardMaterial} from 'three';
 
-// Guanghua stores occlusion, roughness and metalness in one RGB texture.
+// Several landmarks, including Zibin Hall and Guanghua, store occlusion, roughness and metalness in one RGB texture.
 // Keep one sampler and UV varying across LOD changes, including the tour's glass shader.
-export function prepareGuanghuaMaterial(m:MeshStandardMaterial){
+export function preparePackedMaterial(m:MeshStandardMaterial){
  if(!m.aoMap||m.aoMap!==m.roughnessMap||m.aoMap!==m.metalnessMap)return;
  const compile=m.onBeforeCompile,key=m.customProgramCacheKey();
  m.roughnessMap=m.metalnessMap=null;
@@ -40,6 +40,25 @@ float joint(vec2 p,vec2 width){
 `;
 
 const finishes = {
+ ceramic:`
+  vec2 d=p.xz-vec2(69.6,-42.4);
+  vec2 tile=vec2(atan(d.x,d.y)*46.47,p.y/.135);
+  float lines=joint(tile,vec2(.016,.025));
+  float glaze=sampleGrain(floor(tile));
+  float fade=1.-smoothstep(.26,.9,length(fwidth(tile)));
+  diffuseColor.rgb*=(.93+.095*fine+.11*(glaze-.5)*fade)*(1.-.37*lines);
+ `,
+ panel:`
+  float along=abs(n.x)>.5?p.z:p.x;
+  vec2 panel=vec2(along/1.16,p.y/3.24);
+  float rib=joint(vec2(along/.29,p.y*.01),vec2(.048,0.));
+  diffuseColor.rgb*=(.94+.08*fine)*(1.-.23*joint(panel,vec2(.009,.005))-.11*rib);
+ `,
+ roller:`
+  float roll=p.y/.178;
+  float corrugation=cos(roll*6.2831853)*(1.-smoothstep(.15,.5,fwidth(roll)));
+  diffuseColor.rgb*=.94+.06*fine+.17*corrugation;
+ `,
  granite:`
   vec2 uv=abs(n.y)>.7?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x))),p.y);
   if (p.y>1.93 && abs(p.x+40.)<.63 && abs(p.z+235.9)<.63) uv=vec2(p.x,p.y-.42*p.z);
@@ -161,7 +180,7 @@ const finishes = {
 export function finishSurface(m:MeshStandardMaterial,asset:string){
  if(m.map||m.normalMap)return false;
  const extension=/^shared-(south-|03|landscape-front-)/.test(asset);
- const simple=/^shared-0[0124]$/.test(asset)||asset==='buildings-3';
+ const simple=/^shared-0[0124]$/.test(asset)||/^buildings-[357]$/.test(asset)||asset.startsWith('photo-yeyaozhen-');
  const science=asset==='buildings-55'||asset==='buildings-56';
  if(!extension&&!simple&&!science)return false;
  const name=m.name;
@@ -170,7 +189,9 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
   m.color.setHex(0xffe4a7);
   return true;
  }
- const kind=name==='granite'||name==='dial'||name==='volute'?'granite':name==='dining glass'?'diningGlass':name==='museum glass'?'museumGlass':name==='seal'||name==='gate oak'?'oak':name==='H01'?'greyBrick':name==='still water'?'pond':/^glass$|Dark blue grey glazing|Chemistry glazing|Library green grey glazing/i.test(name)?'panes'
+ const kind=name==='ceramic'||name==='74'?'ceramic'
+  :name==='7'||name==='metal panels'?'panel':name==='shutters'?'roller'
+  :name==='granite'||name==='dial'||name==='volute'?'granite':name==='dining glass'?'diningGlass':name==='museum glass'?'museumGlass':name==='seal'||name==='gate oak'?'oak':name==='H01'?'greyBrick':name==='still water'?'pond':/^glass$|Dark blue grey glazing|Chemistry glazing|Library green grey glazing/i.test(name)?'panes'
   :/^(Trunk|Tree bark)$/.test(name)?'bark'
   :name==='S74'||name==='timber'?'timber'
   :/^(?:[NSAH]?\d+[A-Z]?|bridge)$|Warm ivory plaster/.test(name)?'wall'

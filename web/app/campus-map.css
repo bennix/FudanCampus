@@ -51,3 +51,54 @@
  .xr-entry:disabled{display:none}
 }
 .map-pane path[data-place]:hover{cursor:pointer;fill:#759cbb}
+
+/* Reserve the space between the view picker and the compass for photo controls. */
+@media(min-width:701px){
+ main>.field-photos,main>.field-photos-reopen{left:232px;max-width:min(460px,calc(100vw - 420px))}
+ main>.field-photos{max-height:calc(100dvh - 230px);overflow:auto}
+}
+@media(min-width:701px) and (max-width:1050px){
+ main>nav{bottom:115px}
+ main>aside{max-width:calc(100% - 28px)}
+ main>aside button{padding-inline:9px}
+ main>.field-photos,main>.field-photos-reopen{bottom:118px}
+}
+@media(min-width:1051px) and (max-width:1140px){
+ main>aside{right:14px}
+ main>aside button{padding-inline:8px}
+ main>aside .label-control{gap:4px;padding-inline:7px}
+}
+@media(max-width:825px){
+ main>aside{left:14px;right:14px;bottom:54px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+ main>aside>*{flex:none;white-space:nowrap}
+ main>aside button{padding:10px 9px;font-size:12px}
+ main>aside .label-control{padding:5px 7px}
+ main>footer{gap:6px;padding:11px 14px}
+ main>footer>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ main>footer .note{flex:none}
+ main>footer>span:nth-child(2){display:none}
+ main>.campus-compass,main>.field-photos,main>.field-photos-reopen{bottom:112px}
+}
+@media(max-width:700px){
+ main>.field-photos{max-height:calc(100dvh - 280px);overflow:auto;max-width:calc(100vw - 140px);padding:8px}
+ main>.field-photos>button{font-size:13px;padding:7px}
+}
+@media(min-width:375px) and (max-width:700px) and (min-height:560px){
+ main:not(.walking)>aside{flex-wrap:wrap}
+ main>aside>*{flex:auto;justify-content:center}
+ main>aside button{padding-inline:7px}
+ main>aside .label-control{padding-inline:4px;gap:4px}
+ main>.campus-compass,main>.field-photos,main>.field-photos-reopen{bottom:153px}
+ main>.field-photos{max-height:calc(100dvh - 322px)}
+}
+@media(max-width:700px) and (max-height:450px){
+ main>header{top:6px;padding:6px 10px}
+ main>header .mark{width:32px;height:34px}
+ main>nav{top:63px}
+ main>.field-photos{max-width:calc(100vw - 144px);max-height:calc(100dvh - 232px)}
+ main>.campus-compass{width:84px}
+ main>.campus-compass svg{width:68px;height:68px}
+}
+@media(max-width:700px) and (max-height:330px){
+ main>.campus-compass{display:none}
+}

@@ -4,28 +4,31 @@ import {readFile} from 'node:fs/promises';
 import {MeshStandardMaterial,ShaderLib,Texture} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {prepareGuanghuaMaterial} from '../lib/campus-surfaces.ts';
+import {preparePackedMaterial} from '../lib/campus-surfaces.ts';
 
-test('Guanghua walls and glazing keep one packed texture binding in all three views',async()=>{
+for(const [id,expected] of [
+ ['27',['Blue glazing','Rose grey Guanghua stone','Pale Guanghua stone edges']],
+ ['43',['Zibin pale gray lime plaster','Dark charcoal-brown ceramic tile','Weathered dark stone porch']],
+])test(id+' walls and roofs keep one packed texture binding in every tier',async()=>{
  // Decode the shipped GLBs with real texture references, without a browser image decoder.
  globalThis.self=globalThis;
  globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
  const root=new URL('../public/',import.meta.url);
  const manifest=JSON.parse(await readFile(new URL('campus-lod.json',root)));
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- for(const tier of manifest.assets.find(a=>a.id==='buildings-27').tiers){
+ for(const tier of manifest.assets.find(a=>a.id==='buildings-'+id).tiers){
   const bytes=await readFile(new URL(tier.url,root));
   const {scene}=await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
   const materials=new Set();
-  scene.traverse(o=>{if(o.isMesh&&o.material.map)materials.add(o.material);});
-  for(const name of ['Blue glazing','Rose grey Guanghua stone','Pale Guanghua stone edges']){
+  scene.traverse(o=>{if(o.isMesh&&o.material.map&&o.material.normalMap)materials.add(o.material);});
+  for(const name of expected){
    assert([...materials].some(m=>m.name.includes(name)),tier.url+' '+name);
   }
   for(const m of materials){
    const {map,normalMap,aoMap}=m;
    assert(aoMap&&aoMap===m.metalnessMap&&aoMap===m.roughnessMap);
-   prepareGuanghuaMaterial(m);
-   prepareGuanghuaMaterial(m); // Multiple facade meshes share each material.
+   preparePackedMaterial(m);
+   preparePackedMaterial(m); // Multiple facade meshes share each material.
    assert.equal(m.map,map);
    assert.equal(m.normalMap,normalMap);
    assert.equal(m.aoMap,aoMap);
@@ -45,11 +48,11 @@ test('preserves cinematic shading and leaves separate material textures alone',(
  const previous=shader=>{shader.fragmentShader+='\n// cinematic glazing';};
  m.onBeforeCompile=previous;
  m.customProgramCacheKey=()=>'campus-glass';
- prepareGuanghuaMaterial(m);
+ preparePackedMaterial(m);
  assert.equal(m.onBeforeCompile,previous);
  assert(m.metalnessMap);
  m.metalnessMap=orm;
- prepareGuanghuaMaterial(m);
+ preparePackedMaterial(m);
  const shader={...ShaderLib.standard};
  m.onBeforeCompile(shader);
  assert(shader.fragmentShader.includes('// cinematic glazing'));

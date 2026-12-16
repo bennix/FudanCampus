@@ -37,7 +37,7 @@
       "name": "北区食堂",
       "position": [
         -351.20000000000005,
-        11.5,
+        16.6,
         -514.4
       ],
       "source": "map",
@@ -45,7 +45,8 @@
       "mapPixel": [
         761,
         357
-      ]
+      ],
+      "asset": "buildings-5"
     },
     {
       "id": "6N",
@@ -67,7 +68,7 @@
       "name": "仓库",
       "position": [
         -364.8,
-        11.5,
+        12.8,
         -272
       ],
       "source": "map",
@@ -75,7 +76,8 @@
       "mapPixel": [
         744,
         660
-      ]
+      ],
+      "asset": "buildings-7"
     },
     {
       "id": "8",
@@ -946,10 +948,10 @@
     },
     {
       "id": "74",
-      "name": "学生活动中心",
+      "name": "叶耀珍学生活动中心（本超）",
       "position": [
         69.6,
-        11.52,
+        13.68,
         -42.4
       ],
       "source": "map",
@@ -958,14 +960,14 @@
         1287,
         947
       ],
-      "asset": "shared-02"
+      "asset": "photo-yeyaozhen-structure"
     },
     {
       "id": "75",
-      "name": "叶耀珍楼",
+      "name": "叶耀珍楼（南楼）",
       "position": [
         72.8,
-        14.75,
+        17.7,
         -17.6
       ],
       "source": "map",
@@ -973,7 +975,8 @@
       "mapPixel": [
         1291,
         978
-      ]
+      ],
+      "asset": "photo-yeyaozhen-south"
     },
     {
       "id": "77",

@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {prepareLandmarkGeometry} from '../lib/landmark-geometry';
-import {finishSurface,prepareGuanghuaMaterial} from '../lib/campus-surfaces';
+import {finishSurface,preparePackedMaterial} from '../lib/campus-surfaces';
 import { buildingDetails, detailSurface } from '../lib/campus-details';
 import { removeBakedArms } from '../lib/gate-arms.mjs';
 import { patchIds, pruneLegacyPatch } from '../app/CampusPatch';
@@ -155,7 +155,7 @@ export function prepare(group){
     for(const m of [o.material].flat()){
       if(!seen.has(m)){
         if(!finishSurface(m,id))surface(m,!claimed&&!refined);
-        if(id==='buildings-27')prepareGuanghuaMaterial(m);
+        if(m.isMeshStandardMaterial)preparePackedMaterial(m);
         seen.add(m);
       }
       if(road||terrain){m.polygonOffset=true;m.polygonOffsetFactor=road?0:2;m.polygonOffsetUnits=road?-1:4;}

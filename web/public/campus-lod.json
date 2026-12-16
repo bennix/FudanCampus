@@ -311,7 +311,7 @@
       "sourceRevision": "799648b03a15",
       "labelPosition": [
         -351.20000000000005,
-        11.5,
+        16.6,
         -514.4
       ],
       "position": [
@@ -326,36 +326,36 @@
       ],
       "bounds": {
         "min": [
-          -376.10798950195317,
-          0.10000000149011612,
-          -533.1999877929687
+          -376.06034374834877,
+          -0.1501151836939456,
+          -533.4599994659424
         ],
         "max": [
-          -326.2919799804688,
-          16.075000762939453,
-          -486.51996459960935
+          -326.3396562516513,
+          15.230967853074272,
+          -481.6997578971535
         ]
       },
       "nearDistance": 100,
       "mediumDistance": 340,
       "tiers": [
         {
-          "url": "models/lod/buildings-5-far.glb",
-          "revision": "e98c3e9e1461",
-          "bytes": 37876,
-          "triangles": 2028
+          "url": "models/handan/canteen-near.glb",
+          "revision": "4ceccf7b245c",
+          "bytes": 116396,
+          "triangles": 6464
         },
         {
-          "url": "models/lod/buildings-5-medium.glb",
-          "revision": "e98c3e9e1461",
-          "bytes": 37876,
-          "triangles": 2028
+          "url": "models/handan/canteen-near.glb",
+          "revision": "4ceccf7b245c",
+          "bytes": 116396,
+          "triangles": 6464
         },
         {
-          "url": "models/buildings/5.glb",
-          "revision": "799648b03a15",
-          "bytes": 118684,
-          "triangles": 2028
+          "url": "models/handan/canteen-near.glb",
+          "revision": "4ceccf7b245c",
+          "bytes": 116396,
+          "triangles": 6464
         }
       ]
     },
@@ -365,7 +365,7 @@
       "sourceRevision": "832b487d4596",
       "labelPosition": [
         -364.8,
-        11.5,
+        12.8,
         -272
       ],
       "position": [
@@ -380,36 +380,36 @@
       ],
       "bounds": {
         "min": [
-          -377.2000244140625,
-          0,
-          -284.3999938964844
+          -377.2949553199773,
+          -0.15010405340013033,
+          -284.5
         ],
         "max": [
-          -352.40000610351564,
-          11.729999542236328,
-          -259.6000061035156
+          -352.3050446800227,
+          11.549604512832733,
+          -253.10485185172394
         ]
       },
       "nearDistance": 100,
       "mediumDistance": 340,
       "tiers": [
         {
-          "url": "models/lod/buildings-7-far.glb",
-          "revision": "0cff03508a0c",
-          "bytes": 11968,
-          "triangles": 324
+          "url": "models/handan/warehouse-near.glb",
+          "revision": "3139d7e86913",
+          "bytes": 34568,
+          "triangles": 2164
         },
         {
-          "url": "models/lod/buildings-7-medium.glb",
-          "revision": "0cff03508a0c",
-          "bytes": 11968,
-          "triangles": 324
+          "url": "models/handan/warehouse-near.glb",
+          "revision": "3139d7e86913",
+          "bytes": 34568,
+          "triangles": 2164
         },
         {
-          "url": "models/buildings/7.glb",
-          "revision": "832b487d4596",
-          "bytes": 23104,
-          "triangles": 324
+          "url": "models/handan/warehouse-near.glb",
+          "revision": "3139d7e86913",
+          "bytes": 34568,
+          "triangles": 2164
         }
       ]
     },
@@ -4126,21 +4126,21 @@
       "tiers": [
         {
           "url": "models/handan/district-02-far.glb",
-          "revision": "2c24c9ec9791",
-          "bytes": 604180,
-          "triangles": 42950
+          "revision": "b0e268679ed7",
+          "bytes": 586584,
+          "triangles": 41764
         },
         {
           "url": "models/handan/district-02-medium.glb",
-          "revision": "01fa79981d41",
-          "bytes": 941648,
-          "triangles": 78546
+          "revision": "731f9f3ecbdd",
+          "bytes": 921188,
+          "triangles": 77072
         },
         {
           "url": "models/handan/district-02-near.glb",
-          "revision": "e00f6fc7e4ea",
-          "bytes": 1731020,
-          "triangles": 152572
+          "revision": "c2276af14fbb",
+          "bytes": 1701096,
+          "triangles": 150362
         }
       ]
     },
@@ -6301,7 +6301,7 @@
     {
       "id": "photo-yeyaozhen-structure",
       "sourceId": "shared-photo-yeyaozhen",
-      "name": "叶耀珍楼 · 实景模型 structure",
+      "name": "叶耀珍学生活动中心（本超）",
       "sourceRevision": "9629e3d5344a",
       "position": [
         0,
@@ -6315,43 +6315,43 @@
       ],
       "bounds": {
         "min": [
-          64.01600646972656,
-          0.2199999988079071,
-          -26.024002075195312
+          59.34995960832009,
+          0.000013256802798844447,
+          -52.41999816894531
         ],
         "max": [
-          84.08000183105469,
-          12.4350004196167,
-          -11.767999649047852
+          83.8500373399221,
+          12.47001391887723,
+          -18.979999542236328
         ]
       },
       "nearDistance": 55,
       "mediumDistance": 160,
       "tiers": [
         {
-          "url": "models/photo/yeyaozhen-structure-far.glb",
-          "bytes": 1241180,
-          "revision": "f4f644c57475",
-          "triangles": 92254
+          "url": "models/handan/district-74-near.glb",
+          "revision": "10c0568c71a7",
+          "bytes": 879728,
+          "triangles": 91497
         },
         {
-          "url": "models/photo/yeyaozhen-structure-medium.glb",
-          "bytes": 1241180,
-          "revision": "f4f644c57475",
-          "triangles": 92254
+          "url": "models/handan/district-74-near.glb",
+          "revision": "10c0568c71a7",
+          "bytes": 879728,
+          "triangles": 91497
         },
         {
-          "url": "models/photo/yeyaozhen-structure-near.glb",
-          "bytes": 1241180,
-          "revision": "f4f644c57475",
-          "triangles": 92254
+          "url": "models/handan/district-74-near.glb",
+          "revision": "10c0568c71a7",
+          "bytes": 879728,
+          "triangles": 91497
         }
       ]
     },
     {
-      "id": "photo-yeyaozhen-surface",
+      "id": "photo-yeyaozhen-south",
       "sourceId": "shared-photo-yeyaozhen",
-      "name": "叶耀珍楼 · 实景模型 surface",
+      "name": "叶耀珍楼（南楼）",
       "sourceRevision": "9629e3d5344a",
       "position": [
         0,
@@ -6365,36 +6365,36 @@
       ],
       "bounds": {
         "min": [
-          59.995201110839844,
-          0.19599999487400055,
-          -23.23040008544922
+          59.720001220703125,
+          -0.10009400402107183,
+          -24.969855229193254
         ],
         "max": [
-          85.60000610351562,
-          11.695000648498535,
-          -10.88960075378418
+          85.87999725341797,
+          16.489872063404473,
+          -9.89514454192491
         ]
       },
       "nearDistance": 55,
       "mediumDistance": 160,
       "tiers": [
         {
-          "url": "models/photo/yeyaozhen-surface-far.glb",
-          "bytes": 599740,
-          "revision": "63f3ee59a5f3",
-          "triangles": 28684
+          "url": "models/handan/district-75-near.glb",
+          "revision": "e95805b1edc6",
+          "bytes": 55668,
+          "triangles": 4060
         },
         {
-          "url": "models/photo/yeyaozhen-surface-medium.glb",
-          "bytes": 763272,
-          "revision": "6a868c00d73d",
-          "triangles": 37998
+          "url": "models/handan/district-75-near.glb",
+          "revision": "e95805b1edc6",
+          "bytes": 55668,
+          "triangles": 4060
         },
         {
-          "url": "models/photo/yeyaozhen-surface-near.glb",
-          "bytes": 2244196,
-          "revision": "d24eeca66cf1",
-          "triangles": 172744
+          "url": "models/handan/district-75-near.glb",
+          "revision": "e95805b1edc6",
+          "bytes": 55668,
+          "triangles": 4060
         }
       ]
     },
@@ -7688,20 +7688,20 @@
       "tiers": [
         {
           "url": "map-review/runtime/landscape-far.glb",
-          "bytes": 364612,
-          "revision": "0c506d288f2b",
-          "triangles": 16656
+          "bytes": 361636,
+          "revision": "60c144f65383",
+          "triangles": 16503
         },
         {
           "url": "map-review/runtime/landscape-medium.glb",
-          "bytes": 948620,
-          "revision": "6f96a6508084",
-          "triangles": 49711
+          "bytes": 945660,
+          "revision": "ab20642d059a",
+          "triangles": 49721
         },
         {
-          "url": "map-review/runtime/landscape-near.glb",
-          "bytes": 39089964,
-          "revision": "a48c22ab61fd",
+          "url": "map-review/runtime/landscape-spaced.glb",
+          "bytes": 10985956,
+          "revision": "ba23725a8c9e",
           "triangles": 499036
         }
       ]
@@ -10319,7 +10319,7 @@
     },
     {
       "id": "shared-south-avenues",
-      "sourceRevision": "ae3d10ef95b3",
+      "sourceRevision": "eaf97ebad533",
       "name": "光华大道与日月路等校园道路",
       "labelPosition": null,
       "position": [
@@ -10336,11 +10336,11 @@
         "min": [
           -545.0999755859375,
           -0.17542299995659416,
-          -625.0013167511195
+          -626.3606330205913
         ],
         "max": [
           482.1000061035156,
-          17.837071628041393,
+          17.835200908977626,
           -5.001603461841341
         ]
       },
@@ -10349,21 +10349,21 @@
       "tiers": [
         {
           "url": "models/handan/avenues-far.glb",
-          "revision": "e2f07eaf31f3",
-          "bytes": 633900,
-          "triangles": 51844
+          "revision": "4be70a110892",
+          "bytes": 632964,
+          "triangles": 51694
         },
         {
           "url": "models/handan/avenues-medium.glb",
-          "revision": "4fa561ca97ac",
-          "bytes": 1366236,
-          "triangles": 114564
+          "revision": "23ab3f3914c5",
+          "bytes": 1362780,
+          "triangles": 114186
         },
         {
           "url": "models/handan/avenues-near.glb",
-          "revision": "ae3d10ef95b3",
-          "bytes": 1845632,
-          "triangles": 153970
+          "revision": "eaf97ebad533",
+          "bytes": 1841348,
+          "triangles": 153516
         }
       ]
     },

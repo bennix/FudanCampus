@@ -11,7 +11,7 @@ export function mapNumber(id:string){
 }
 type Plan=Record<'land'|'roads'|'water'|'buildings'|'green',Point[][][]>&{context:Point[][];buildingIds:(string|null)[];sundial?:{water:Point[][]};libraryEntry?:{landing:Point[];stairs:Point[][];ramps:Point[][]}};
 const categories={
- 地标:(p:Place)=>['27','27G','57','29','43','49','54','65','17','59','S07','3','55','56','41','58','39','48','H01','5E','SD','19','20'].includes(p.id),
+ 地标:(p:Place)=>['74','75','5','7','27','27G','57','29','43','49','54','65','17','59','S07','3','55','56','41','58','39','48','H01','5E','SD','19','20'].includes(p.id),
  全部:()=>true,
  本部:(p:Place)=>p.x<=280&&p.z>=-340&&p.z<=15,
  教学楼:(p:Place)=>/教学楼|图书馆|物理楼|化学楼|文科楼|科学楼|生物楼|学院|实验室|研究所|研究中心|材料|物理所|抹云楼/.test(p.name),

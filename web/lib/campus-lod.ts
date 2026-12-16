@@ -21,7 +21,8 @@ export function viewAssets(key:string):string[]{
   if(stem==='guanghua')ids.push('shared-guanghua-landscape');
   return ids;
  }
- if(['teaching3','yeyaozhen','xiyuan'].includes(stem))return ['photo-'+stem+'-structure','photo-'+stem+'-surface'];
+ if(stem==='yeyaozhen')return ['photo-yeyaozhen-structure','photo-yeyaozhen-south'];
+ if(['teaching3','xiyuan'].includes(stem))return ['photo-'+stem+'-structure','photo-'+stem+'-surface'];
  if(['wenke','bookstore','teaching5','teaching6','arts-library','south'].includes(key))return ['shared-south-academic'];
  if(['zhengda','south-pool','south-campus'].includes(key))return ['shared-south-sports'];
  if(key==='south-dining')return ['shared-south-residences'];

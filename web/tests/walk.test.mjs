@@ -104,7 +104,7 @@ test('campus index, roof clicks and scene anchors resolve to the same places',()
  for(const a of assets.filter(a=>a.id.startsWith('buildings-'))){
   assert.deepEqual(places.get(a.id.slice(10)).position,a.labelPosition,a.name);
  }
- for(const [id,name] of Object.entries({13:'抹云楼',41:'老校门',48:'日本研究中心',H01:'新校史馆',49:'燕园',57:'国旗坪',59:'立人生物楼',74:'学生活动中心',80:'篮球场',95:'屠海鸣图书馆','27G':'光华楼前草坪'})){
+ for(const [id,name] of Object.entries({13:'抹云楼',41:'老校门',48:'日本研究中心',H01:'新校史馆',49:'燕园',57:'国旗坪',59:'立人生物楼',74:'叶耀珍学生活动中心（本超）',75:'叶耀珍楼（南楼）',80:'篮球场',95:'屠海鸣图书馆','27G':'光华楼前草坪'})){
   assert.equal(places.get(id).name,name);
  }
  assert.equal(places.get('57').position[0],-40);
@@ -225,4 +225,22 @@ test('walking labels respect intervening walls without hiding the museum itself'
  assert.equal(hidden('H01'),false);
  assert.equal(hidden('36'),true);
  assert.equal(labelBehindFacade(viewer,new THREE.Vector3(-371,80,-121),interiors),false);
+});
+
+test('north canteen, warehouse and both student centre wings have separate clickable and walkable approaches',()=>{
+ const {world,read,route}=campusRoutes();
+ const plan=read('campus-plan');
+ for(const id of ['5','7','74','75'])assert.equal(plan.buildingIds.filter(x=>x===id).length,1,id);
+ for(const p of [[-351.2,-514.4],[-364.8,-272],[69.6,-42.4],[72.8,-17.6]])assert(world.blocked(...p));
+ route([69.6,-53.7],[69.6,-48.4]);
+ route([78.4,-7.6],[78.4,-11]);
+ const path=route([75,-30.5],[63,-30.5]);
+ assert(path.peak<2.5,JSON.stringify(path));
+ route([-364.8,-254],[-364.8,-258]);
+ for(const x of [-346.2,-356.2]){
+  const start=[x,-484],top=[x,-492.5];
+  const up=route(start,top);
+  assert(Math.abs(up.eye.y-3.28)<.08);
+  route(top,start);
+ }
 });

@@ -51,6 +51,22 @@ function westCampusSigns(){
 export function buildingDetails(id: string) {
   if (id === 'shared-02') return axisInscriptions();
   if (id === 'shared-01') return westCampusSigns();
+  if (id === 'photo-yeyaozhen-south') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 768;
+    canvas.height = 128;
+    const ctx = canvas.getContext('2d')!;
+    ctx.font = 'bold 104px "STKaiti", "KaiTi", "Songti SC", serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#6d3623';
+    ctx.fillText('叶 耀 珍 楼', 384, 101);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.87, .645),
+      new THREE.MeshBasicMaterial({map, transparent: true, depthWrite: false}));
+    sign.position.set(81.34,16.04,-14.135);
+    return sign;
+  }
   if (id === 'buildings-3') {
     // The front frame runs along the long southeast wall in the local gym coordinates.
     const canvas = document.createElement('canvas');

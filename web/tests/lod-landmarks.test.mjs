@@ -125,3 +125,66 @@ test('the dial, two pools, dining hall curtain wall and twin roofs survive every
   assert(front(10)>front(.5)+1.5);
  }
 });
+
+test('the round student hall has a full roof and wall, including the back of the gallery',async()=>{
+ for await(const scene of models('photo-yeyaozhen-structure')){
+  for(let i=0;i<72;i++){
+   const a=(i+.37)*Math.PI/36,dir=new Vector3(Math.sin(a),0,Math.cos(a));
+   const outside=new Vector3(69.6,8,-42.4).addScaledVector(dir,12);
+   // The separate stair tower projects in front of the east wall.
+   const side=new Raycaster(outside,dir.clone().negate()).intersectObject(scene.getObjectByName('ceramic'))[0];
+   assert(side&&Math.abs(side.distance-4)<.1,'open wall at '+i);
+   for(const r of [2,6.8,7.85]){
+    const above=new Vector3(69.6,16,-42.4).addScaledVector(dir,r);
+    const hit=new Raycaster(above,new Vector3(0,-1,0)).intersectObject(scene)[0];
+    assert(hit&&hit.point.y>=11.68,'open roof at '+i);
+   }
+  }
+  assert(scene.getObjectByName('letters'));
+  assert(scene.getObjectByName('bridge'));
+ }
+ for await(const scene of models('photo-yeyaozhen-south')){
+  const south=new Box3().setFromObject(scene.getObjectByName('75'));
+  assert(south.min.z> -25&&south.max.z< -11&&south.max.x-south.min.x>25);
+ }
+});
+
+test('canteen roof spans the old opening and the side walls meet the frontage',async()=>{
+ for await(const scene of models('buildings-5')){
+  for(let x=-23;x<=23;x+=2)for(let z=-18;z<=20;z+=2){
+   const hit=new Raycaster(new Vector3(x,22,z),new Vector3(0,-1,0)).intersectObject(scene)[0];
+   assert(hit&&hit.point.y>14.7,'open roof '+[x,z]);
+  }
+  for(const s of [-1,1])for(const y of [2,7,10])for(const z of [18.9,19.8,20.7]){
+   const ray=new Raycaster(new Vector3(s*29,y,z),new Vector3(-s,0,0));
+   assert(ray.intersectObject(scene.getObjectByName('5'))[0]?.distance<5.1);
+  }
+ }
+});
+
+test('warehouse has four separate shutters, high glazing and a dark metal roof',async()=>{
+ for await(const scene of models('buildings-7')){
+  const front=(x,y)=>new Raycaster(new Vector3(x,y,18),new Vector3(0,0,-1)).intersectObject(scene)[0];
+  for(const x of [-7.5,-2.5,2.5,7.5])assert.equal(front(x,3).object.name,'shutters');
+  for(const x of [-2,-1,0,1,2])assert.equal(front(x*4.63,8.13).object.name,'glass');
+  const roof=new Raycaster(new Vector3(.43,20,0),new Vector3(0,-1,0)).intersectObject(scene)[0];
+  assert(roof.object.geometry.getAttribute('color').getX(roof.face.a)<.17);
+ }
+});
+
+test('crowns on the two verge strips clear the angled windows even in the far tier',async()=>{
+ for await(const scene of models('shared-claimed-46-51-landscape')){
+  const v=new Vector3();let count=0,low=Infinity,high=-Infinity;
+  scene.traverse(n=>{
+   if(!n.isMesh||!/周边Tree叶片|周边树干/.test(n.name))return;
+   const pos=n.geometry.getAttribute('position');
+   for(let i=0;i<pos.count;i++){
+    v.fromBufferAttribute(pos,i).applyMatrix4(n.matrixWorld);
+    const q=v.z+.209*v.x;
+    if(v.y<2||q<5||q>26)continue;
+    low=Math.min(low,q);high=Math.max(high,q);count++;
+   }
+  });
+  assert(count>100&&low>9&&high<22.8,JSON.stringify({count,low,high}));
+ }
+});

@@ -45,7 +45,8 @@ for(const node of [...source.getRoot().listNodes()].sort((a,b)=>Number(isCrown(a
     const garden=x> -271&&x< -194&&z> -51&&z< -10;
     const museum=(x> -364&&x< -331&&z> -150&&z< -71)||(x> -304&&x< -277&&z> -95&&z< -54);
     const forecourt=(x>206&&x<250&&z> -268&&z< -202)||(Math.abs(x+40)<11&&z> -259&&z< -214);
-    const clear=forecourt||gateAxis||garden||museum||z< -345||plots.some(b=>contains(b.ring,x,z))||streets.some(([,outer,...holes])=>contains(outer,x,z)&&!holes.some(h=>contains(h,x,z)));
+    const studentCentre=x>58&&x<88&&z> -53&&z< -10;
+    const clear=studentCentre||forecourt||gateAxis||garden||museum||z< -345||plots.some(b=>contains(b.ring,x,z))||streets.some(([,outer,...holes])=>contains(outer,x,z)&&!holes.some(h=>contains(h,x,z)));
     if(clear)removed.add(id);
     trunks.push({x,z,clear});
     continue;

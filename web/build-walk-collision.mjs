@@ -27,7 +27,10 @@ for(const a of lod.assets){
   const translations=instance?.getAttribute('TRANSLATION'),rotations=instance?.getAttribute('ROTATION'),scales=instance?.getAttribute('SCALE');
   for(let inst=0;inst<(translations?.getCount()??rotations?.getCount()??scales?.getCount()??1);inst++){
   const transform=instance?new Matrix4().compose(new Vector3().fromArray(translations?.getElement(inst,[])??[0,0,0]),new Quaternion().fromArray(rotations?.getElement(inst,[])??[0,0,0,1]),new Vector3().fromArray(scales?.getElement(inst,[])??[1,1,1])):new Matrix4();const m=base.clone().multiply(transform).elements;
-  const building=a.id.startsWith('buildings-')&&!['buildings-65'].includes(a.id)||a.sourceId==='shared-photo-teaching3'||a.sourceId==='shared-photo-yeyaozhen'||(extras.building_id&&!['3','5','7','65'].includes(String(extras.building_id)));
+  // Overhangs, the round hall's shop recess and its bridge are open below.
+  const bodyOnly=a.sourceId==='shared-photo-yeyaozhen'||a.id==='buildings-5'||a.id==='buildings-7';
+  const building=bodyOnly?!!extras.building_id:
+    a.id.startsWith('buildings-')&&a.id!=='buildings-65'||a.sourceId==='shared-photo-teaching3'||(extras.building_id&&!['3','5','7','65'].includes(String(extras.building_id)));
   for(const p of mesh.listPrimitives()){
    if(p.getMaterial()?.getAlphaMode()==='MASK'||p.getMode()!==4)continue;
    const pos=p.getAttribute('POSITION'),ix=p.getIndices();if(!pos)continue;

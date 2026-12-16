@@ -1,3 +1,5 @@
+import {canteen,warehouse} from './build-north-services.mjs';
+import {activityCentre,southWing} from './build-student-centre.mjs';
 import {danyuan,scienceCourt} from './build-main-axis.mjs';
 import {libraryFront} from './build-library-front.mjs';
 // Procedural exterior models on the south-map.json ODbL footprints. X east, Z south.
@@ -543,9 +545,9 @@ const storeys={
 function district({id,ring,floors,hip}){
  const historic=hip&&!id.startsWith('87'),house=id.startsWith('87')||['70','71','72','73','77','78','79','81','83','88'].includes(id);
  const pitched=hip||['50','52','70','71','72','77','78','81'].includes(id);
- const red=['21','22','45','59','61','63','64','66','74','91','93','95'].includes(id);
+ const red=['21','22','45','59','61','63','64','66','91','93','95'].includes(id);
  const fins=['23','44','85','91','92','95'].includes(id);
- const bands=['22','24','45','61','74','85','85W','89','91','92','93','94','96'].includes(id);
+ const bands=['22','24','45','61','85','85W','89','91','92','93','94','96'].includes(id);
  const wall=historic?0xb4aea1:red?0x944f3e:house?0xc2b4a0:bands?0xb1b2ad:fins?0xd8d3be:0xd3c6ac;
  const frameColor=historic?0x734333:house?0xe1d6bd:red?0xcac3b6:0x9fa8a6;
  const count=storeys[id]??floors,floor=historic?3.55:house?3.08:count===1?3.95:3.44;
@@ -649,7 +651,7 @@ Object.assign(labelFor('49'),{position:[-216.8,5.2,-29],category:'landmark',asse
 const rename={
  '5E':'旦苑餐厅（本部食堂）',13:'抹云楼',30:'景莱堂（蔡冠深人文馆，300号）',
  33:'复旦科教供应服务中心（900号）',37:'运动场',39:'老校史馆（奕住堂·今校友馆）',48:'日本研究中心',49:'燕园',59:'立人生物楼',
- 74:'学生活动中心',89:'艺教中心',92:'新闻学院',94:'新闻学院综合楼',95:'屠海鸣图书馆'
+ 74:'叶耀珍学生活动中心（本超）',75:'叶耀珍楼（南楼）',89:'艺教中心',92:'新闻学院',94:'新闻学院综合楼',95:'屠海鸣图书馆'
 };
 for(const [id,name] of Object.entries(rename))labelFor(id).name=name;
 labels.buildings=labels.buildings.filter(b=>b.source!=='map-index'&&b.id!=='49G'&&b.id!=='A05');
@@ -668,6 +670,7 @@ Object.assign(labelFor('SD'),{asset:'shared-02'});
 Object.assign(labelFor('41'),{position:[-259.2,7.3,-41.6],asset:'shared-01'});
 for(const a of lod.assets.filter(a=>a.id.startsWith('buildings-'))){
  const id=a.id.slice(10);
+ if(id==='5'||id==='7')a.labelPosition=[a.position[0],id==='5'?16.6:12.8,a.position[2]];
  if(id==='55')a.labelPosition=[-97.6,14.5,-160.8];
  if(id==='56')a.labelPosition=[-88.5,13.1,-94];
  if(id==='3')a.labelPosition=[mean(north.gym.ring)[0],16,mean(north.gym.ring)[1]];
@@ -684,7 +687,7 @@ function region(b){
 for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
  const asset=lod.assets.find(a=>a.id===id),key=id==='buildings-3'?'gym':'district-'+id.slice(-2);
  const tiers=[];
- const group=plots.filter(b=>region(b)===id);
+ const group=plots.filter(b=>b.id!=='74'&&region(b)===id);
  for(tier=key==='gym'?2:0;tier<3;tier++){
   doc=new Document();scene=doc.createScene(asset.name);buffer=doc.createBuffer();batches=new Map();
   if(key==='gym'){
@@ -717,6 +720,31 @@ for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
  for(const end of ['min','max'])bounds[end]=bounds[end].map((n,i)=>n+asset.position[i]);
  asset.bounds=bounds;
  console.log(key,group.length,tiers.map(t=>[t.triangles,t.bytes]));
+}
+// Supersede all three versions together so a quality change cannot bring
+// back a missing wall or the former second copy of the round building.
+const study=await io.read(new URL(manifest.shared.find(b=>b.id==='photo-yeyaozhen').url,pub).pathname);
+for(const [assetId,key,build,label,height] of [
+ ['buildings-5','canteen',canteen,'5'],
+ ['buildings-7','warehouse',warehouse,'7'],
+ ['photo-yeyaozhen-structure','district-74',kit=>activityCentre(study,kit),'74',13.68],
+ ['photo-yeyaozhen-south','district-75',southWing,'75',17.7],
+]){
+ const asset=lod.assets.find(a=>a.id===assetId||
+   (label==='75'&&a.id==='photo-yeyaozhen-surface'));
+ if(!asset)throw Error('Missing source asset for '+key);
+ const place=labelFor(label);
+ asset.id=assetId;
+ asset.name=place.name;
+ place.asset=assetId;
+ if(height)place.position[1]=height;
+ tier=2;doc=new Document();scene=doc.createScene(asset.name);buffer=doc.createBuffer();batches=new Map();
+ build({box,frame,face,beam,pane,sash,tuft});
+ const entry=await writeTier(key);
+ asset.tiers=Array(3).fill(entry);
+ asset.bounds=getBounds(scene);
+ for(const end of ['min','max'])asset.bounds[end]=asset.bounds[end].map((n,i)=>n+asset.position[i]);
+ console.log(key,entry.triangles,entry.bytes);
 }
 // Replace the delivery mesh without changing the accepted photo reference.
 {

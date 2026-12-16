@@ -10,6 +10,10 @@
 
 ### 校园近景
 
+- [叶耀珍学生活动中心（74）](https://bennix.github.io/FudanCampus/?view=yeyaozhen)一层是本超。从[连廊上方](https://bennix.github.io/FudanCampus/?view=yeyaozhen-rear)能看到整圆屋面和[南楼（75）](https://bennix.github.io/FudanCampus/?view=yeyaozhen-south)。校图中两座楼各有独立入口。
+- [北区食堂](https://bennix.github.io/FudanCampus/?view=canteen)可切到[入口台阶](https://bennix.github.io/FudanCampus/?view=canteen-door)。[7 号仓库](https://bennix.github.io/FudanCampus/?view=warehouse)材料配色为示意，详见[建模说明](https://bennix.github.io/FudanCampus/model-credits.html#warehouse)。
+- [一教与综合楼之间](https://bennix.github.io/FudanCampus/?view=teaching)的树木按绿带方向留出窗前距离。[子彬院](https://bennix.github.io/FudanCampus/?view=zibin)与光华楼共用合并贴图的读取方法，减少旋转时的材质绘制问题。
+
 - [日晷](https://bennix.github.io/FudanCampus/?view=sundial)在本部中轴线，位于科学楼与恒隆物理楼之间。[晷面刻度](https://bennix.github.io/FudanCampus/?view=sundial-dial)和[双池俯视](https://bennix.github.io/FudanCampus/?view=sundial-pools)分别展示石刻细节与周边园路。
 - [旦苑餐厅](https://bennix.github.io/FudanCampus/?view=danyuan)在本部东一门附近。可看[正门](https://bennix.github.io/FudanCampus/?view=danyuan-door)，或从高处看[光华楼与旦苑](https://bennix.github.io/FudanCampus/?view=danyuan-area)的位置。
 - [新校史馆](https://bennix.github.io/FudanCampus/?view=history)与[门廊](https://bennix.github.io/FudanCampus/?view=history-door)展示灰砖、连续高窗、竖排馆名与格栅。[奕住堂](https://bennix.github.io/FudanCampus/?view=yizhu)是原校史馆，现为校友馆。[北侧正门](https://bennix.github.io/FudanCampus/?view=yizhu-door)保留空白匾额。
@@ -25,6 +29,8 @@
 
 [照片和校史依据](https://bennix.github.io/FudanCampus/model-credits.html)随署名页发布。新版街区采用以下处理。
 
+- `web/build-student-centre.mjs` 从原实拍模型提取北楼铜字、超市店面和立柱，补齐圆楼背面和南楼。屋檐及架空连廊下的步行区域保持开放。
+- `web/build-north-services.mjs` 生成食堂与仓库。原始照片和 Blender 模型保留供比对。
 - `web/build-main-axis.mjs` 按实景重建 5E 旦苑餐厅、19 号科学楼及楼前的日晷。双池、步道和草坪使用平面图中的 `sundial` 和 `dining` 坐标。晷面刻线与石座铭文按照片绘制，角度和尺寸未经实测。
 - `web/build-gate-seal.mjs` 分别生成老校门两扇木门的浮雕。校门和新校史馆的题字用近似字形。
 - `web/build-historic.mjs` 与平面图共用燕园水岸和园路。西侧新馆 A 栋取代旧图 34、35 号地块的占位体量，49 号燕园恢复为园林。原地图仍可在“地图对照”查看。
@@ -36,6 +42,8 @@
 在仓库根目录执行。需要 Node.js 22.13 以上、web 依赖及 Python 3.10 以上和 Shapely 2.1。各区地图 JSON 已随仓库提交。仅在重新提取数据时，先检出 Fudan World 的 `def48a4ff7f7b3ecd2bfad98c16e91c82d34e0b9` 版本，再运行 `python3 scripts/extract_south.py /path/to/fudan-world`。
 
 ```sh
+# 从原景观文件重新生成一教与综合楼之间的树列，保留原始近景文件。
+node web/build-claimed-lods.mjs
 # 同步理图入口和燕园轮廓，更新楼体和屋顶投影后再按新轮廓铺路、清理树木。
 python3 scripts/build_campus_plan.py
 node web/build-fudan-world.mjs
@@ -162,7 +170,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## 北区体育馆、北区食堂与仓库（3 / 5 / 7）
 
-网页版北区体育馆采用 Fudan World 整理的开放轮廓（OSM way 296012278），在 `web/build-fudan-world.mjs` 中按地图配准重建。三档共用 `models/handan/gym-near.glb`。校门、食堂和仓库的实景成果保留。以下流程用于维护原始 Blender 模块，重新导出后请按本页顶部步骤生成网页版。
+网页版北区体育馆采用 Fudan World 整理的开放轮廓（OSM way 296012278），在 `web/build-fudan-world.mjs` 中按地图配准重建。三档共用 `models/handan/gym-near.glb`。校门沿用原模型。食堂和仓库分别使用 `canteen-near.glb` 和 `warehouse-near.glb`，三档共用。以下流程用于维护原始 Blender 模块，重新导出后请按本页顶部步骤生成网页版。
 
 在无 Blender 时可从仓库根目录生成／更新 GLB 与清单：
 
@@ -216,7 +224,7 @@ RENDER_VIEWS=none /Applications/Blender.app/Contents/MacOS/Blender -b -t 8 --pyt
 
 ## 浏览器分级显示（LOD）
 
-桌面与移动浏览器统一使用远、中、近三档模型。全校 212 个总览资源合计 36.86 MB、1,904,305 个三角面，优先加载当前视角、道路和地面。理图三档共用约 228 KB 的模型，实景对照先加载 WebP 预览。靠近其他建筑后按距离、覆盖范围和面数预算加载细节，远离时恢复总览并释放细节几何、材质与贴图。切换边界保留 25% 缓冲区，快速跳转取消过期请求；失败保留现有模型并延迟重试。
+桌面与移动浏览器统一使用远、中、近三档模型。全校 212 个总览资源合计 36.03 MB、1,883,711 个三角面，优先加载当前视角、道路和地面。理图三档共用约 228 KB 的模型，实景对照先加载 WebP 预览。靠近其他建筑后按距离、覆盖范围和面数预算加载细节，远离时恢复总览并释放细节几何、材质与贴图。切换边界保留 25% 缓冲区，快速跳转取消过期请求；失败保留现有模型并延迟重试。
 
 自动适配根据粗指针和 CPU 核数选择省电档，也可手动选择省电或高画质。省电档总可见几何预算 350 万三角面、普通单体细节不超过 18 万面，独立春樱近景允许 75 万面、最多 3 个普通建筑细节和 3 个并发请求，像素比最高 1.25、30 FPS 上限、关闭阴影。桌面高画质预算 500 万面、最多 6 个普通建筑细节和 5 个并发请求，60 FPS 上限、2048 阴影。静止时不重复渲染，后台标签页暂停渲染。预算不包含升级过程中短暂共存的旧模型和解析缓冲；这不是实际手机帧率保证。
 

@@ -10,7 +10,7 @@ north = json.loads((pub/'north-map.json').read_text())
 interiors = json.loads((pub/'walk-interiors.json').read_text())
 shells = [geo.Polygon(p['rings'][0], p['rings'][1:]) for p in interiors if -340 < p['bounds'][1] < 0]
 shells.extend(geo.Polygon(b['ring']) for b in north['buildings'])
-shells.extend([geo.Polygon(north["gym"]["ring"]),geo.box(-376,-533,-326,-487),geo.box(-510,-492,-501,-482),geo.box(-320,-460,-307,-444)])
+shells.extend([geo.Polygon(north["gym"]["ring"]),geo.box(-375.2,-533.2,-327.2,-493.6),geo.box(-510,-492,-501,-482),geo.box(-320,-460,-307,-444)])
 plan = {'credit': south['credit'], 'source': south['source'], 'surface': [], 'trees': [], 'lamps': []}
 
 def rings(g):
@@ -41,7 +41,8 @@ streets = [
 ]
 roads = [(name, width, geo.LineString(points)) for name,width,points in streets]
 roads += [('北区支路',3.6,geo.LineString(r)) for r in north['roads']]
-mask = union_all(shells).buffer(.45)
+# Keep the service road beneath the canteen stairs out of the paved forecourt.
+mask = union_all([*shells,geo.box(-375,-494,-327,-485.5)]).buffer(.45)
 def union_width(extra):
     return union_all([line.buffer(width/2+extra,quad_segs=4) for name,width,line in roads]).difference(mask).simplify(.075)
 
@@ -138,6 +139,8 @@ for name,width,line in roads:
             if name in ('日月西路','日月东路') and i>=30 and i//12%2==0:
                 continue
             if (-134<x<-60 and -181<z<-78 and name!='光华大道') or (x>62 and x<194 and z<-116):
+                continue
+            if (58<x<88 and -53<z< -10) or (-376<x< -326 and -495<z< -485):
                 continue
             if pt.distance(asphalt)<2 or pt.distance(mask)<2.3:
                 continue

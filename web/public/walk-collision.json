@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "triangles": 487629,
-  "bytes": 17554644,
-  "sha256": "2206de9cbe20d484bc303a14e19f0c7b8b18dd7386cec23463067575d427c3b8",
+  "triangles": 494007,
+  "bytes": 17784252,
+  "sha256": "65fbb4cdc67e002d028354baeaded78b1a6419505b780a54d4514ef5e4d4c15f",
   "sourceRevisions": [
     [
       "shared-00",
@@ -30,11 +30,11 @@
     ],
     [
       "buildings-5",
-      "e98c3e9e1461"
+      "4ceccf7b245c"
     ],
     [
       "buildings-7",
-      "0cff03508a0c"
+      "3139d7e86913"
     ],
     [
       "buildings-14",
@@ -330,7 +330,7 @@
     ],
     [
       "shared-02",
-      "2c24c9ec9791"
+      "b0e268679ed7"
     ],
     [
       "buildings-17",
@@ -506,11 +506,11 @@
     ],
     [
       "photo-yeyaozhen-structure",
-      "f4f644c57475"
+      "10c0568c71a7"
     ],
     [
-      "photo-yeyaozhen-surface",
-      "63f3ee59a5f3"
+      "photo-yeyaozhen-south",
+      "e95805b1edc6"
     ],
     [
       "photo-teaching3-structure",
@@ -614,7 +614,7 @@
     ],
     [
       "shared-claimed-46-51-landscape",
-      "0c506d288f2b"
+      "60c144f65383"
     ],
     [
       "shared-surroundings-guanghua-wne",
@@ -826,7 +826,7 @@
     ],
     [
       "shared-south-avenues",
-      "e2f07eaf31f3"
+      "4be70a110892"
     ],
     [
       "shared-south-academic",
