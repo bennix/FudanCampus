@@ -14,7 +14,7 @@ export function viewAssets(key:string):string[]{
  const stem=key.split('-')[0],building=landmarks[key]??landmarks[stem];
  if(building){
   const ids=['buildings-'+building];
-  if(['chemistry','library'].includes(key))ids.push('shared-landscape-front-science');
+  if(['chemistry','library'].includes(stem))ids.push('shared-landscape-front-science');
   if(stem==='gate')ids.push('shared-58','shared-south-avenues');
   if(key==='gym')ids.push('shared-03-north3','shared-03');
   if(stem==='xianghui')ids.push('shared-landscape-front-xianghui');

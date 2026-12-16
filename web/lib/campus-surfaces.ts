@@ -52,12 +52,20 @@ const finishes = {
  wall:`
   vec2 uv=abs(n.y)>.7?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x))),p.y);
   vec2 course=uv/vec2(.25,.088);
+  // Differentiate before staggering brick rows. A half-brick jump at
+  // every other course must not be interpreted as a large pixel footprint.
+  vec2 footprint=max(fwidth(course),vec2(.002));
   course.x+=mod(floor(course.y),2.)*.5;
   float clay=step(diffuseColor.g*1.8,diffuseColor.r);
-  float mortar=joint(course,vec2(.014,.035));
+  vec2 dist=.5-abs(fract(course)-.5);
+  vec2 halfJoint=vec2(.014,.035);
+  vec2 coverage=clamp((halfJoint+.5*footprint-dist)/footprint,0.,1.);
+  coverage=min(coverage,2.*halfJoint/footprint);
+  coverage=mix(coverage,2.*halfJoint,smoothstep(vec2(.4),vec2(.95),footprint));
+  float mortar=1.-(1.-coverage.x)*(1.-coverage.y);
   float masonry=sampleGrain(floor(course));
   diffuseColor.rgb*=.9+.12*broadGrain(uv*.81)+.08*fine;
-  diffuseColor.rgb*=1.+clay*(masonry-.5)*.27*(1.-smoothstep(.15,.5,length(fwidth(course))));
+  diffuseColor.rgb*=1.+clay*(masonry-.5)*.27*(1.-smoothstep(.15,.5,length(footprint)));
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.44,.35,.27),mortar*.48*clay);
   diffuseColor.rgb*=.79+.21*smoothstep(0.,1.,p.y);
  `,

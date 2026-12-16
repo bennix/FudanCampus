@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import path from 'node:path';
+import sharp from 'sharp';
 
 const base = '/FudanCampus/';
 
@@ -13,7 +14,7 @@ export default defineConfig({
   plugins: [
     {
       name: 'campus-delivery-assets',
-      closeBundle() {
+      async closeBundle() {
         const pub = path.resolve('public');
         const out = path.resolve('dist-pages');
         const manifest = JSON.parse(fs.readFileSync(path.join(pub, 'campus-manifest.json'), 'utf8'));
@@ -26,6 +27,11 @@ export default defineConfig({
         };
         for (const entry of fs.readdirSync(pub, { withFileTypes: true })) {
           if (entry.isFile() && !entry.name.endsWith('.glb')) copy(entry.name);
+        }
+        // The full-size photos stay linked from the lightweight in-view comparison.
+        for (const name of ['library-entry','library-street','library-side']) {
+          await sharp(path.join(pub, name+'.jpg')).rotate().resize({width:1400,withoutEnlargement:true})
+            .webp({quality:82}).toFile(path.join(out, name+'.webp'));
         }
         const lod = JSON.parse(fs.readFileSync(path.join(pub, 'campus-lod.json'), 'utf8'));
         const assets = [...lod.assets.flatMap((asset: {tiers: {url:string}[]}) => asset.tiers), ...manifest.shared, ...manifest.buildings, ...manifest.buildings.map((asset: { overview: unknown }) => asset.overview)];

@@ -9,7 +9,7 @@ export function mapNumber(id:string){
  if(['27G','GA','RW','RE','80B','85W'].includes(id))return '';
  return id.match(/^([0-9]+)[A-Z]?$/)?.[1]??'';
 }
-type Plan=Record<'land'|'roads'|'water'|'buildings'|'green',Point[][][]>&{context:Point[][];buildingIds:(string|null)[]};
+type Plan=Record<'land'|'roads'|'water'|'buildings'|'green',Point[][][]>&{context:Point[][];buildingIds:(string|null)[];libraryEntry?:{landing:Point[];stairs:Point[][];ramps:Point[][]}};
 const categories={
  地标:(p:Place)=>['27','27G','57','29','43','49','54','65','17','59','S07','3','55','56','41','58','39','48','H01'].includes(p.id),
  全部:()=>true,
@@ -35,9 +35,9 @@ export function markVisit(ids:Set<string>,id:string){
  try{localStorage.setItem(visitedKey,JSON.stringify([...ids]));}catch{/* Private mode */}
 }
 
-export default function CampusMap({location:here,go,close}:{location:Location;go:(x:number,z:number,id?:string)=>void;close:()=>void}){
+export default function CampusMap({location:here,go,close}:{location:Location;go:(x:number,z:number,id?:string,view?:string)=>void;close:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null),svg=useRef<SVGSVGElement>(null);
- const [layers,setLayers]=useState<{context:string;land:string;green:string;water:string;roads:string;roofs:{d:string;id?:string}[]}>();
+ const [layers,setLayers]=useState<{context:string;land:string;green:string;water:string;roads:string;entry:string;stairs:string;roofs:{d:string;id?:string}[]}>();
  const [category,setCategory]=useState<keyof typeof categories>('地标');
  const [view,setView]=useState(overview);
  const [visited]=useState(visitedPlaces);
@@ -55,7 +55,11 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
   });
   observer.observe(svg.current!);
   fetch('./campus-plan.json',{signal:ctrl.signal}).then(r=>r.json() as Promise<Plan>).then((data:Plan)=>{
-   setLayers({context:data.context.map(r=>'M'+r.join('L')).join(''),land:path(data.land),green:path(data.green),water:path(data.water??[]),roads:path(data.roads),roofs:data.buildings.map((poly,i)=>({d:path([poly]),id:data.buildingIds?.[i]??undefined}))});
+   const entry=data.libraryEntry;
+   setLayers({
+    entry:entry?path([[entry.landing],...entry.ramps.map(r=>[r]),[[...entry.stairs.map(r=>r[0]),...entry.stairs.map(r=>r[1]).reverse()]]]):'',
+    stairs:entry?.stairs.map(r=>'M'+r.join('L')).join('')??'',
+    context:data.context.map(r=>'M'+r.join('L')).join(''),land:path(data.land),green:path(data.green),water:path(data.water??[]),roads:path(data.roads),roofs:data.buildings.map((poly,i)=>({d:path([poly]),id:data.buildingIds?.[i]??undefined}))});
   }).catch(()=>{if(!ctrl.signal.aborted)setNotice('地图暂不可用，仍可按建筑前往。');});
   return ()=>{observer.disconnect();ctrl.abort();modal.close();};
  },[]);
@@ -90,7 +94,7 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
   const target=document.elementFromPoint(e.clientX,e.clientY);
   const id=target?.closest('[data-place]')?.getAttribute('data-place');
   const p=here.places.find(place=>place.id===id);
-  if(p){jump(p);return;}
+  if(p){go(p.x,p.z,p.id,target?.closest('[data-view]')?.getAttribute('data-view')??undefined);return;}
   const pos=world(e.clientX,e.clientY);
   if(!target?.closest('[data-campus]')){setNotice('请选择校区范围内的位置。');return;}
   const distance=(p:Place)=>Math.hypot(p.x-pos.x,p.z-pos.y);
@@ -146,6 +150,11 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
       <path d={layers.green} fill="#accc92"/>
       <path d={layers.water} fill="#74aeaa" data-place="49"/>
       <path d={layers.roads} fill="#d6c8b7"/>
+      {layers.entry&&<g data-place="56" data-view="library-entry" stroke="#847d70" style={{cursor:'pointer'}}>
+       <title>理科图书馆 · 台阶与坡道</title>
+       <path d={layers.entry} fill="#f6efdd" strokeWidth=".24"/>
+       <path d={layers.stairs} fill="none" strokeWidth=".15"/>
+      </g>}
       <g fill="#a5bed6" stroke="#667d96" strokeWidth=".75">
        {layers.roofs.map(({d,id},i)=><path key={i} data-place={id} d={d}/>)}
       </g>

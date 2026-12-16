@@ -169,3 +169,9 @@ test('a damaged vegetation bundle falls back to a single model',async t=>{
  assert.deepEqual(urls,['/trees.bin','/tree.glb']);
  disposeGroup(model);lod.dispose();
 });
+
+test('both library views prioritize the same facade and roadside planting',()=>{
+ for(const view of ['library','library-entry']){
+  assert.deepEqual(viewAssets(view),['buildings-56','shared-landscape-front-science']);
+ }
+});

@@ -16,7 +16,7 @@ const shots=[
   ['复旦校门',[-40,2.05,26],[-40,4,-6.4],37,.41],
   ['曦园',[15,5.8,-18],[26,1.2,-32],45,.36,[-3,0,0]],
   ['第三教学楼',[33,4,-83],[26,6.2,-101],60,-.3,[31,0,-82]],
-  ['理科图书馆',[-111,2.1,-66],[-94,5.4,-87],42,.49,[-93.8,0,-58.8]],
+  ['理科图书馆',[-83,3.8,-65],[-88.5,3.8,-87.8],49,-.4,[-88.5,0,-77.8]],
   ['邯郸全景',[-305,415,238],[-40,0,-245],52,.42,[-40,0,14]]
 ].map(([name,p,t,fov,arc,entry=p])=>({name,p:new T.Vector3(...p),t:new T.Vector3(...t),fov,arc,entry:new T.Vector3(...entry)}));
 const scene=new T.Scene(),model=new T.Group(),camera=new T.PerspectiveCamera(45,1,.12,4200);
@@ -48,7 +48,8 @@ function frameLens(){
   camera.aspect=innerWidth/innerHeight;
   const portrait=camera.aspect<.9&&!walker;
   camera.fov=walker?67:current().fov+(portrait?(index===0?25:16):0);
-  if(portrait)camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.08,innerWidth,innerHeight);
+  if(!walker&&index===5)camera.fov=T.MathUtils.clamp(T.MathUtils.radToDeg(2*Math.atan(.73/camera.aspect)),current().fov,114);
+  if(portrait&&index!==5)camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.08,innerWidth,innerHeight);
   else camera.clearViewOffset();
 }
 function resize(){

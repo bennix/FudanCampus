@@ -1,9 +1,11 @@
-// Transfer the original surveyed block, window frames, carved lettering,
-// stairs and ramps. Rebuild only the three central bays as one entrance.
+// Keep the original block, window frames and lettering. Rebuild the
+// entrance bays and both approaches against the current street level.
 // https://gsao.fudan.edu.cn/2d/69/c1792a11625/page.htm
-import {Color,Matrix4,Vector3} from 'three';
-export function libraryFront(doc,{box,face,frame}){
- const f=frame([0,0]),brick=0x904936,cream=0xd9d6c5,bronze=0x6a4b30,steel=0x383e3c;
+import {Matrix4,Vector3} from 'three';
+const landingY=1.25,streetY=.485,lift=landingY-.69;
+export function libraryFront(doc,{box,face,frame,tuft},entry,origin){
+ const local=frame([0,0]),f=(x,y,z)=>local(x,y+lift,z);
+ const brick=0x904936,cream=0xd9d6c5,bronze=0x6a4b30,steel=0x383e3c;
  const colors={'Library ivory panels':cream,'Library dark steel':steel,'Library green grey glazing':0x48605d,
   'Library entry steps':0xa29d93,'Library gold signage':0xb78a49,'Library muted red brick':brick};
  for(const n of doc.getRoot().listNodes()){
@@ -17,6 +19,9 @@ export function libraryFront(doc,{box,face,frame}){
    const group=mat.endsWith('brick')?'56':mat.endsWith('glazing')?'glass':mat.endsWith('steps')?'paving':mat;
    if(color===undefined)throw Error('Unknown library material '+mat);
    const points=Array.from({length:pos.getCount()},(_,i)=>new Vector3().fromArray(pos.getElement(i,[])).applyMatrix4(matrix));
+   // Remove the previous flights and kerbs, preserving the condenser grilles
+   // in the same stone batch. Extend the building foot down into the apron.
+   for(const point of points)if(point.y>.01)point.y+=lift;
    if(mat==='Library gold signage')for(const point of points){
     point.x+=3.06;
     point.z+=.094;
@@ -24,6 +29,9 @@ export function libraryFront(doc,{box,face,frame}){
    for(let i=0;i<ix.getCount();i+=3){
     const tri=[0,1,2].map(j=>points[ix.getScalar(i+j)]);
     if(tri.every(v=>v.x>.1&&v.x<16.65)&&group!=='paving')continue;
+    if(group==='paving'&&tri.every(p=>p.y<.9+lift))continue;
+    if(mat==='Library ivory panels'&&tri.every(p=>p.z> -8.3&&p.y<.9+lift&&
+      ((p.x> -8&&p.x< -5)||(p.x>20.9&&p.x<24))))continue;
     face(group,color,...tri);
    }
   }
@@ -53,4 +61,67 @@ export function libraryFront(doc,{box,face,frame}){
   }
  }
  for(const x of [8.09,8.51])box('handles',0xb48841,f,x,1.86,-8.13,.055,.58,.16);
+ // The plan stores world X/Z. Reuse its outlines for the mesh and collision.
+ const world=frame([-origin[0],-origin[2]]);
+ const at=([x,z],y)=>world(x,y,z);
+ const [left,right]=entry.stairs[0];
+ const [back,front]=[Math.min(...entry.landing.map(p=>p[1])),left[1]];
+ const xs=entry.landing.map(p=>p[0]),width=Math.max(...xs)-Math.min(...xs);
+ const centre=(left[0]+right[0])/2;
+ const base=.28,granite=0xa7a49f,edge=0xc1bfb6;
+ // Only skin the deck. Its front edge is the first riser below.
+ const l=Math.min(...xs),r=Math.max(...xs);
+ face('paving',granite,world(l,landingY,back),world(l,landingY,front),
+  world(r,landingY,front),world(r,landingY,back));
+ // Each riser has a pale sawn edge and a darker recessed face. The treads
+ // flare out to meet the insides of the two curving kerbs.
+ const rise=(landingY-streetY)/entry.stairs.length;
+ entry.stairs.forEach(([a,b],i)=>{
+  const y=landingY-i*rise;
+  if(i){
+   const [l,r]=entry.stairs[i-1];
+   face('paving',0x908f8e,at(l,y),at(a,y),at(b,y),at(r,y));
+  }
+  const lip=.047;
+  const panel=(top,bottom,color)=>face('trim',color,at(a,bottom),at(b,bottom),at(b,top),at(a,top));
+  panel(y,y-lip,edge);
+  panel(y-lip,y-rise,0x504f50);
+ });
+ entry.ramps.forEach((ring,index)=>{
+  const side=index?1:-1,last=ring.length/2-1;
+  // Sweep the running surface and side walls from the landing to the driveway.
+  // Both stone kerbs taper into the asphalt at the foot of each slope.
+  function section(i){
+   const [a,z]=ring[i],[b]=ring[ring.length-1-i],t=i/last;
+   const y=landingY-(landingY-streetY)*t,h=y+.115*Math.min(1,(1-t)*6);
+   const inner=a+side*.16,outer=b-side*.16;
+   return [[a,base],[a,h],[inner,h],[inner,y],[outer,y],[outer,h],[b,h],[b,base]]
+    .map(([x,height])=>world(x,height,z));
+  }
+  let prev=section(0);
+  for(let i=1;i<=last;i++){
+   const next=section(i);
+   for(let k=0;k<7;k++){
+    const quad=[prev[k],next[k],next[k+1],prev[k+1]];
+    if(i===last&&(k===2||k===4))quad.splice(2,1);
+    if(side<0)quad.reverse();
+    const drive=k===3;
+    face(drive?'paving':'trim',drive?granite:k%2?edge:0x88847b,...quad);
+   }
+   prev=next;
+  }
+  const end=[prev[0],prev[7],prev[6],prev[1]];
+  face('trim',granite,...(side>0?end:end.reverse()));
+  const x=centre+side*width/2;
+  const cap=[world(x,base,front),world(x,base,back),world(x,landingY,back),world(x,landingY,front)];
+  face('trim',granite,...(side>0?cap:cap.reverse()));
+  box('trim',0xbdb8aa,world,x-side*.08,landingY+.0575,(front+back)/2,.16,.115,front-back);
+  // Low stone planters abut the outside of the landing.
+  const mid=x+side*1.52;
+  box('trim',0xa49d8d,world,mid,.984,front-.49,3.04,1.41,1.96);
+  box('trim',edge,world,mid,1.72,front-.49,3.13,.09,2.05);
+  box('trim',0x58493c,world,mid,1.77,front-.49,2.84,.04,1.77);
+  for(let j=0;j<12;j++)tuft(world(mid+(j%6-2.5)*.45,1.88,front-.86+Math.floor(j/6)*.67),
+    .44,.25+.12*Math.sin(j*4),j%3?0x476634:0x6a813f,5);
+ });
 }

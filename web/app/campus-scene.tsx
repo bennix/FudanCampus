@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 'use client';
 import CampusMap,{mapNumber,markVisit,visitedPlaces,type Location} from './CampusMap';
 import {prepareLandmarkGeometry} from '../lib/landmark-geometry';
@@ -25,17 +26,23 @@ type PerfSnapshot={
  mode:string;view:string;
 };
 const destinations:Record<string,string>={
- '39':'yizhu','41':'oldgate','48':'japan','49':'yanyuan','H01':'history','58':'statue',
+ '56':'library','39':'yizhu','41':'oldgate','48':'japan','49':'yanyuan','H01':'history','58':'statue',
  '29':'xianghui-front','65':'gate','27G':'guanghua-lawn','S06':'south-pool','S07':'zhengda',
  'S02':'wenke','S15':'south-dining','S27':'arts-library','42':'hanbing','46':'teaching','51':'office',
  '4':'dormitories','RW':'riyue','GA':'avenue',
 };
 const approaches:Record<string,[number,number]>={
+ library:[-88.5,-77.8],'library-entry':[-88.5,-80.8],
  gate:[-40,26],'yanyuan-bell':[-204.9,-27],history:[-338,-114],yizhu:[-289.6,-82],oldgate:[-259.2,-26],japan:[-229,-33],yanyuan:[-220,-21],
  gym:[-443,-494],liren:[19,-135],'science-hall':[-39,-246],'tu-library':[430,-59],
  south:[-40,52],wenke:[-42,100],teaching5:[-34,130],teaching6:[-52,126],bookstore:[6,116],'arts-library':[36,105],
  'south-campus':[-219,325],zhengda:[-195,326],'south-pool':[-284,330],'south-dining':[-430,320],
 };
+const libraryPhotos=[
+ ['entry','理科图书馆入口宽平台、中央石阶和两侧弧形坡道'],
+ ['street','理科图书馆沿街立面'],
+ ['side','理科图书馆侧向细节'],
+] as const;
 const INITIAL_XR:XRTelemetry={
  mode:'off',nativeSupported:false,teleportValid:false,teleportDistance:null,
  gazeProgress:0,gazeTargetLabel:'',activeLandmark:null,eyeHeight:1.68,rigPosition:[0,0,0],
@@ -80,7 +87,8 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'光华楼塔顶',key:'guanghua-roof',p:[167.2,99,-156.8],t:[131.2,84,-224.8],fov:35},
  {name:'光华楼前草坪',key:'guanghua-lawn',p:[236,115,-47],t:[127,12,-177],fov:50},
  {name:'草坪俯视',key:'lawn-top',p:[126,205,-160],t:[126,0,-160.1],fov:48},
- {name:'理科图书馆',key:'library',p:[-93,3.1,-61.3],t:[-93,5.36,-89.5],fov:44},
+ {name:'理科图书馆',key:'library',p:[-88.5,4.1,-59.5],t:[-88.5,5.25,-89.5],fov:44},
+ {name:'理图台阶与坡道',key:'library-entry',p:[-76,5,-63.5],t:[-88.2,3,-85.8],fov:48},
  {name:'恒隆物理楼',key:'physics',p:[-48,7,-173.4],t:[-40,9,-202.4],fov:85},
  {name:'化学楼',key:'chemistry',p:[-46.8,3,-158.8],t:[-64.8,6,-160.8],fov:68},
  {name:'46/51 街区鸟瞰',key:'claimed',p:patchPose([-88,120,150]),t:patchPose([0,0,18]),fov:46},
@@ -120,7 +128,7 @@ export default function CampusScene(){
  const mount=useRef<HTMLDivElement>(null);
  const compass=useRef<SVGSVGElement>(null);
  const api=useRef<{
-  map:()=>void;go:(x:number,z:number,id?:string)=>void;
+  map:()=>void;go:(x:number,z:number,id?:string,view?:string)=>void;
   visit:(stop:Stop)=>void;lock:()=>void;walk:(v:boolean)=>void;move:(key:string,down:boolean)=>void;
   view:(n:number)=>void;trees:(v:boolean)=>void;rotate:(v:boolean)=>void;labels:(v:LabelMode)=>void;
   vrEnter:(forceMode?:'stereo'|'mono',landmarkId?:string)=>void;vrExit:()=>void;
@@ -135,6 +143,11 @@ export default function CampusScene(){
  const mobile=quality==='battery'||(quality==='auto'&&(matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency||8)<=4));
  const scene=new THREE.Scene();const sky=daylightSky();scene.background=sky;scene.fog=new THREE.Fog('#cdd6d6',1800,3400);
  const camera=new THREE.PerspectiveCamera(43,el.clientWidth/el.clientHeight,1,4500);
+ // Keep both ramp feet in frame without moving behind the plane trees.
+ const libraryLens=()=>{
+  const base=views.find(v=>v.key===activeViewKey)?.fov??43;
+  return THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2*Math.atan(.565/camera.aspect)),base,112);
+ };
  const overviewTarget=new THREE.Vector3().fromArray(views[0].t);
  camera.position.fromArray(views[0].p);
  if(camera.aspect<.8)camera.position.sub(overviewTarget).multiplyScalar(1.65).add(overviewTarget);
@@ -192,14 +205,20 @@ export default function CampusScene(){
   }
  };
  const updateLook=()=>{if(!walker)return;camera.position.copy(walker.eye());if(!mobile&&(sun.shadow.camera.right!==70||Math.hypot(camera.position.x-sun.target.position.x,camera.position.z-sun.target.position.z)>16))shadowArea(70,camera.position.x,camera.position.z);camera.rotation.set(pitch,yaw,0,'YXZ');needsRender=true;};
- const endWalk=()=>{walkViewKey='';shadowArea(800,0,-280);if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();setStop(null);destination=undefined;walkRequested=false;walker=undefined;keys.clear();drag=undefined;setWalking(false);setWalkLoading(false);setWalkMessage('');controls.enabled=true;camera.near=1;camera.fov=43;camera.updateProjectionMatrix();camera.position.copy(previousPosition);controls.target.copy(previousTarget);needsRender=true;};
+ const endWalk=()=>{walkViewKey='';shadowArea(800,0,-280);if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();setStop(null);destination=undefined;walkRequested=false;walker=undefined;keys.clear();drag=undefined;setWalking(false);setWalkLoading(false);setWalkMessage('');controls.enabled=true;camera.near=1;camera.fov=activeViewKey.startsWith('library')?libraryLens():43;camera.updateProjectionMatrix();camera.position.copy(previousPosition);controls.target.copy(previousTarget);needsRender=true;};
  const startWalk=async()=>{if(walkRequested)return;if(vrSim.isActive())await exitVR();walkRequested=true;setWalkLoading(true);setWalkMessage('正在准备室外碰撞，请稍候…');
   try{const world=await ensureWalkWorld();if(!world||!walkRequested||canceled)return;previousPosition.copy(camera.position);previousTarget.copy(controls.target);transition=undefined;
    const start=camera.position.y<7?camera.position.clone():controls.target.clone().add(camera.position.clone().sub(controls.target).setY(0).normalize().multiplyScalar(18));
    const entry=approaches[activeViewKey];
    if(entry)start.set(entry[0],0,entry[1]);
    else if(camera.position.y>100)start.set(-40,0,14);
-   walker=new Walker(world,start);yaw=Math.atan2(walker.eye().x-controls.target.x,walker.eye().z-controls.target.z);pitch=activeViewKey==='gym'?.17:0;controls.enabled=false;controls.autoRotate=false;setRotate(false);camera.near=.08;camera.fov=65;camera.updateProjectionMatrix();renderer.domElement.focus();setWalking(true);setWalkMessage('室外自由行走 · 建筑内部不开放');updateLook();
+   walker=new Walker(world,start);yaw=Math.atan2(walker.eye().x-controls.target.x,walker.eye().z-controls.target.z);pitch=activeViewKey==='gym'?.17:0;controls.enabled=false;controls.autoRotate=false;setRotate(false);camera.near=.08;camera.fov=65;camera.updateProjectionMatrix();renderer.domElement.focus();setWalking(true);setWalkMessage('室外自由行走 · 建筑内部不开放');
+   if(activeViewKey.startsWith('library')){
+    yaw=0;
+    setStop('library');
+    destination=views.find(item=>item.key==='guanghua');
+   }
+   updateLook();
   }catch(e){if(!canceled){walkRequested=false;setWalkMessage(e instanceof Error?e.message:'步行模式准备失败');}}finally{if(!canceled)setWalkLoading(false);}
  };
  const enterVR=async(forceMode?:'stereo'|'mono',landmarkId?:string)=>{
@@ -227,7 +246,8 @@ export default function CampusScene(){
    if(!walker||!walkWorld)return;
    const v=views.find(item=>item.key===key)!;
    try {
-     walker=new Walker(walkWorld,new THREE.Vector3(v.p[0],0,v.p[2]));
+     const [x,z]=approaches[key]??[v.p[0],v.p[2]];
+     walker=new Walker(walkWorld,new THREE.Vector3(x,0,z));
      yaw=Math.atan2(walker.eye().x-v.t[0],walker.eye().z-v.t[2]);
      pitch=Math.atan2(v.t[1]-walker.eye().y,Math.hypot(walker.eye().x-v.t[0],walker.eye().z-v.t[2]));
      destination=views.find(item=>item.key===stops[(stops.indexOf(key)+1)%stops.length]);
@@ -245,17 +265,19 @@ export default function CampusScene(){
   setCampusMap({x:at.x,z:at.z,angle:Math.atan2(dir.x,-dir.z)*180/Math.PI,
    places:labels.map(({data,point})=>({id:data.id,name:data.name,x:point.x,z:point.z}))});
  };
- const go=(x:number,z:number,id?:string)=>{
+ const go=(x:number,z:number,id?:string,view?:string)=>{
   const label=labels.find(l=>l.data.id===id);
-  const index=label?views.findIndex(v=>v.key===destinations[label.data.id]||v.name===label.data.name):-1;
+  const index=view?views.findIndex(v=>v.key===view):label?views.findIndex(v=>v.key===destinations[label.data.id]||v.name===label.data.name):-1;
   if(walker&&walkWorld){
    try{
     const pose=label&&stops.includes(views[index]?.key as Stop)?views[index].p:undefined;
     const entry=approaches[views[index]?.key??''];
-    walker=new Walker(walkWorld,new THREE.Vector3(pose?.[0]??entry?.[0]??x,0,pose?.[2]??entry?.[1]??z));
+    walker=new Walker(walkWorld,new THREE.Vector3(entry?.[0]??pose?.[0]??x,0,entry?.[1]??pose?.[2]??z));
     if(label)yaw=Math.atan2(walker.eye().x-label.point.x,walker.eye().z-label.point.z);
     walkViewKey=views[index]?.key??'map-point';lastDetailCheck=-Infinity;
-    pitch=views[index]?.key==='gym'?.17:0;keys.clear();destination=undefined;setStop(null);updateLook();
+    pitch=views[index]?.key==='gym'?.17:0;keys.clear();
+    destination=label?.data.id==='56'?views.find(item=>item.key==='guanghua'):undefined;
+    setStop(label?.data.id==='56'?'library':null);updateLook();
     setWalkMessage(label?.data.name??'已到达地图所选位置');
    }catch{setWalkMessage('附近没有可通行的落脚点，请在地图上重新选择。');setCampusMap(null);return;}
   }else{
@@ -395,10 +417,10 @@ export default function CampusScene(){
   lock(){renderer.domElement.focus();renderer.domElement.requestPointerLock?.()?.catch(()=>setWalkMessage('可拖动画面调整视线'));},
   walk(v){if(v)void startWalk();else endWalk();},
   move(key,down){if(key==='Space'){if(down)walker?.jump();return;}if(down)keys.add(key);else keys.delete(key);},
-  view(n){if(walker||walkRequested)endWalk();if(vrSim.isActive())void exitVR();activeViewKey=views[n].key??views[n].name;selected=forView(activeViewKey);lastDetailCheck=-Infinity;needsRender=true;camera.fov=views[n].fov??43;camera.updateProjectionMatrix();transition={p:new THREE.Vector3(...views[n].p as [number,number,number]),t:new THREE.Vector3(...views[n].t as [number,number,number])};if(camera.aspect<.8){
+  view(n){if(walker||walkRequested)endWalk();if(vrSim.isActive())void exitVR();activeViewKey=views[n].key??views[n].name;selected=forView(activeViewKey);lastDetailCheck=-Infinity;needsRender=true;camera.fov=activeViewKey.startsWith('library')?libraryLens():views[n].fov??43;camera.updateProjectionMatrix();transition={p:new THREE.Vector3(...views[n].p as [number,number,number]),t:new THREE.Vector3(...views[n].t as [number,number,number])};if(camera.aspect<.8&&!activeViewKey.startsWith('library')){
    if(n===0||['south','south-campus','dormitories','map'].includes(activeViewKey))transition.p.sub(transition.t).multiplyScalar(1.65).add(transition.t);
-   else if(['gate','oldgate','guanghua-roof','library'].includes(activeViewKey)){
-    const framing:Record<string,number>={gate:44,oldgate:28,'guanghua-roof':126,library:39};
+   else if(['gate','oldgate','guanghua-roof'].includes(activeViewKey)){
+    const framing:Record<string,number>={gate:44,oldgate:28,'guanghua-roof':126};
     const delta=transition.p.clone().sub(transition.t);
     delta.y=0;
     transition.p.addScaledVector(delta.normalize(),Math.max(0,framing[activeViewKey]-transition.p.distanceTo(transition.t)));
@@ -428,7 +450,11 @@ export default function CampusScene(){
  if(urlParams.get('perf')==='1')setShowPerf(true);
  const requestedView=urlParams.get('view');const initialView=views.findIndex(v=>v.key===requestedView);if(initialView>=0){setActive(initialView);api.current?.view(initialView);}
  const stopTransition=()=>{transition=undefined;};controls.addEventListener('start',stopTransition);
- const resize=()=>{needsRender=true;camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);};const observer=new ResizeObserver(resize);observer.observe(el);resize();
+ const resize=()=>{
+  needsRender=true;camera.aspect=el.clientWidth/el.clientHeight;
+  if(!walker&&!vrSim.isActive()&&activeViewKey.startsWith('library'))camera.fov=libraryLens();
+  camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);
+ };const observer=new ResizeObserver(resize);observer.observe(el);resize();
  const projected=new THREE.Vector3(),worldCamPos=new THREE.Vector3(),worldCamQuat=new THREE.Quaternion();let lastFrame=performance.now();
  const compassAxes=[new THREE.Vector3(0,0,-1),new THREE.Vector3(1,0,0),new THREE.Vector3(0,0,1),new THREE.Vector3(-1,0,0)];
  const compassRotation=new THREE.Quaternion();const compassVector=new THREE.Vector3();
@@ -462,7 +488,8 @@ export default function CampusScene(){
    }
   }
   if(walker&&destination&&routeHint.current){
-    const dx=destination.p[0]-camera.position.x,dz=destination.p[2]-camera.position.z;
+    const [x,z]=approaches[destination.key??'']??[destination.p[0],destination.p[2]];
+    const dx=x-camera.position.x,dz=z-camera.position.z;
     const angle=Math.atan2(dx,-dz)+yaw;
     const arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle/(Math.PI/4))%8+8)%8];
     const distance=Math.round(Math.hypot(dx,dz));
@@ -557,14 +584,21 @@ export default function CampusScene(){
  return <main className={vrActive?'vr-active':walking?'walking':''}><div className="viewport" ref={mount}/>
  {vrActive&&<div className={`vr-overlay ${vrStereo?'stereo':'mono'}`} aria-hidden="true">{vrStereo?<><div className="vr-eye left"><span className="vr-eye-tag">L · 64mm IPD</span><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div><div className="vr-eye right"><span className="vr-eye-tag">R · 64mm IPD</span><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div></>:<div className="vr-eye mono-eye"><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div>}</div>}
  <header><span className="mark">复</span><div><h1>复旦 · 校园空间</h1><p>邯郸校区 · 鸟瞰探索 / 室外步行 / WebVR</p></div><button className="map-open" disabled={!loadProgress} onClick={()=>api.current?.map()} title="校园地图 (M)">地图 M</button></header>
- {campusMap&&<CampusMap location={campusMap} close={()=>setCampusMap(null)} go={(x,z,id)=>api.current?.go(x,z,id)}/>}
+ {campusMap&&<CampusMap location={campusMap} close={()=>setCampusMap(null)} go={(x,z,id,view)=>api.current?.go(x,z,id,view)}/>}
  <nav aria-label="视角">{views.map((v,i)=><button key={v.name} className={active===i?'active':''} aria-current={active===i?'location':undefined} onClick={()=>{setActive(i);api.current?.view(i);const url=new URL(location.href);url.searchParams.set('view',v.key!);history.replaceState(null,'',url);}}>{v.name}</button>)}</nav>
  <aside><button disabled={walkLoading} className={walking?'selected':''} onClick={()=>api.current?.walk(!walking)}>{walkLoading?'准备步行…':walking?'退出步行':'步行漫游'}</button><button disabled={walkLoading} className={vrActive?'selected':''} onClick={()=>vrActive?api.current?.vrExit():api.current?.vrEnter()}>{vrActive?'退出 WebVR':'WebVR 体验'}</button><button className={showPerf?'selected':''} onClick={()=>setShowPerf(!showPerf)}>性能</button><label className="label-control">画质<select aria-label="画质" value={quality} onChange={e=>{setWalking(false);setWalkLoading(false);setWalkMessage('');setQuality(e.target.value as typeof quality);setActive(0);setLoadProgress(null);setStatus('正在载入校园…');}}><option value="auto">自动适配</option><option value="battery">省电</option><option value="detail">高画质</option></select></label><label className="label-control">建筑标签<select aria-label="建筑标签显示" value={labelMode} onChange={e=>{const v=e.target.value as LabelMode;setLabelMode(v);api.current?.labels(v);}}><option value="auto">自动详略</option><option value="full">全部名称</option><option value="off">关闭</option></select></label><button className={trees?'selected':''} onClick={()=>{setTrees(!trees);api.current?.trees(!trees);}}>树木 {trees?'开':'关'}</button><button disabled={walking||vrActive} className={rotate?'selected':''} onClick={()=>{setRotate(!rotate);api.current?.rotate(!rotate);}}>环绕 {rotate?'开':'关'}</button><button className={reference?'selected':''} onClick={()=>setReference(reference?null:'map')}>地图对照</button></aside>
  {showPerf&&<section className="perf-hud" aria-label="实时渲染性能监控"><div className="perf-row"><strong>WebGL / WebVR 遥测</strong><span>{perf.mode.toUpperCase()}</span></div><div className="perf-grid"><div><em>FPS</em><b>{perf.fps}</b></div><div><em>帧耗</em><b>{perf.frameMs} ms</b></div><div><em>Draw Calls</em><b>{perf.calls}</b></div><div><em>渲染面数</em><b>{perf.triangles.toLocaleString()}</b></div><div><em>LOD 分布</em><b>N{perf.lod.near} · M{perf.lod.medium} · F{perf.lod.far}</b></div><div><em>显存对象</em><b>{perf.geometries} G / {perf.textures} T</b></div></div></section>}
  {vrActive&&<section className="vr-panel" aria-label="WebVR 交互控制面板"><div className="vr-panel-head"><strong>{xrState.mode==='native'?'WebXR 原生头显会话':vrStereo?'WebVR 双目立体模拟（IPD 64 mm · 眼高 1.68 m）':'WebVR 单目沉浸模拟（眼高 1.68 m）'}</strong>{xrState.mode!=='native'&&<button onClick={()=>api.current?.vrDisplay(vrStereo?'mono':'stereo')}>切换{vrStereo?'单目':'双目立体'}</button>}<button className={vrAiming?'selected':''} onClick={()=>api.current?.vrTeleportAim(!vrAiming)}>{vrAiming?'确认瞬移 (T)':'抛物线瞬移 (T)'}</button><button className={showPerf?'selected':''} onClick={()=>setShowPerf(!showPerf)}>性能</button><button onClick={()=>api.current?.vrExit()}>退出 VR</button></div><div className="vr-landmarks">{VR_LANDMARKS.map(lm=><button key={lm.id} className={xrState.activeLandmark?.id===lm.id?'active':''} onClick={()=>api.current?.vrJump(lm.id)}>{lm.id} {lm.name}</button>)}</div><p className="vr-status">{xrState.gazeTargetLabel?`${xrState.gazeTargetLabel} (${Math.round(xrState.gazeProgress*100)}%)`:vrAiming?xrState.teleportValid?`瞬移目标可达 · 距离 ${xrState.teleportDistance?.toFixed(1)} m（松开 T 键 / 右键瞬移）`:'目标位于建筑封闭区或超距，请调整仰角':xrState.activeLandmark?`当前地标：${xrState.activeLandmark.id} ${xrState.activeLandmark.name} — ${xrState.activeLandmark.summary}`:'拖动调整视角 · WASD 移动 · 按住 T / 右键抛物线瞬移 · 俯视地面或凝视地标信标自动触发'}</p></section>}
  {!vrActive&&(walking||walkLoading||walkMessage)&&<section className="walk-panel" aria-label="步行控制"><p role="status">{walkMessage}</p>{walking&&<><div className="walk-actions"><select aria-label="步行地点" value={stop??''} onChange={e=>api.current?.visit(e.target.value as Stop)}><option value="" disabled>选择步行地点</option>{stops.map(key=><option key={key} value={key}>{views.find(v=>v.key===key)?.name}</option>)}</select>{stop&&<button onClick={()=>setReference(stop)}>对照实景</button>}<button className="mouse-look" onClick={()=>api.current?.lock()}>鼠标环视</button></div>{stop&&<output className="walk-route" ref={routeHint} aria-live="off"/>}<p>WASD / 方向键行走 · 拖动看向 · Shift 快走 · 空格轻跳 · Esc 退出</p><button onClick={()=>api.current?.move('Space',true)}>轻跳 · 空格</button><div className="walk-pad">{[['KeyW','前进','↑'],['KeyA','左移','←'],['KeyS','后退','↓'],['KeyD','右移','→']].map(([key,label,symbol])=><button key={key} aria-label={label} onPointerDown={e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);api.current?.move(key,true);}} onPointerUp={()=>api.current?.move(key,false)} onPointerCancel={()=>api.current?.move(key,false)} onLostPointerCapture={()=>api.current?.move(key,false)}>{symbol}</button>)}</div></>}</section>}
- {reference&&<div className="reference"><div className="reference-tabs"><button className={reference==='map'?'selected':''} onClick={()=>setReference('map')}>校园地图</button><button className={reference==='photo'?'selected':''} onClick={()=>setReference('photo')}>原始照片</button><button className={reference==='yifu'?'selected':''} onClick={()=>setReference('yifu')}>逸夫楼实景</button><button className={reference==='science'?'selected':''} onClick={()=>setReference('science')}>科技楼实景</button><button className={reference==='guanghua'?'selected':''} onClick={()=>setReference('guanghua')}>光华楼实景</button><button className={reference==='library'?'selected':''} onClick={()=>setReference('library')}>图书馆实景</button><button className={reference==='gate'?'selected':''} onClick={()=>setReference('gate')}>校门实景</button><button onClick={()=>setReference('physics')}>恒隆物理楼实景</button><button onClick={()=>setReference('chemistry')}>化学楼实景</button><button onClick={()=>setReference('office')}>综合办公楼实景</button><button onClick={()=>setReference(null)} aria-label="关闭参考图片">×</button></div><a href={reference==='office'?'/office-building.jpg':reference==='chemistry'?'/chemistry-building.jpg':reference==='physics'?'/physics-building.jpg':reference==='map'?'/campus-map.png':reference==='yifu'?'/yifu-overall.jpg':reference==='science'?'/yifu-science-building.png':reference==='guanghua'?'/guanghua-building.png':reference==='library'?'/library-entry.jpg':reference==='gate'?'/gate-front.jpg':'/reference.jpg'} target="_blank" rel="noreferrer"><img src={reference==='office'?'/office-building.jpg':reference==='chemistry'?'/chemistry-building.jpg':reference==='physics'?'/physics-building.jpg':reference==='map'?'/campus-map.png':reference==='yifu'?'/yifu-overall.jpg':reference==='science'?'/yifu-science-building.png':reference==='guanghua'?'/guanghua-building.png':reference==='library'?'/library-entry.jpg':reference==='gate'?'/gate-front.jpg':'/reference.jpg'} alt={reference==='office'?'综合办公楼实景':reference==='chemistry'?'化学楼一侧入口':reference==='physics'?'恒隆物理楼实景':reference==='map'?'复旦大学校园地图':reference==='yifu'?'逸夫楼实景照片':reference==='science'?'逸夫科技楼实景照片':reference==='guanghua'?'光华楼实景照片':reference==='library'?'理科图书馆局部立面照片':reference==='gate'?'复旦校门参考照片':'校园沙盘原始参考照片'}/></a>{reference==='yifu'&&<a href="/yifu-entrance.jpg" target="_blank" rel="noreferrer"><img src="/yifu-entrance.jpg" alt="逸夫楼入口雨棚与面砖近景"/></a>}{reference==='library'&&<><a href="/library-street.jpg" target="_blank" rel="noreferrer"><img src="/library-street.jpg" alt="理科图书馆沿街立面"/></a><a href="/library-side.jpg" target="_blank" rel="noreferrer"><img src="/library-side.jpg" alt="理科图书馆侧向细节"/></a></>}{reference==='gate'&&<><a href="/gate-front-wide.jpg" target="_blank" rel="noreferrer"><img src="/gate-front-wide.jpg" alt="校门正面全景"/></a><a href="/gate-rear.jpg" target="_blank" rel="noreferrer"><img src="/gate-rear.jpg" alt="校门背面（校内看向校外）"/></a></>}<p>楼号与旧地图图例对应，补充楼栋参照开放地图。点击图片可放大。</p></div>}
- <FieldPhotos key={String(photoView)} expanded={photoView}/>
+ {reference&&<div className="reference"><div className="reference-tabs"><button className={reference==='map'?'selected':''} onClick={()=>setReference('map')}>校园地图</button><button className={reference==='photo'?'selected':''} onClick={()=>setReference('photo')}>原始照片</button><button className={reference==='yifu'?'selected':''} onClick={()=>setReference('yifu')}>逸夫楼实景</button><button className={reference==='science'?'selected':''} onClick={()=>setReference('science')}>科技楼实景</button><button className={reference==='guanghua'?'selected':''} onClick={()=>setReference('guanghua')}>光华楼实景</button><button className={reference==='library'?'selected':''} onClick={()=>setReference('library')}>理图入口实景</button><button className={reference==='gate'?'selected':''} onClick={()=>setReference('gate')}>校门实景</button><button onClick={()=>setReference('physics')}>恒隆物理楼实景</button><button onClick={()=>setReference('chemistry')}>化学楼实景</button><button onClick={()=>setReference('office')}>综合办公楼实景</button><button onClick={()=>setReference(null)} aria-label="关闭参考图片">×</button></div>{reference==='library'?<>
+   <p>理科图书馆南侧入口 · 中央石阶和左右弧形坡道通向同一平台。台阶级数、坡度与宽度按照片估算。</p>
+   {libraryPhotos.map(([key,alt],i)=><a key={key} href={`./library-${key}.jpg`} target="_blank" rel="noreferrer">
+    <img loading={i?'lazy':'eager'} src={`./library-${key}.${import.meta.env.BASE_URL==='/FudanCampus/'?'webp':'jpg'}`} alt={alt}/>
+   </a>)}
+  </>:<a href={reference==='office'?'/office-building.jpg':reference==='chemistry'?'/chemistry-building.jpg':reference==='physics'?'/physics-building.jpg':reference==='map'?'/campus-map.png':reference==='yifu'?'/yifu-overall.jpg':reference==='science'?'/yifu-science-building.png':reference==='guanghua'?'/guanghua-building.png':reference==='gate'?'/gate-front.jpg':'/reference.jpg'} target="_blank" rel="noreferrer"><img src={reference==='office'?'/office-building.jpg':reference==='chemistry'?'/chemistry-building.jpg':reference==='physics'?'/physics-building.jpg':reference==='map'?'/campus-map.png':reference==='yifu'?'/yifu-overall.jpg':reference==='science'?'/yifu-science-building.png':reference==='guanghua'?'/guanghua-building.png':reference==='gate'?'/gate-front.jpg':'/reference.jpg'} alt={reference==='office'?'综合办公楼实景':reference==='chemistry'?'化学楼一侧入口':reference==='physics'?'恒隆物理楼实景':reference==='map'?'复旦大学校园地图':reference==='yifu'?'逸夫楼实景照片':reference==='science'?'逸夫科技楼实景照片':reference==='guanghua'?'光华楼实景照片':reference==='gate'?'复旦校门参考照片':'校园沙盘原始参考照片'}/></a>}{reference==='yifu'&&<a href="/yifu-entrance.jpg" target="_blank" rel="noreferrer"><img src="/yifu-entrance.jpg" alt="逸夫楼入口雨棚与面砖近景"/></a>}{reference==='gate'&&<><a href="/gate-front-wide.jpg" target="_blank" rel="noreferrer"><img src="/gate-front-wide.jpg" alt="校门正面全景"/></a><a href="/gate-rear.jpg" target="_blank" rel="noreferrer"><img src="/gate-rear.jpg" alt="校门背面（校内看向校外）"/></a></>}<p>楼号与旧地图图例对应，补充楼栋参照开放地图。点击图片可放大。</p></div>}
+ {views[active]?.key?.startsWith('library')?
+  <button className="field-photos-reopen" onClick={()=>setReference('library')}>理图入口实拍</button>:
+  <FieldPhotos key={String(photoView)} expanded={photoView}/>}
  {!vrActive&&<div className="label-hint">选择左侧建筑探索 · 点击“WebVR 体验”或“步行漫游”进入沉浸视角</div>}
  <div className="campus-compass" role="img" aria-label="校园方向：正门朝外为正南，方向随视角旋转">
   <svg ref={compass} viewBox="0 0 128 128" aria-hidden="true">

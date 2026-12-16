@@ -56,3 +56,35 @@ test('science library has one pair of handles and intact lettering and approache
   assert(new Box3().setFromObject(scene.getObjectByName('paving')).max.z> -3.5);
  }
 });
+
+test('the library landing, five stair edges and both curved ramps match the plan',async()=>{
+ const {libraryEntry:{stairs,ramps}}=JSON.parse(await readFile(new URL('campus-plan.json',root)));
+ const {position,bounds}=assets.find(a=>a.id==='buildings-56');
+ assert.equal(stairs.length,5);
+ assert.equal(ramps.length,2);
+ for await(const scene of models('buildings-56')){
+  scene.position.fromArray(position);
+  scene.updateMatrixWorld(true);
+  function height(x,z,expected){
+   const ray=new Raycaster(new Vector3(x,2,z),new Vector3(0,-1,0));
+   const hit=ray.intersectObject(scene)[0];
+   assert(hit&&hit.face.normal.y>.95&&Math.abs(hit.point.y-expected)<.012,
+    JSON.stringify({x,z,expected,height:hit?.point.y}));
+  }
+  for(const [i,[[x,z],[right]]] of stairs.entries()){
+   const mid=(x+right)/2;
+   height(mid,z-.2,1.25-i*.153);
+   if(i<4)height(mid,z+.2,1.25-(i+1)*.153);
+  }
+  for(const ring of ramps){
+   const n=ring.length/2-1;
+   assert(Math.abs(ring[0][0]-ring[n][0])>2);
+   assert(Math.abs(ring[0][0]-ring[n/2][0])<.7);
+   assert(bounds.max[2]>=ring[n][1]-.01);
+   for(let i=0;i<n;i++){
+    const [x,z]=ring[i],[r]=ring.at(-1-i);
+    height((x+r)/2,z+.05,1.25-(i/n+.05/5.65)*.765);
+   }
+  }
+ }
+});

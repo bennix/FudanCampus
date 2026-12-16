@@ -742,8 +742,8 @@
       "name": "理科图书馆",
       "sourceRevision": "966a98308aa5",
       "labelPosition": [
-        -96.8,
-        12.5,
+        -88.5,
+        13.1,
         -94
       ],
       "position": [
@@ -759,13 +759,13 @@
       "bounds": {
         "min": [
           -128.8,
-          0,
-          -100.44999389648439
+          -0.00037661748973327747,
+          -100.44975348685148
         ],
         "max": [
           -64.80000000000001,
-          11.34000015258789,
-          -84.08208160400392
+          11.900377189694323,
+          -81.74995245610344
         ]
       },
       "nearDistance": 100,
@@ -773,21 +773,21 @@
       "tiers": [
         {
           "url": "models/handan/science-library-near.glb",
-          "revision": "1cab967243ee",
-          "bytes": 183468,
-          "triangles": 13976
+          "revision": "c57dded8673e",
+          "bytes": 227604,
+          "triangles": 14498
         },
         {
           "url": "models/handan/science-library-near.glb",
-          "revision": "1cab967243ee",
-          "bytes": 183468,
-          "triangles": 13976
+          "revision": "c57dded8673e",
+          "bytes": 227604,
+          "triangles": 14498
         },
         {
           "url": "models/handan/science-library-near.glb",
-          "revision": "1cab967243ee",
-          "bytes": 183468,
-          "triangles": 13976
+          "revision": "c57dded8673e",
+          "bytes": 227604,
+          "triangles": 14498
         }
       ]
     },
@@ -10319,7 +10319,7 @@
     },
     {
       "id": "shared-south-avenues",
-      "sourceRevision": "cfb226654079",
+      "sourceRevision": "39827fb0f812",
       "name": "光华大道与日月路等校园道路",
       "labelPosition": null,
       "position": [
@@ -10349,21 +10349,21 @@
       "tiers": [
         {
           "url": "models/handan/avenues-far.glb",
-          "revision": "cf6aae40d5e4",
-          "bytes": 633292,
-          "triangles": 51698
+          "revision": "2c38ccb8a984",
+          "bytes": 633908,
+          "triangles": 51843
         },
         {
           "url": "models/handan/avenues-medium.glb",
-          "revision": "54768bb641c0",
-          "bytes": 1365624,
-          "triangles": 114418
+          "revision": "a0d547a821e8",
+          "bytes": 1366244,
+          "triangles": 114563
         },
         {
           "url": "models/handan/avenues-near.glb",
-          "revision": "cfb226654079",
-          "bytes": 1845020,
-          "triangles": 153824
+          "revision": "39827fb0f812",
+          "bytes": 1845640,
+          "triangles": 153969
         }
       ]
     },

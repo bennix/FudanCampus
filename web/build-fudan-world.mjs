@@ -667,7 +667,7 @@ Object.assign(labelFor('41'),{position:[-259.2,7.3,-41.6],asset:'shared-01'});
 for(const a of lod.assets.filter(a=>a.id.startsWith('buildings-'))){
  const id=a.id.slice(10);
  if(id==='55')a.labelPosition=[-97.6,14.5,-160.8];
- if(id==='56')a.labelPosition=[-96.8,12.5,-94];
+ if(id==='56')a.labelPosition=[-88.5,13.1,-94];
  if(id==='3')a.labelPosition=[mean(north.gym.ring)[0],16,mean(north.gym.ring)[1]];
  if(id==='46'||id==='51'){
   const entry=read('map-review/labels.json').buildings.find(b=>b.id===id);
@@ -718,9 +718,12 @@ for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
  const model=manifest.buildings.find(b=>b.id==='56');
  const original=await io.read(new URL(model.url,pub).pathname);
  tier=2;doc=new Document();scene=doc.createScene('理科图书馆');buffer=doc.createBuffer();batches=new Map();
- libraryFront(original,{box,face,frame});
+ const asset=lod.assets.find(a=>a.id==='buildings-56');
+ libraryFront(original,{box,face,frame,tuft},read('campus-plan.json').libraryEntry,asset.position);
  const entry=await writeTier('science-library');
- lod.assets.find(a=>a.id==='buildings-56').tiers=Array(3).fill(entry);
+ asset.tiers=Array(3).fill(entry);
+ asset.bounds=getBounds(scene);
+ for(const end of ['min','max'])asset.bounds[end]=asset.bounds[end].map((n,i)=>n+asset.position[i]);
 }
 const northBuildings=north.buildings.map(b=>{
  const id=b.osm==='302226353'?'1':'N'+b.name.match(/[0-9]+/)[0].padStart(3,'0');

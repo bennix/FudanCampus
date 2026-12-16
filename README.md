@@ -2,7 +2,7 @@
 
 ## 邯郸校区地图与街景
 
-[校园地图](https://bennix.github.io/FudanCampus/?map) · [北区体育馆](https://bennix.github.io/FudanCampus/?view=gym) · [立人生物楼](https://bennix.github.io/FudanCampus/?view=liren) · [屠海鸣图书馆](https://bennix.github.io/FudanCampus/?view=tu-library) · [日月西路](https://bennix.github.io/FudanCampus/?view=riyue) · [光华大道](https://bennix.github.io/FudanCampus/?view=avenue) · [相辉堂正面](https://bennix.github.io/FudanCampus/?view=xianghui-front) · [理科图书馆](https://bennix.github.io/FudanCampus/?view=library) · [化学楼](https://bennix.github.io/FudanCampus/?view=chemistry)
+[校园地图](https://bennix.github.io/FudanCampus/?map) · [北区体育馆](https://bennix.github.io/FudanCampus/?view=gym) · [立人生物楼](https://bennix.github.io/FudanCampus/?view=liren) · [屠海鸣图书馆](https://bennix.github.io/FudanCampus/?view=tu-library) · [日月西路](https://bennix.github.io/FudanCampus/?view=riyue) · [光华大道](https://bennix.github.io/FudanCampus/?view=avenue) · [相辉堂正面](https://bennix.github.io/FudanCampus/?view=xianghui-front) · [理科图书馆](https://bennix.github.io/FudanCampus/?view=library) · [理图台阶与坡道](https://bennix.github.io/FudanCampus/?view=library-entry) · [化学楼](https://bennix.github.io/FudanCampus/?view=chemistry)
 
 在首页选择「校园地图」，或在鸟瞰和步行模式按 M。拖动地图，用滚轮、双指或加减按钮缩放，选择建筑或点选校园内的位置即可前往。「我的位置」显示当前虚拟视角或步行位置。打卡记录保存在当前浏览器。地图与三维场景共用坐标，比例尺仅用于场景内估距。
 
@@ -19,7 +19,7 @@
 [照片和校史依据](https://bennix.github.io/FudanCampus/model-credits.html)随署名页发布。新版街区采用以下处理。
 
 - `web/build-historic.mjs` 与平面图共用燕园水岸和园路。西侧新馆 A 栋取代旧图 34、35 号地块的占位体量，49 号燕园恢复为园林。原地图仍可在“地图对照”查看。
-- `web/build-library-front.mjs` 从原理图模型保留墙体、门窗细节、金属字及台阶坡道，改为中央主入口和两侧窄窗，砖缝用材质绘制。
+- `web/build-library-front.mjs` 保留原理图模型的墙体、窗框和金属字，重建中央双扇门、两侧窄窗和门前平台。石阶与两条弧形坡道共用平面图中的 `libraryEntry` 轮廓，步行碰撞由模型生成。
 - `web/lib/landmark-geometry.ts` 在每档模型加载时替换光华楼檐口以上的屋顶和三教雕塑球壳，网页与电影巡游共用。保留源 GLB 便于比对。
 
 ### 重新生成邯郸校区补充模型
@@ -27,7 +27,8 @@
 在仓库根目录执行。需要 Node.js 22.13 以上、web 依赖及 Python 3.10 以上和 Shapely 2.1。各区地图 JSON 已随仓库提交。仅在重新提取数据时，先检出 Fudan World 的 `def48a4ff7f7b3ecd2bfad98c16e91c82d34e0b9` 版本，再运行 `python3 scripts/extract_south.py /path/to/fudan-world`。
 
 ```sh
-# 轮廓改变后，先更新楼体和屋顶投影，再按新轮廓铺路、清理树木。
+# 同步理图入口和燕园轮廓，更新楼体和屋顶投影后再按新轮廓铺路、清理树木。
+python3 scripts/build_campus_plan.py
 node web/build-fudan-world.mjs
 node web/build-walk-collision.mjs
 python3 scripts/union_walk_interiors.py
@@ -142,9 +143,9 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## 光华楼与理科图书馆
 
-- 27 号光华楼：按正面照片重建对称双塔、蓝色幕墙、顶部柱廊、中央连接楼、裙楼与入口阶梯。尺寸依校园地图相对比例推定。
-- 56 号理科图书馆：仅按局部照片细化北侧连接楼面向院内的入口立面，保留地图 U 形轮廓；照片未覆盖的侧翼与背面仍为推定。
-- 网页中的对应近景和实景对照可用于查看。造型脚本为 `scripts/guanghua_geometry.py` 与 `scripts/library_geometry.py`。
+- [27 号光华楼塔顶](https://bennix.github.io/FudanCampus/?view=guanghua-roof)保留对称柱廊，两侧蓝色梯形玻璃顶按照片比例增高，天线位于前沿石座上。
+- [56 号理科图书馆](https://bennix.github.io/FudanCampus/?view=library)南侧为连续红砖立面。按[复旦大学正面照](https://gsao.fudan.edu.cn/2d/69/c1792a11625/page.htm)及现场照片重建中央双扇门和两侧窄窗。五级石阶与左右弧形坡道均可步行到达门前平台。台阶级数、坡度、宽度及背面外观为近似复原。
+- 在地图中点 56 号楼可看正面，放大后点南侧入口可看[台阶与坡道](https://bennix.github.io/FudanCampus/?view=library-entry)。选择「理图入口实拍」查看三张实景，点击图片打开原图。电影巡游第六景也可切换至步行。
 
 ## 校门实景细化
 
@@ -178,7 +179,7 @@ powershell -ExecutionPolicy Bypass -File scripts/strip_modular_from_shared.ps1
 | 42 | 寒冰馆（本地 v14） | `web/integrate-hanbing.mjs`，从受保护成品派生 |
 | 51 | 综合办公楼 | `scripts/office_geometry.py` |
 | 55 | 化学楼 | `scripts/chemistry_geometry.py` |
-| 56 | 理科图书馆 | `scripts/library_geometry.py` |
+| 56 | 理科图书馆 | `scripts/library_geometry.py`（原模型）、`web/build-library-front.mjs`（网页入口） |
 | 65 | 复旦正门 | `scripts/gate_geometry.py` |
 | 3 | 北区体育馆 | `scripts/north_buildings_common.py`（规格 `north_buildings_specs.json`） |
 | 5 | 北区食堂 | 同上 |
@@ -206,7 +207,7 @@ RENDER_VIEWS=none /Applications/Blender.app/Contents/MacOS/Blender -b -t 8 --pyt
 
 ## 浏览器分级显示（LOD）
 
-桌面与移动浏览器统一使用远、中、近三档模型。首屏仅加载 132 个总览资源（约 35.02 MB、2,043,041 个三角面）；靠近后按距离、覆盖范围和面数预算加载细节，远离时恢复总览并释放细节几何、材质与贴图。切换边界保留 25% 缓冲区，快速跳转取消过期请求；失败保留现有模型并延迟重试。
+桌面与移动浏览器统一使用远、中、近三档模型。全校 212 个总览资源合计 36.70 MB、1,892,086 个三角面，优先加载当前视角、道路和地面。理图三档共用约 228 KB 的模型，实景对照先加载 WebP 预览。靠近其他建筑后按距离、覆盖范围和面数预算加载细节，远离时恢复总览并释放细节几何、材质与贴图。切换边界保留 25% 缓冲区，快速跳转取消过期请求；失败保留现有模型并延迟重试。
 
 自动适配根据粗指针和 CPU 核数选择省电档，也可手动选择省电或高画质。省电档总可见几何预算 350 万三角面、普通单体细节不超过 18 万面，独立春樱近景允许 75 万面、最多 3 个普通建筑细节和 3 个并发请求，像素比最高 1.25、30 FPS 上限、关闭阴影。桌面高画质预算 500 万面、最多 6 个普通建筑细节和 5 个并发请求，60 FPS 上限、2048 阴影。静止时不重复渲染，后台标签页暂停渲染。预算不包含升级过程中短暂共存的旧模型和解析缓冲；这不是实际手机帧率保证。
 

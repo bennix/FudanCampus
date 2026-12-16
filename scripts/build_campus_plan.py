@@ -66,9 +66,34 @@ plan['surface'] += [['lawn',*r] for r in polygons(lawn)]
 # The surveyed library apron sits at +0.45 m. Fit its driveway between the
 # existing curved ramps and the through lane without burying the lower steps.
 forecourt = geo.box(-131,-87,-64,-58.5).difference(mask)
-drive = geo.box(-99,-86,-78,-77).buffer(1.6).intersection(forecourt)
-for kind,g in [('plaza',forecourt.difference(sidewalk)),('verge',geo.box(-130,-87,-65,-81.6).difference(drive)),
-               ('libraryWalk',sidewalk.intersection(forecourt)),('libraryRoad',asphalt.intersection(forecourt).union(drive))]:
+# Shared setting-out lines for the library mesh, walk surfaces and SVG map.
+# The first stair edge is the front of the landing. Each ramp ring follows
+# the inner kerb downhill and returns along the outer kerb.
+def library_edge(side, t, offset=0):
+    return [round(-88.5 + side*(6.35 + offset + 2.25*t*t), 4), round(-87.4 + 5.65*t, 4)]
+
+plan['libraryEntry'] = {
+    'landing': rings(geo.box(-97.65, -89.4, -79.35, -87.4))[0],
+    'stairs': [[library_edge(side, i*.5/5.65) for side in (-1,1)] for i in range(5)],
+    'ramps': [[library_edge(side, i/32) for i in range(33)] +
+              [library_edge(side, i/32, 2.8) for i in reversed(range(33))] for side in (-1,1)]
+}
+# Carry the planted verge along the outer curves, then round the two
+# pavement corners where the apron opens onto the through lane.
+west,east = [r[len(r)//2:] for r in plan['libraryEntry']['ramps']]
+def corner(start, side):
+    x,z = start
+    radius = -79.4-z
+    return [(x+side*radius*(1-math.cos(i*math.pi/24)),z+radius*math.sin(i*math.pi/24))
+            for i in range(1,13)]
+drive = geo.Polygon(west+east[::-1]+corner(east[0],1)+corner(west[0],-1)[::-1]).intersection(forecourt)
+walk = sidewalk.intersection(forecourt).difference(drive.union(asphalt))
+verge = geo.box(-130,-87,-65,-81.6).difference(drive)
+# Quantizing the full avenue mesh can collapse millimetre-level offsets.
+# Partition the apron rather than drawing a second paved face under the drive.
+plaza_paving = forecourt.difference(union_all([sidewalk, drive, verge]))
+for kind,g in [('plaza',plaza_paving),('verge',verge),
+               ('libraryWalk',walk),('libraryRoad',asphalt.intersection(forecourt).union(drive))]:
     plan['surface'] += [[kind,*r] for r in polygons(g)]
 
 # Align paired plane trees to the footways, leaving junctions and doors clear.
@@ -150,11 +175,11 @@ for ring,*holes in plan['buildings']:
     shape = geo.Polygon(ring,holes)
     dist,identity = min((shape.distance(point),name) for name,point in points)
     plan['buildingIds'].append(identity if dist<7 else None)
-plan['roads'] = polygons(asphalt) + [[r,*holes] for kind,r,*holes in south['ground'] if kind=='road']
+plan['roads'] = polygons(asphalt.union(drive)) + [[r,*holes] for kind,r,*holes in south['ground'] if kind=='road']
 plan['roads'] += polygons(approach)
 plan['roads'] += [[list(geo.box(-449,-5,505,13).exterior.coords)]]
 plan['green'] = [[r,*holes] for kind,r,*holes in south['ground'] if kind in ['court','field']]
-plan['green'] += polygons(lawn.simplify(.45))
+plan['green'] += polygons(lawn.simplify(.45)) + polygons(verge)
 for bounds in [(-319,-160,-285,-97),(-278,-127,-227,-96),(65,-203,189,-126),(-8,-51,49,-12)]:
     plan['green'].append(rings(geo.box(*bounds)))
 # The water narrows at the footbridge. Use the same contours in WebGL and SVG.
