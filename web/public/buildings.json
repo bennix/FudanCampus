@@ -488,38 +488,6 @@
       "asset": "shared-01"
     },
     {
-      "id": "34",
-      "name": "文物与博物馆系（800号）",
-      "position": [
-        -348,
-        11.07,
-        -110.4
-      ],
-      "source": "map",
-      "category": "building",
-      "mapPixel": [
-        765,
-        862
-      ],
-      "asset": "shared-01"
-    },
-    {
-      "id": "35",
-      "name": "750号",
-      "position": [
-        -347.2,
-        11.25,
-        -88
-      ],
-      "source": "map",
-      "category": "building",
-      "mapPixel": [
-        766,
-        890
-      ],
-      "asset": "shared-01"
-    },
-    {
       "id": "36",
       "name": "射击场",
       "position": [
@@ -569,10 +537,10 @@
     },
     {
       "id": "39",
-      "name": "校史馆",
+      "name": "老校史馆（奕住堂·今校友馆）",
       "position": [
         -289.6,
-        11.44,
+        10.81,
         -61.6
       ],
       "source": "map",
@@ -694,10 +662,10 @@
     },
     {
       "id": "48",
-      "name": "日研中心",
+      "name": "日本研究中心",
       "position": [
         -233,
-        18.58,
+        12.12,
         -49
       ],
       "source": "map",
@@ -713,11 +681,11 @@
       "name": "燕园",
       "position": [
         -216.8,
-        11.25,
-        -32
+        5.2,
+        -29
       ],
       "source": "map",
-      "category": "building",
+      "category": "landmark",
       "mapPixel": [
         929,
         960
@@ -1699,7 +1667,7 @@
       "name": "毛主席像",
       "position": [
         -40,
-        9,
+        9.395,
         -66.4
       ],
       "source": "map",
@@ -1815,6 +1783,18 @@
       ]
     },
     {
+      "id": "H01",
+      "name": "新校史馆",
+      "source": "fudan-yuan",
+      "category": "building",
+      "position": [
+        -345.5,
+        14.43,
+        -118.5
+      ],
+      "asset": "shared-01"
+    },
+    {
       "id": "4",
       "name": "北区学生公寓",
       "position": [
@@ -1852,11 +1832,12 @@
       "name": "老校门",
       "position": [
         -259.2,
-        4,
+        7.3,
         -41.6
       ],
       "source": "map-index",
-      "category": "landmark"
+      "category": "landmark",
+      "asset": "shared-01"
     },
     {
       "id": "67",

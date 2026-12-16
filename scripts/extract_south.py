@@ -244,4 +244,10 @@ for b in records:
     point = geometry.Point(x,z) if g.contains(geometry.Point(x,z)) else g.representative_point()
     main['buildings'].append(dict(id=i,osm=oid,ring=coords(orient(g).exterior),
                                   anchor=[round(point.x,2),round(point.y,2)],floors=b['floors'],hip=b['form']=='hip'))
+# Fudan Yuan A, west of Halls 100-300. Retain the old map in references.
+# Distinct east entrance bay and a setback by the southwest playing field.
+main['buildings'] = [b for b in main['buildings'] if b['id'] not in ('34','35','49')]
+main['buildings'].append(dict(id='H01',osm=None,anchor=[-345.5,-118.5],floors=3,hip=False,
+    ring=[[-362,-143],[-343,-143],[-343,-122],[-344,-122],[-344,-106],[-343,-106],
+          [-343,-78],[-354,-78],[-354,-94],[-362,-94],[-362,-106],[-358,-106],[-358,-118],[-362,-118]]))
 out.with_name('main-map.json').write_text(json.dumps(main,ensure_ascii=False,separators=(',',':'))+'\n')

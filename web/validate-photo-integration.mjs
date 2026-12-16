@@ -38,7 +38,9 @@ for(const a of before.shared){
   continue;
  }
  const expected=cleanup.find(r=>r.before.url===a.url)?.after??a;
- assert.deepEqual(current.shared.find(b=>b.id===a.id),expected,`Unexpected source change ${a.id}`);
+ // The old sculpture sits on the new stone plaza. Its X/Z and source hash must not move.
+ const placed=a.id==='58'?{...expected,position:[0,.395,0]}:expected;
+ assert.deepEqual(current.shared.find(b=>b.id===a.id),placed,`Unexpected source change ${a.id}`);
  const b=fs.readFileSync(new URL(a.url,pub));if(!a.url.endsWith('.parts.json'))assert.equal(hash(b),a.revision,'Previous source was overwritten');
 }
 for(const sid of ['surroundings-xianghui-zibin','surroundings-guanghua-wne']){

@@ -15,7 +15,7 @@ const tiles=new Map();let crowns=0;
 // Drop whole trees where the new street network or north housing replaces
 // legacy planting. Process trunks first so each crown follows its own tree.
 const plan=JSON.parse(fs.readFileSync(new URL('campus-plan.json',pub)));
-const streets=plan.surface.filter(([type])=>type==='shoulder');
+const streets=plan.surface.filter(([type])=>type==='shoulder'||type==='statueWalk');
 const plots=JSON.parse(fs.readFileSync(new URL('main-map.json',pub))).buildings;
 function contains(ring,x,z){
  let inside=false;
@@ -41,7 +41,10 @@ for(const node of [...source.getRoot().listNodes()].sort((a,b)=>Number(isCrown(a
    const lo=new Vector3(Infinity,Infinity,Infinity),hi=new Vector3(-Infinity,-Infinity,-Infinity);for(const v of points){lo.min(v);hi.max(v);}const center=lo.clone().add(hi).multiplyScalar(.5),radius=hi.clone().sub(lo).multiplyScalar(.5);
    const {x,z}=center;
    if(!isCrown(node)){
-    const clear=z< -345||plots.some(b=>contains(b.ring,x,z))||streets.some(([,outer,...holes])=>contains(outer,x,z)&&!holes.some(h=>contains(h,x,z)));
+    const gateAxis=Math.abs(x+40)<9.5&&z< -12&&z> -74;
+    const garden=x> -271&&x< -194&&z> -51&&z< -10;
+    const museum=(x> -364&&x< -331&&z> -150&&z< -71)||(x> -304&&x< -277&&z> -95&&z< -54);
+    const clear=gateAxis||garden||museum||z< -345||plots.some(b=>contains(b.ring,x,z))||streets.some(([,outer,...holes])=>contains(outer,x,z)&&!holes.some(h=>contains(h,x,z)));
     if(clear)removed.add(id);
     trunks.push({x,z,clear});
     continue;

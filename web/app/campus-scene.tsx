@@ -1,5 +1,6 @@
 'use client';
 import CampusMap,{mapNumber,markVisit,visitedPlaces,type Location} from './CampusMap';
+import {prepareLandmarkGeometry} from '../lib/landmark-geometry';
 import {finishSurface,prepareGuanghuaMaterial} from '../lib/campus-surfaces';
 import FieldPhotos from './FieldPhotos';
 import {createCampusXR} from './CampusXR';
@@ -24,11 +25,13 @@ type PerfSnapshot={
  mode:string;view:string;
 };
 const destinations:Record<string,string>={
+ '39':'yizhu','41':'oldgate','48':'japan','49':'yanyuan','H01':'history','58':'statue',
  '29':'xianghui-front','65':'gate','27G':'guanghua-lawn','S06':'south-pool','S07':'zhengda',
  'S02':'wenke','S15':'south-dining','S27':'arts-library','42':'hanbing','46':'teaching','51':'office',
  '4':'dormitories','RW':'riyue','GA':'avenue',
 };
 const approaches:Record<string,[number,number]>={
+ gate:[-40,26],'yanyuan-bell':[-204.9,-27],history:[-338,-114],yizhu:[-289.6,-82],oldgate:[-259.2,-26],japan:[-229,-33],yanyuan:[-220,-21],
  gym:[-443,-494],liren:[19,-135],'science-hall':[-39,-246],'tu-library':[430,-59],
  south:[-40,52],wenke:[-42,100],teaching5:[-34,130],teaching6:[-52,126],bookstore:[6,116],'arts-library':[36,105],
  'south-campus':[-219,325],zhengda:[-195,326],'south-pool':[-284,330],'south-dining':[-430,320],
@@ -53,8 +56,15 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'相辉堂正面',key:'xianghui-front',p:[-308.8,3.9,-146],t:[-308.8,2.65,-171],fov:38},
  {name:'文科图书馆',key:'arts-library',p:[47,12,124],t:[35,6,96],fov:51},
  {name:'第三教学楼',key:'teaching3',p:[-10,26,-66],t:[21,6,-102],fov:50},
- {name:'三教金属球',key:'teaching3-sphere',p:[35,5,-87],t:[30.4,2.8,-94.7],fov:43},
+ {name:'三教金属球',key:'teaching3-sphere',p:[31.5,2.5,-89.9],t:[30.4,2.52,-94.7],fov:35},
  {name:'叶耀珍楼',key:'yeyaozhen',p:[58,13,9],t:[73,5,-18],fov:48},
+ {name:'燕园',key:'yanyuan',p:[-226,13,-12],t:[-216,2,-29.5],fov:52},
+ {name:'燕园小桥',key:'yanyuan-bridge',p:[-218,2.35,-20.3],t:[-214,1.32,-30],fov:48},
+ {name:'燕园世纪钟亭',key:'yanyuan-bell',p:[-209.1,3.34,-24.47],t:[-204.9,3.36,-33.65],fov:52},
+ {name:'老校门',key:'oldgate',p:[-259.2,2,-21.6],t:[-259.2,3.35,-41.6],fov:35},
+ {name:'日本研究中心',key:'japan',p:[-237.5,4.8,-24],t:[-234.2,5,-43],fov:49},
+ {name:'新校史馆',key:'history',p:[-336.7,6.1,-98.2],t:[-343.5,6.6,-111.5],fov:61},
+ {name:'老校史馆（奕住堂）',key:'yizhu',p:[-289.6,4.2,-91.4],t:[-289.6,4.9,-67],fov:41},
  {name:'曦园',key:'xiyuan',p:[-3,27,0],t:[24,2,-33],fov:48},
  {name:'第四教学楼',key:'teaching4',p:[-186.4,18,-157],t:[-154.4,9,-204],fov:48},
  {name:'四教书本雕塑',key:'teaching4-books',p:[-135,7,-179],t:[-142.7,3.5,-193.2],fov:48},
@@ -65,11 +75,12 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'北区食堂',p:[-351.2,22,-438.4],t:[-351.2,7,-514.4],fov:45,key:'canteen'},
  {name:'北区体育馆',p:[-392,24,-499],t:[-461,6,-513],fov:45,key:'gym'},
  {name:'仓库',p:[-394.8,23,-217],t:[-364.8,5,-272],fov:43,key:'warehouse'},
- {name:'毛主席像',p:[-34,5,-50],t:[-40,4.5,-66.4],fov:38,key:'statue'},
- {name:'光华楼',key:'guanghua',p:[131.2,7,-120.8],t:[131.2,35,-224.8],fov:55},
+ {name:'毛主席像',p:[-35,3,-45],t:[-40,4.1,-66.4],fov:36,key:'statue'},
+ {name:'光华楼',key:'guanghua',p:[131.2,12,-129],t:[131.2,46,-224.8],fov:68},
+ {name:'光华楼塔顶',key:'guanghua-roof',p:[167.2,99,-156.8],t:[131.2,84,-224.8],fov:35},
  {name:'光华楼前草坪',key:'guanghua-lawn',p:[236,115,-47],t:[127,12,-177],fov:50},
  {name:'草坪俯视',key:'lawn-top',p:[126,205,-160],t:[126,0,-160.1],fov:48},
- {name:'理科图书馆',key:'library',p:[-93.8,3.5,-58.8],t:[-93.8,5.5,-89.5],fov:52},
+ {name:'理科图书馆',key:'library',p:[-93,3.1,-61.3],t:[-93,5.36,-89.5],fov:44},
  {name:'恒隆物理楼',key:'physics',p:[-48,7,-173.4],t:[-40,9,-202.4],fov:85},
  {name:'化学楼',key:'chemistry',p:[-46.8,3,-158.8],t:[-64.8,6,-160.8],fov:68},
  {name:'46/51 街区鸟瞰',key:'claimed',p:patchPose([-88,120,150]),t:patchPose([0,0,18]),fov:46},
@@ -78,7 +89,8 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'第一教学楼后侧',key:'teaching-rear',p:patchPose([38,19,-60]),t:patchPose([0,5,-14]),fov:49},
  {name:'综合楼东侧入口',key:'office',p:patchPose([50,11,77]),t:patchPose([13,6,43]),fov:58},
  {name:'综合楼西侧庭院',key:'office-court',p:patchPose([-9,2.2,46]),t:patchPose([7,3.6,43]),fov:65},
- {name:'复旦正门',key:'gate',p:[-46,3,27.6],t:[-40,4,-6.4]},
+ {name:'复旦正门',key:'gate',p:[-40,2.05,26],t:[-40,4,-6.4],fov:37},
+ {name:'校门内景',key:'gate-inside',p:[-40,1.98,-12],t:[-40,4,-66.4],fov:31},
  {name:'校门背面',key:'gate-rear',p:[-38,3,-28.4],t:[-40,4.1,-6.4],fov:55},
  {name:'逸夫楼',key:'yifu',p:[-89,9,-186.2],t:[-120,11,-255.2]},
  {name:'逸夫科技楼',key:'yifu-science',p:[-190,8,-153.4],t:[-208,14,-198.4]},
@@ -306,6 +318,7 @@ export default function CampusScene(){
   const refined=['buildings-27','buildings-29','buildings-43','shared-surroundings-guanghua-wne','shared-surroundings-xianghui-zibin'].includes(assetId);
   if(!claimed)pruneLegacyPatch(group,assetId);
   if(assetId==='buildings-65')removeBakedArms(group);
+  prepareLandmarkGeometry(group,assetId);
   const detail=patchIds.has(assetId.replace('buildings-',''))?undefined:buildingDetails(assetId);
   if(detail)group.add(detail);
   group.traverse(o=>{
@@ -384,6 +397,18 @@ export default function CampusScene(){
   move(key,down){if(key==='Space'){if(down)walker?.jump();return;}if(down)keys.add(key);else keys.delete(key);},
   view(n){if(walker||walkRequested)endWalk();if(vrSim.isActive())void exitVR();activeViewKey=views[n].key??views[n].name;selected=forView(activeViewKey);lastDetailCheck=-Infinity;needsRender=true;camera.fov=views[n].fov??43;camera.updateProjectionMatrix();transition={p:new THREE.Vector3(...views[n].p as [number,number,number]),t:new THREE.Vector3(...views[n].t as [number,number,number])};if(camera.aspect<.8){
    if(n===0||['south','south-campus','dormitories','map'].includes(activeViewKey))transition.p.sub(transition.t).multiplyScalar(1.65).add(transition.t);
+   else if(['gate','oldgate','guanghua-roof','library'].includes(activeViewKey)){
+    const framing:Record<string,number>={gate:44,oldgate:28,'guanghua-roof':126,library:39};
+    const delta=transition.p.clone().sub(transition.t);
+    delta.y=0;
+    transition.p.addScaledVector(delta.normalize(),Math.max(0,framing[activeViewKey]-transition.p.distanceTo(transition.t)));
+    camera.fov=activeViewKey==='guanghua-roof'?60:83;camera.updateProjectionMatrix();
+   }
+   else if(activeViewKey==='japan'||activeViewKey==='yizhu'){
+    if(activeViewKey==='japan')transition.p.set(-234,5.8,-20.3);
+    else transition.p.set(-289.6,4.6,-93.5);
+    camera.fov=89;camera.updateProjectionMatrix();
+   }
    else{camera.fov=Math.min(88,camera.fov*1.65);camera.updateProjectionMatrix();}
   }},
   trees(v){needsRender=true;showTrees=v;model?.traverse(o=>{if(/Canop|Trunk|Tree bark/i.test(o.name)||o.userData.campusVegetation===true)o.visible=v;});renderer.shadowMap.needsUpdate=true;},

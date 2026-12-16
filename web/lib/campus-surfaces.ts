@@ -40,6 +40,15 @@ float joint(vec2 p,vec2 width){
 `;
 
 const finishes = {
+ pond:`
+  vec3 ray=reflect(normalize(p-cameraPosition),vec3(0.,1.,0.));
+  vec2 uv=p.xz+ray.xz*3.2;
+  float ripple=broadGrain(uv*vec2(2.4,21.))-.5;
+  float trees=smoothstep(.38,.69,broadGrain(uv*.74+vec2(ripple,.26*ripple)));
+  vec3 reflection=mix(vec3(.043,.106,.072),vec3(.32,.48,.53),trees);
+  diffuseColor.rgb=mix(diffuseColor.rgb,reflection,.12+.43*pow(1.-abs(ray.y),2.));
+  diffuseColor.rgb+=.018*ripple;
+ `,
  wall:`
   vec2 uv=abs(n.y)>.7?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x))),p.y);
   vec2 course=uv/vec2(.25,.088);
@@ -97,14 +106,14 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
  if(!extension&&!simple&&!science)return false;
  const name=m.name;
  if(asset==='buildings-56'&&name==='Library gold signage'){
-  // The three raised characters and the matching handles read as dark bronze.
-  m.color.setHex(0x674123);
+  // The three raised characters catch the light against the red brick.
+  m.color.setHex(0xffe4a7);
   return true;
  }
- const kind=/^glass$|Dark blue grey glazing|Chemistry glazing|Library green grey glazing/i.test(name)?'panes'
+ const kind=name==='still water'?'pond':/^glass$|Dark blue grey glazing|Chemistry glazing|Library green grey glazing/i.test(name)?'panes'
   :/^(Trunk|Tree bark)$/.test(name)?'bark'
-  :name==='S74'?'timber'
-  :/^(?:[NSA]?\d+[A-Z]?|bridge)$|Warm ivory plaster/.test(name)?'wall'
+  :name==='S74'||name==='timber'?'timber'
+  :/^(?:[NSAH]?\d+[A-Z]?|bridge)$|Warm ivory plaster/.test(name)?'wall'
   :/^tiles$|Charcoal grey roof tiles/.test(name)?'tiles'
   :/^(paving|lawn)$|Walkway stone|asphalt|Dry olive lawn|Courtyard lawn/i.test(name)?'ground':null;
  if(!kind)return false;

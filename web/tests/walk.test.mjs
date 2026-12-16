@@ -104,7 +104,7 @@ test('campus index, roof clicks and scene anchors resolve to the same places',()
  for(const a of assets.filter(a=>a.id.startsWith('buildings-'))){
   assert.deepEqual(places.get(a.id.slice(10)).position,a.labelPosition,a.name);
  }
- for(const [id,name] of Object.entries({13:'抹云楼',41:'老校门',49:'燕园',57:'国旗坪',59:'立人生物楼',74:'学生活动中心',80:'篮球场',95:'屠海鸣图书馆','27G':'光华楼前草坪'})){
+ for(const [id,name] of Object.entries({13:'抹云楼',41:'老校门',48:'日本研究中心',H01:'新校史馆',49:'燕园',57:'国旗坪',59:'立人生物楼',74:'学生活动中心',80:'篮球场',95:'屠海鸣图书馆','27G':'光华楼前草坪'})){
   assert.equal(places.get(id).name,name);
  }
  assert.equal(places.get('57').position[0],-40);
@@ -128,4 +128,39 @@ test('the new north gym has a sealed diagonal footprint and a clear approach',()
  assert(world.blocked(-446,-532));
  assert(!world.blocked(-443,-494));
  assert(!world.blocked(-478,-540));
+});
+
+test('the new gate axis, both plaza entrances and Yan Garden bridge are walkable',()=>{
+ const read=name=>JSON.parse(fs.readFileSync(new URL('../public/'+name+'.json',import.meta.url)));
+ const bytes=fs.readFileSync(new URL('../public/walk-collision.bin',import.meta.url));
+ const world=new WalkWorld(new Float32Array(bytes.buffer,bytes.byteOffset,bytes.length/4),read('walk-interiors'));
+ function route([x,z],...points){
+  const w=new Walker(world,new THREE.Vector3(x,0,z));
+  let peak=w.eye().y;
+  for(const [x,z] of points){
+   const delta=()=>new THREE.Vector3(x-w.eye().x,0,z-w.eye().z);
+   const direction=delta().normalize(),steps=Math.ceil(delta().length()*15)+50;
+   for(let i=0;i<steps&&delta().length()>.18;i++){
+    w.move(direction,1/60,4);
+    peak=Math.max(peak,w.eye().y);
+   }
+   assert(delta().length()<.2,JSON.stringify({x,z,eye:w.eye()}));
+  }
+  return peak;
+ }
+ for(const x of [-47.2,-32.8])route([-40,26],[-40,-53],[x,-53],[x,-66.4]);
+ assert(route([-259.2,-22],[-259.2,-30],[-254,-29],[-249,-31],[-241,-34],[-233,-34],
+  [-229,-35],[-224,-33],[-220,-29],[-209,-29])>2.45);
+ assert(route([-209,-29],[-219,-29])>2.45);
+ route([-204.9,-29],[-204.9,-33.65]);
+ route([-229,-35],[-228,-39],[-228,-41.5]);
+ route([-338,-114],[-342,-114]);
+ route([-289.6,-85],[-289.6,-69.5]);
+ route([-88.5,-63],[-88.5,-88]);
+ for(const [x,z] of [[-233,-49],[-350,-114],[-289.6,-61.6]])assert(world.blocked(x,z));
+ assert(!world.blocked(-214,-29));
+ const plan=read('campus-plan');
+ assert(!plan.buildingIds.includes('49'));
+ assert.deepEqual(plan.water,[[plan.garden.pond]]);
+ for(const id of ['39','41','48','H01'])assert(plan.buildingIds.includes(id));
 });

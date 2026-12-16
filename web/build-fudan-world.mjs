@@ -1,4 +1,6 @@
+import {libraryFront} from './build-library-front.mjs';
 // Procedural exterior models on the south-map.json ODbL footprints. X east, Z south.
+import {historicDistrict} from './build-historic.mjs';
 import fs from 'node:fs';
 import sharp from 'sharp';
 import {createHash} from 'node:crypto';
@@ -344,6 +346,39 @@ function hedge(x,z,length,h=.72,flowers=false){
   }
  }
 }
+// South gate looking north. The two walks flank a low, banked flower bed.
+// https://gsao.fudan.edu.cn/2d/9a/c1792a11674/page.htm
+function gateGarden(){
+ const f=frame([-40,-58.15]),granite=0xad856e;
+ box('paving',0xe4b347,f,0,.401,1.78,21,.044,.14);
+ box('paving',granite,f,0,.46,-.1,11.2,.24,.2);
+ const bank=(x,z)=>f(x,.53-.13*z,z);
+ face('lawn',0x67813e,bank(-5.5,0),bank(5.5,0),bank(5.5,-3.6),bank(-5.5,-3.6));
+ face('lawn',0x506938,bank(5.5,-3.6),bank(-5.5,-3.6),f(-5.5,.28,-4.3),f(5.5,.28,-4.3));
+ for(const s of [-1,1]){
+  box('paving',granite,f,s*5.49,.56,-2.11,.22,.55,4.22);
+  box('paving',granite,f,s*8.92,.48,-2.19,.22,.3,4.38);
+  for(const x of [5.48,8.92])box('paving',granite,f,s*x,.63,-.32,.37,.63,.42);
+  for(let j=0;j<4;j++)tuft(f(s*10.1,1.03,-.75-j*1.15),1.24,1.15,0x395e32,8);
+  // Mature trees frame the sightline from the open gates.
+  for(let i=0;i<5;i++)planeTree([-40+s*(8.7+.54*Math.cos(i*3)), -16-7.35*i,14.9+Math.sin(i*4+s)*1.8],i+(s>0?7:0),false);
+  for(let i=0;i<4;i++)planeTree([-40+s*10.9,-63-i*7.6,12.4+Math.sin(i*5+s)],i+4,false);
+ }
+ for(let i=0;i<4;i++)planeTree([-48+i*5.75,-89+Math.sin(i)*1.6,14.5+Math.sin(i*4)*1.6],i+9,false);
+ for(let i=0;i<11;i++){
+  const p=f(i-5,1.23,-3.29);
+  for(let j=0;j<5;j++)tuft(p.clone().add(v(.29*Math.cos(j*2.4),.12*Math.sin(j*2),.24*Math.sin(j*2.4))),.54,.54,j%2?0x7a493d:0x583e36,tier?5:3);
+ }
+ for(let i=0;i<38;i++)for(let j=0;j<7;j++){
+  const p=bank(-4.98+i*.269+.04*Math.sin(j+i),-.49-j*.32+.05*Math.cos(i));
+  tuft(p,.3,.32,(i+j)%2?0x547433:0x476429,2);
+  const c=[0xd5362a,0xec5334,0xd86e24,0xad2c25][(i*3+j*5)%4];
+  for(let k=0;k<=(tier?2:0);k++){
+   const q=p.clone().add(v(.105*Math.cos(k*2.4+i),.22+.04*Math.sin(i+k),.09*Math.sin(k*2.4+i)));
+   face('flower',c,q.clone().add(v(-.09,0,.01)),q.clone().add(v(0,.086,-.07)),q.clone().add(v(.09,0,.01)),q.clone().add(v(0,-.068,.064)));
+  }
+ }
+}
 function lamp(x,z){
  const f=frame([x,z]),dark=0x303736;
  box('lamps',dark,f,0,.25,0,.36,.76,.36);
@@ -433,15 +468,6 @@ function science(){
   hedge(-63,z,2.3,.86);
  }
  lamp(-61.3,-166.8);lamp(-61.3,-154.6);
- const l=frame([-96.8,-80.8]);
- for(const x of [3,8.3,13.6]){
-  for(const s of [-1,1]){
-   box('joinery',iron,l,x+s*.79,2.21,-8.22,.067,3.24,.084);
-   box('trim',0x994734,l,x+s*1.96,5.45,-7.955,.21,9.96,.19);
-  }
-  for(const y of [3.44,3.705])box('joinery',iron,l,x,y,-8.21,3.31,.049,.062);
-  box('trim',stone,l,x,4.08,-7.78,4.06,.075,.32);
- }
  for(const x of [-122,-111,-104.5,-73,-67])planeTree([x,-83.2,10.6+Math.sin(x)],Math.round(-x),false);
  hedge(-127,-86,20,.76);hedge(-72,-86,6.5,.77);
  lamp(-106,-82.5);lamp(-70,-82.5);
@@ -567,7 +593,7 @@ function district({id,ring,floors,hip}){
 async function writeTier(key){
  for(const [group,b] of batches){
   const node=doc.createNode(group);
-  if(/^[NSA]?\d+[A-Z]?$/.test(group))node.setExtras({building_id:group});
+  if(/^[NSAH]?\d+[A-Z]?$/.test(group))node.setExtras({building_id:group});
   if(['Canopy','Trunk','Tree bark','flower'].includes(group))node.setExtras({campusVegetation:true});
   const material=doc.createMaterial(group).setMetallicFactor(group==='glass'?.26:0)
     .setRoughnessFactor(group==='glass'?.31:.87).setDoubleSided(group.startsWith('bridge'));
@@ -577,6 +603,7 @@ async function writeTier(key){
     .setAttribute('NORMAL',acc('VEC3',new Float32Array(b.normal)))
     .setAttribute('COLOR_0',acc('VEC3',new Uint8Array(b.color)).setNormalized(true))
     .setIndices(acc('SCALAR',new Uint32Array(b.indices)));
+  if(group==='still water')material.setRoughnessFactor(.23).setMetallicFactor(.22);
   if(group==='lantern')material.setEmissiveFactor([.92,.76,.46]);
   if(group==='flower')material.setDoubleSided(true);
   if(group==='Canopy'){
@@ -610,9 +637,17 @@ labels.buildings=labels.buildings.filter(b=>!['south-map','north-map'].includes(
 // Replace every delivery tier, so no batched windows from the old blocks survive.
 const plots=read('main-map.json').buildings;
 const labelFor=id=>labels.buildings.find(b=>b.id===id);
+// Keep the original scan and inscription above the plaza paving in every tier.
+const monument=lod.assets.find(a=>a.id==='shared-58');
+const plazaY=.395,dy=plazaY-monument.position[1];
+manifest.shared.find(a=>a.id==='58').position=monument.position=[0,plazaY,0];
+for(const point of [monument.bounds.min,monument.bounds.max,labelFor('58').position])point[1]+=dy;
+labels.buildings=labels.buildings.filter(b=>!['34','35','H01'].includes(b.id));
+labels.buildings.push({id:'H01',name:'新校史馆',source:'fudan-yuan',category:'building'});
+Object.assign(labelFor('49'),{position:[-216.8,5.2,-29],category:'landmark',asset:'shared-01'});
 const rename={
  '5E':'本部食堂（旦苑餐厅）',13:'抹云楼',30:'景莱堂（蔡冠深人文馆，300号）',
- 33:'复旦科教供应服务中心（900号）',37:'运动场',39:'校史馆',49:'燕园',59:'立人生物楼',
+ 33:'复旦科教供应服务中心（900号）',37:'运动场',39:'老校史馆（奕住堂·今校友馆）',48:'日本研究中心',49:'燕园',59:'立人生物楼',
  74:'学生活动中心',89:'艺教中心',92:'新闻学院',94:'新闻学院综合楼',95:'屠海鸣图书馆'
 };
 for(const [id,name] of Object.entries(rename))labelFor(id).name=name;
@@ -628,6 +663,7 @@ for(const [id,name,x,z] of [
 ]){
  labels.buildings.push({id,name,position:[x,4,z],source:'map-index',category:'landmark'});
 }
+Object.assign(labelFor('41'),{position:[-259.2,7.3,-41.6],asset:'shared-01'});
 for(const a of lod.assets.filter(a=>a.id.startsWith('buildings-'))){
  const id=a.id.slice(10);
  if(id==='55')a.labelPosition=[-97.6,14.5,-160.8];
@@ -653,8 +689,9 @@ for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
    // One detailed tier for this small building. Use the same local origin at every distance.
    gym(north.gym.ring.map(([x,z])=>[x-asset.position[0],z-asset.position[2]]));
   }
+  const historic=id==='shared-01'?historicDistrict({garden:read('campus-plan.json').garden,tier,box,frame,face,slab,shell,edges,pane,sash,beam,tuft,tree,planeTree,hedge,lamp,v}):{};
   for(const b of group){
-   const h=district(b);
+   const h=historic[b.id]?.(b)??district(b);
    if(b.id==='19'||b.id==='59'||b.id==='95'){
     const [x,z]=b.id==='19'?[-39,-255]:b.id==='59'?[19,-148]:[430,-69];
     const half=b.id==='95'?10:17;
@@ -675,6 +712,15 @@ for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
  for(const end of ['min','max'])bounds[end]=bounds[end].map((n,i)=>n+asset.position[i]);
  asset.bounds=bounds;
  console.log(key,group.length,tiers.map(t=>[t.triangles,t.bytes]));
+}
+// Replace the delivery mesh without changing the accepted photo reference.
+{
+ const model=manifest.buildings.find(b=>b.id==='56');
+ const original=await io.read(new URL(model.url,pub).pathname);
+ tier=2;doc=new Document();scene=doc.createScene('理科图书馆');buffer=doc.createBuffer();batches=new Map();
+ libraryFront(original,{box,face,frame});
+ const entry=await writeTier('science-library');
+ lod.assets.find(a=>a.id==='buildings-56').tiers=Array(3).fill(entry);
 }
 const northBuildings=north.buildings.map(b=>{
  const id=b.osm==='302226353'?'1':'N'+b.name.match(/[0-9]+/)[0].padStart(3,'0');
@@ -699,7 +745,7 @@ for(const [key,name] of Object.entries(names)){
   }
   if(key==='avenues'){
    const plan=read('campus-plan.json');
-   const palette={plaza:[0xb3a693,.478],verge:[0x728e4f,.505],libraryWalk:[0xb8b4a6,.502],libraryRoad:[0x64696d,.485],
+   const palette={statueWalk:[0xbeb8aa,plazaY],gateLine:[0xd6ae61,.412],plaza:[0xb3a693,.478],verge:[0x728e4f,.505],libraryWalk:[0xb8b4a6,.502],libraryRoad:[0x64696d,.485],
     libraryMark:[0xe7debf,.512],lawn:[0x7f9d58,.284],shoulder:[0xa19780,.116],walkway:[0xc7bfab,.391],curb:[0xe2dfd2,.415],asphalt:[0x50575a,.36],dash:[0xe7debf,.38]};
    for(const [surface,ring,...holes] of plan.surface){
     const [color,y]=palette[surface];
@@ -708,6 +754,7 @@ for(const [key,name] of Object.entries(names)){
    plan.planes.forEach((pt,i)=>planeTree(pt,i));
    plan.trees.forEach(tree);
    for(const [x,z] of plan.lamps)lamp(x,z);
+   gateGarden();
   }
   if(key==='landscape')landscape();
   if(key==='xianghui')xianghui();

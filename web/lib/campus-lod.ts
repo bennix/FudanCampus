@@ -15,6 +15,7 @@ export function viewAssets(key:string):string[]{
  if(building){
   const ids=['buildings-'+building];
   if(['chemistry','library'].includes(key))ids.push('shared-landscape-front-science');
+  if(stem==='gate')ids.push('shared-58','shared-south-avenues');
   if(key==='gym')ids.push('shared-03-north3','shared-03');
   if(stem==='xianghui')ids.push('shared-landscape-front-xianghui');
   if(stem==='guanghua')ids.push('shared-guanghua-landscape');
@@ -25,10 +26,11 @@ export function viewAssets(key:string):string[]{
  if(['zhengda','south-pool','south-campus'].includes(key))return ['shared-south-sports'];
  if(key==='south-dining')return ['shared-south-residences'];
  if(key==='dormitories')return ['shared-03','shared-03-north2','shared-03-north3'];
+ if(['yanyuan','oldgate','japan','history','yizhu'].includes(stem))return ['shared-01'];
  if(stem==='cherry'||stem==='heart')return ['shared-guanghua-landscape','guanghua-cherry'];
  if(stem==='claimed')return ['buildings-46','buildings-51','shared-claimed-46-51-landscape'];
  if(key==='riyue'||key==='avenue')return ['shared-south-avenues'];
- if(key==='statue')return ['shared-58'];
+ if(key==='statue')return ['shared-58','shared-south-avenues'];
  if(key==='overview'||key==='map')return ['shared-00','buildings-27','shared-south-avenues','shared-south-landscape'];
  return [];
 }

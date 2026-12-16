@@ -9,19 +9,19 @@ export function mapNumber(id:string){
  if(['27G','GA','RW','RE','80B','85W'].includes(id))return '';
  return id.match(/^([0-9]+)[A-Z]?$/)?.[1]??'';
 }
-type Plan=Record<'land'|'roads'|'buildings'|'green',Point[][][]>&{context:Point[][];buildingIds:(string|null)[]};
+type Plan=Record<'land'|'roads'|'water'|'buildings'|'green',Point[][][]>&{context:Point[][];buildingIds:(string|null)[]};
 const categories={
- 地标:(p:Place)=>['27','27G','57','29','43','49','54','65','17','59','S07','3','55','56','41','58'].includes(p.id),
+ 地标:(p:Place)=>['27','27G','57','29','43','49','54','65','17','59','S07','3','55','56','41','58','39','48','H01'].includes(p.id),
  全部:()=>true,
  本部:(p:Place)=>p.x<=280&&p.z>=-340&&p.z<=15,
- 教学楼:(p:Place)=>/教学楼|图书馆|物理楼|化学楼|文科楼|科学楼|生物楼|学院|实验室|研究所|材料|物理所|抹云楼/.test(p.name),
+ 教学楼:(p:Place)=>/教学楼|图书馆|物理楼|化学楼|文科楼|科学楼|生物楼|学院|实验室|研究所|研究中心|材料|物理所|抹云楼/.test(p.name),
  宿舍:(p:Place)=>/宿舍|公寓|(?:南区(?:一期)?|北区)\d+号楼/.test(p.name),
  南区:(p:Place)=>p.z>15,
  北区:(p:Place)=>p.z< -340,
  园景:(p:Place)=>/园|国旗坪|草坪/.test(p.name),
  街景:(p:Place)=>/门|书局|礼品|邮局|食堂|银行|大道|日月|停车场|宣传栏/.test(p.name),
  东区:(p:Place)=>p.x>280,
- 文体:(p:Place)=>/体育|球场|游泳|活动|艺术|相辉堂|博物|书局/.test(p.name)
+ 文体:(p:Place)=>/体育|球场|游泳|活动|艺术|相辉堂|校史馆|博物|书局/.test(p.name)
 };
 const overview={x:-25,z:-62,zoom:1};
 const path=(paths:Point[][][])=>paths.map(poly=>poly.map(r=>'M'+r.join('L')+'Z').join('')).join('');
@@ -37,7 +37,7 @@ export function markVisit(ids:Set<string>,id:string){
 
 export default function CampusMap({location:here,go,close}:{location:Location;go:(x:number,z:number,id?:string)=>void;close:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null),svg=useRef<SVGSVGElement>(null);
- const [layers,setLayers]=useState<{context:string;land:string;green:string;roads:string;roofs:{d:string;id?:string}[]}>();
+ const [layers,setLayers]=useState<{context:string;land:string;green:string;water:string;roads:string;roofs:{d:string;id?:string}[]}>();
  const [category,setCategory]=useState<keyof typeof categories>('地标');
  const [view,setView]=useState(overview);
  const [visited]=useState(visitedPlaces);
@@ -55,7 +55,7 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
   });
   observer.observe(svg.current!);
   fetch('./campus-plan.json',{signal:ctrl.signal}).then(r=>r.json() as Promise<Plan>).then((data:Plan)=>{
-   setLayers({context:data.context.map(r=>'M'+r.join('L')).join(''),land:path(data.land),green:path(data.green),roads:path(data.roads),roofs:data.buildings.map((poly,i)=>({d:path([poly]),id:data.buildingIds?.[i]??undefined}))});
+   setLayers({context:data.context.map(r=>'M'+r.join('L')).join(''),land:path(data.land),green:path(data.green),water:path(data.water??[]),roads:path(data.roads),roofs:data.buildings.map((poly,i)=>({d:path([poly]),id:data.buildingIds?.[i]??undefined}))});
   }).catch(()=>{if(!ctrl.signal.aborted)setNotice('地图暂不可用，仍可按建筑前往。');});
   return ()=>{observer.disconnect();ctrl.abort();modal.close();};
  },[]);
@@ -144,6 +144,7 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
      {layers&&<>
       <path d={layers.land} fill="#fdf8e8" stroke="#938b70" strokeWidth="1.5"/>
       <path d={layers.green} fill="#accc92"/>
+      <path d={layers.water} fill="#74aeaa" data-place="49"/>
       <path d={layers.roads} fill="#d6c8b7"/>
       <g fill="#a5bed6" stroke="#667d96" strokeWidth=".75">
        {layers.roofs.map(({d,id},i)=><path key={i} data-place={id} d={d}/>)}

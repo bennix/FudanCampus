@@ -34,7 +34,23 @@ for(const tier of lod.assets.find(a=>a.id==='shared-claimed-46-51-landscape').ti
  const {scene}=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');scene.updateMatrixWorld(true);
  scene.traverse(o=>assert(!contextIds.includes(String(o.userData.building_id??'')),`Simplified neighbour remains in ${tier.url}`));
 }
-assert(lod.assets.some(a=>a.id==='buildings-56'&&a.tiers[2].triangles>400000),'Detailed library must remain available');
+// The photo master retains the original mortar geometry for comparison.
+// The live model renders those joints in the wall shader.
+const original=fs.readFileSync(new URL('./public/models/buildings/56.glb',import.meta.url));
+const gltf=JSON.parse(original.subarray(20,20+original.readUInt32LE(12)).toString());
+const triangleCount=gltf.meshes.flatMap(m=>m.primitives).reduce((n,p)=>n+gltf.accessors[p.indices].count/3,0);
+assert(triangleCount>400000,'Detailed library must remain available');
+const library=lod.assets.find(a=>a.id==='buildings-56');
+assert(library);
+for(const file of new Set(library.tiers.map(t=>t.url))){
+ const b=fs.readFileSync(new URL('./public/'+file,import.meta.url));
+ const {scene}=await loader.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
+ const facade=new THREE.Box3().setFromObject(scene);
+ assert(Math.abs(facade.max.x-32)<.01&&Math.abs(facade.min.x+32)<.01);
+ for(const name of ['56','glass','handles','paving','Library_gold_signage','Library_ivory_panels','Library_dark_steel']){
+  assert(scene.getObjectByName(name)?.isMesh,'Missing library exterior detail '+name);
+ }
+}
 const landing=fs.readFileSync(new URL('./app/page.tsx',import.meta.url),'utf8');assert(landing.includes('campus-gate.webp')&&landing.includes('CampusScene=lazy'));
 const report={passed:true,fixtures:results,landingPreserved:true,protected42and43Preserved:true,mapContextIds:contextIds,simplifiedNeighboursExcludedAcrossThreeTiers:true,legacyA05Removed:true};
 fs.writeFileSync(new URL('../field-review/zheng-dehong-46-51/integration-validation.json',import.meta.url),JSON.stringify(report,null,2)+'\n');console.log('PASS',report);

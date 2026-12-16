@@ -23,9 +23,9 @@ def polygons(g):
 # leaving the gate apron, existing gardens and the 46/51 frontage intact.
 streets = [
  ('光华大道',7.5,[(-133,-120),(-56,-120),(-20,-120),(56,-120),(126,-116),(192,-117),(257,-119)]),
- ('日月路',9.4,[(-40,-13),(-40,-27),(-40,-37)]),
- ('日月西路',6.6,[(-40,-37),(-41,-44),(-46,-49),(-53,-53),(-56,-61),(-56,-120),(-56,-187)]),
- ('日月东路',6.6,[(-40,-37),(-39,-44),(-34,-49),(-26,-53),(-20,-61),(-20,-120),(-20,-187)]),
+ ('日月路',9.4,[(-40,-12),(-40,-53)]),
+ ('日月西路',6.6,[(-56,-53),(-56,-120),(-56,-187)]),
+ ('日月东路',6.6,[(-20,-53),(-20,-120),(-20,-187)]),
  ('望道路',6.55,[(-132,-53),(-53,-53),(-26,-53),(-12,-53),(16,-55),(56,-56),(191,-58),(257,-58)]),
  ('相伯路',5.6,[(-214,-185),(-137,-187),(-56,-187),(-20,-187),(54,-186)]),
  ('理图南路',4.8,[(-132,-77),(-56,-77)]),
@@ -53,9 +53,14 @@ for key,g in [('shoulder',union_width(2.3)), ('walkway',sidewalk.difference(curb
 
 # Grass verges and the two long medians. Preserve entrances, sculpture podium,
 # paths to the lawns and the photo-modelled eastern garden.
-verges = union_all([geo.box(-64,-184,-12,-60),geo.box(-131,-133,53,-109),geo.box(-78,-53,-8,-20)])
-paths = union_all([geo.box(-64,-166,-55,-155),geo.box(-43,-189,-36,-48),
-                   geo.box(-50,-74,-30,-59),geo.box(-64,-123,55,-117)])
+verges = union_all([geo.box(-64,-184,-12,-53),geo.box(-131,-133,53,-109),geo.box(-78,-53,-8,-12)])
+# The front planting bed is flanked by two paths. Both lead to the same stone plaza.
+plaza = geo.box(-48.8,-70,-31.2,-62.6)
+entrances = [geo.box(x-1.6,-62.6,x+1.6,-58.15) for x in (-47.2,-32.8)]
+approach = union_all([plaza,*entrances])
+plan['surface'] += [['statueWalk',*r] for r in polygons(approach)]
+paths = union_all([geo.box(-64,-166,-55,-155),geo.box(-43,-189,-36,-70),
+                   approach,geo.box(-64,-123,55,-117)])
 lawn = verges.difference(union_all([sidewalk,mask,paths])).simplify(.08)
 plan['surface'] += [['lawn',*r] for r in polygons(lawn)]
 # The surveyed library apron sits at +0.45 m. Fit its driveway between the
@@ -71,7 +76,7 @@ plan['planes'] = []
 for name,width,line in roads:
     if name not in ('光华大道','日月西路','日月东路'):
         continue
-    for i in range(5 if name=='光华大道' else 32, int(line.length)-5, 8):
+    for i in range(5 if name=='光华大道' else 10, int(line.length)-5, 8):
         a,b=line.interpolate(i),line.interpolate(i+.2)
         angle=math.atan2(b.y-a.y,b.x-a.x)
         for side in [-1,1]:
@@ -85,12 +90,15 @@ for name,width,line in roads:
             plan['planes'].append([x,z,round(11.25+math.sin(i+x+side)*1.03,2)])
 
 for name,width,line in roads:
+    if name=='日月路':
+        plan['surface'].append(['gateLine',*rings(geo.box(-40.06,-49,-39.94,-8.7))])
+        continue
     for i in range(2,int(line.length)-2,6):
         dash = geo.LineString([line.interpolate(i),line.interpolate(i+2)])
         if asphalt.contains(dash):
             mark = 'libraryMark' if name=='理图南路' and dash.centroid.x< -64 else 'dash'
             plan['surface'] += [[mark,*r] for r in polygons(dash.buffer(.055,cap_style='flat'))]
-    if name in ['日月路','理图南路','北区通道']:
+    if name in ['理图南路','北区通道']:
         continue
     start, spacing = (9,24) if name=='光华大道' else (10,12)
     for i in range(start,int(line.length)-6,spacing):
@@ -100,6 +108,8 @@ for name,width,line in roads:
             radius = s*(width/2+2.5)
             x,z = round(a.x-math.sin(angle)*radius,2),round(a.y+math.cos(angle)*radius,2)
             pt = geo.Point(x,z)
+            if -50 < x < -30 and -72 < z < -39:
+                continue
             if name in ('日月西路','日月东路') and i>=30 and i//12%2==0:
                 continue
             if (-134<x<-60 and -181<z<-78 and name!='光华大道') or (x>62 and x<194 and z<-116):
@@ -124,7 +134,7 @@ for kind,r,*holes in south['ground']:
         land.append(geo.Polygon(r,holes))
 land.extend(p.buffer(4) for p in shells if p.centroid.y< -340)
 land.append(asphalt.buffer(4))
-for x,z,angle in [(-56,-111,0),(-56,-129,0),(-20,-111,0),(-20,-129,0),(-40,-27,0),(-47,-120,1),(-28,-120,1),(48,-120,1)]:
+for x,z,angle in [(-56,-111,0),(-56,-129,0),(-20,-111,0),(-20,-129,0),(-47,-120,1),(-28,-120,1),(48,-120,1)]:
     for offset in range(-3,4):
         dx,dz = (0,offset*.78) if angle else (offset*.78,0)
         w,h = (1.3,.215) if angle else (.215,1.3)
@@ -141,10 +151,36 @@ for ring,*holes in plan['buildings']:
     dist,identity = min((shape.distance(point),name) for name,point in points)
     plan['buildingIds'].append(identity if dist<7 else None)
 plan['roads'] = polygons(asphalt) + [[r,*holes] for kind,r,*holes in south['ground'] if kind=='road']
+plan['roads'] += polygons(approach)
 plan['roads'] += [[list(geo.box(-449,-5,505,13).exterior.coords)]]
 plan['green'] = [[r,*holes] for kind,r,*holes in south['ground'] if kind in ['court','field']]
 plan['green'] += polygons(lawn.simplify(.45))
-for bounds in [(-319,-160,-285,-97),(-278,-127,-227,-96),(65,-203,189,-126),(-219,-49,-178,-15),(-8,-51,49,-12)]:
+for bounds in [(-319,-160,-285,-97),(-278,-127,-227,-96),(65,-203,189,-126),(-8,-51,49,-12)]:
     plan['green'].append(rings(geo.box(*bounds)))
+# The water narrows at the footbridge. Use the same contours in WebGL and SVG.
+pond = geo.Polygon([(-218,-35),(-215,-36.8),(-210,-36),(-208,-33),(-211,-30),
+                    (-211,-28),(-208,-26),(-207,-23),(-211,-20.5),(-216,-21),
+                    (-219,-23),(-219.3,-25),(-217,-28),(-217,-30),(-220,-32)])
+garden = geo.box(-249,-42.45,-194,-12)
+lanes = [
+    (1.9,[(-249,-31),(-241,-34),(-233,-34),(-229,-35),(-224,-33),(-220,-29),(-218,-29)]),
+    (1.9,[(-210,-29),(-206,-29),(-201,-25),(-194,-25)]),
+    (1.8,[(-229,-35),(-228,-39),(-228,-42.5)]),
+    (1.6,[(-241,-34),(-237,-25),(-230,-22),(-222,-22),(-219,-19),(-211,-18),
+          (-204,-19),(-201,-25)]),
+    (1.6,[(-224,-33),(-223,-26),(-222,-22)]),
+    (1.7,[(-224,-33),(-220,-38.5),(-214,-39),(-207,-38),(-201,-35),(-201,-25)])]
+walks = union_all([geo.LineString(line).buffer(w/2,quad_segs=3) for w,line in lanes])
+access = union_all([geo.box(-264,-51,-254,-6),geo.LineString([(-259,-30),(-254,-29),(-249,-31)]).buffer(2)])
+museum = union_all([geo.box(-343.5,-149,-338,-75),geo.box(-344,-120,-337,-108),
+                    geo.box(-341,-74,-303,-70),geo.box(-342,-80,-337,-72),
+                    geo.box(-303,-73,-280,-68),geo.box(-292,-93,-287,-70)])
+plan['garden'] = dict(pond=rings(pond)[0],grass=rings(garden.difference(pond)),
+                      walks=polygons(walks),access=polygons(access),museum=polygons(museum))
+plan['green'] += [rings(garden)]
+plan['water'] = [rings(pond)]
+plan['roads'] += polygons(walks) + polygons(access) + polygons(museum) + [rings(geo.box(-218,-30,-210,-28))]
+plan['buildings'].append(rings(geo.box(-264.7,-42.55,-253.7,-40.65)))
+plan['buildingIds'].append('41')
 (pub/'campus-plan.json').write_text(json.dumps(plan,ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(plan['buildings']),'map polygons,',len(plan['trees']),'trees,',len(plan['planes']),'plane trees,',len(plan['lamps']),'lamps')

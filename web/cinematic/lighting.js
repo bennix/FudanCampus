@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {prepareLandmarkGeometry} from '../lib/landmark-geometry';
 import {finishSurface,prepareGuanghuaMaterial} from '../lib/campus-surfaces';
 import { buildingDetails, detailSurface } from '../lib/campus-details';
 import { removeBakedArms } from '../lib/gate-arms.mjs';
@@ -143,6 +144,7 @@ export function prepare(group){
   const refined=['buildings-27','buildings-29','buildings-43','shared-surroundings-guanghua-wne','shared-surroundings-xianghui-zibin'].includes(id);
   if(!claimed)pruneLegacyPatch(group,id);
   if(id==='buildings-65')removeBakedArms(group);
+  prepareLandmarkGeometry(group,id);
   const detail=patchIds.has(id.replace('buildings-',''))?undefined:buildingDetails(id);if(detail)group.add(detail);
   const seen=new Set();
   group.traverse(o=>{

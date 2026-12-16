@@ -1,7 +1,63 @@
 import * as THREE from 'three';
 
+// One transparent atlas for the inscriptions in the historic block.
+function westCampusSigns(){
+ const canvas=document.createElement('canvas');
+ canvas.width=1024;canvas.height=512;
+ const c=canvas.getContext('2d')!;
+ c.textAlign='center';c.textBaseline='middle';
+ c.fillStyle='#e2bb75';
+ const font='"STKaiti","Kaiti SC","KaiTi","Songti SC","Noto Serif CJK SC",serif';
+ const print=(text:string,size:number,x:number,y:number,space:number,vertical=false)=>{
+  c.font='bold '+size+'px '+font;
+  Array.from(text).forEach((ch,i)=>{
+   const offset=(i-(text.length-1)/2)*space;
+   c.fillText(ch,x+(vertical?0:offset),y+(vertical?offset:0));
+  });
+ };
+ print('复旦大学',103,288,80,131);
+ print('日本研究中心',52,283,224,76);
+ print('奕住堂',62,277,344,107);
+ print('复旦大学校史馆',59,959,256,70,true);
+ c.strokeStyle='#b5834e';c.fillStyle='#be9258';c.lineWidth=4;
+ for(const r of [148,136,92]){
+  c.beginPath();c.arc(737,326,r,0,2*Math.PI);c.stroke();
+ }
+ print('復旦',53,737,301,59);print('大學',51,737,357,59);
+ print('1905',32,737,440,23);
+ c.font='bold 28px serif';
+ const name='FUDAN UNIVERSITY';
+ for(let i=0;i<name.length;i++){
+  c.save();c.translate(737,326);c.rotate((i-7.5)*.21);
+  c.fillText(name[i],0,-114);c.restore();
+ }
+ const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
+ const pos:number[]=[],uv:number[]=[];
+ function sign(x:number,y:number,z:number,angle:number,w:number,h:number,u:number,v:number,a:number,b:number){
+  for(const [i,j] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){
+   pos.push(x+Math.cos(angle)*(i-.5)*w,y+(j-.5)*h,z-Math.sin(angle)*(i-.5)*w);
+   uv.push((u+a*i)/1024,1-(v+b*(1-j))/512);
+  }
+ }
+ for(const dir of [-1,1]){
+  const angle=dir>0?0:Math.PI;
+  sign(-259.2,4.37,-41.6+dir*.485,angle,2.82,.72,0,0,576,157);
+  sign(-259.2,1.91,-41.6+dir*.23,angle,1.04,1.04,582,171,310,310);
+ }
+ sign(-227.97,3.63,-39.915,0,3,.36,0,182,566,83);
+ sign(-289.6,3.09,-66.125,Math.PI,2.38,.42,0,301,553,86);
+ sign(-343.145,8.05,-107.08,Math.PI/2,1.04,6.31,918,4,82,504);
+ const geom=new THREE.BufferGeometry();
+ geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ geom.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ const mesh=new THREE.Mesh(geom,new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));
+ mesh.name='West campus inscriptions';
+ return mesh;
+}
+
 // Dimensions in metres, relative to the centre used by chemistry_geometry.py.
 export function buildingDetails(id: string) {
+  if (id === 'shared-01') return westCampusSigns();
   if (id === 'buildings-3') {
     // The front frame runs along the long southeast wall in the local gym coordinates.
     const canvas = document.createElement('canvas');

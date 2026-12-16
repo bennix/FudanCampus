@@ -60,7 +60,12 @@
       "revision": "8f49e6afda91",
       "sourceModel": "https://sketchfab.com/3d-models/ef18c25e1e094cf99e2b377ad7377d05",
       "author": "1821427398",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "position": [
+        0,
+        0.395,
+        0
+      ]
     },
     {
       "url": "models/photo/xiyuan.glb",
@@ -152,8 +157,8 @@
       "id": "south-avenues",
       "name": "光华大道与日月路等校园道路",
       "url": "models/handan/avenues-near.glb",
-      "revision": "37a15803e784",
-      "bytes": 1656032
+      "revision": "cfb226654079",
+      "bytes": 1845020
     },
     {
       "id": "south-academic",
@@ -194,8 +199,8 @@
       "id": "landscape-front-science",
       "name": "理科图书馆与化学楼入口",
       "url": "models/handan/science-near.glb",
-      "revision": "55632acb03c5",
-      "bytes": 107376
+      "revision": "ef9c5878b4b1",
+      "bytes": 104700
     }
   ],
   "buildings": [
