@@ -26,7 +26,7 @@ type PerfSnapshot={
  mode:string;view:string;
 };
 const destinations:Record<string,string>={
- '74':'yeyaozhen','75':'yeyaozhen-south','5':'canteen','7':'warehouse',
+ 'S03':'teaching5','S26':'teaching6','74':'yeyaozhen','75':'yeyaozhen-south','5':'canteen','7':'warehouse',
  '5E':'danyuan','SD':'sundial','56':'library','39':'yizhu','41':'oldgate','48':'japan','49':'yanyuan','H01':'history','58':'statue',
  '29':'xianghui-front','65':'gate','27G':'guanghua-lawn','S06':'south-pool','S07':'zhengda',
  'S02':'wenke','S15':'south-dining','S27':'arts-library','42':'hanbing','46':'teaching','51':'office',
@@ -39,7 +39,7 @@ const approaches:Record<string,[number,number]>={
  yeyaozhen:[69.6,-53.7],'yeyaozhen-rear':[75,-30.5],'yeyaozhen-south':[78.4,-7.6],
  canteen:[-351.2,-483.3],'canteen-door':[-346.2,-484],warehouse:[-364.8,-254],
  gym:[-443,-494],liren:[19,-135],'science-hall':[-39,-246],'tu-library':[430,-59],
- south:[-40,52],wenke:[-42,100],teaching5:[-34,130],teaching6:[-52,126],bookstore:[6,116],'arts-library':[36,105],
+ south:[-40,52],wenke:[-42,100],teaching5:[-34,130],'teaching5-stairs':[-45.5,128],teaching6:[-52,126],'teaching6-north':[-49,132],bookstore:[6,116],'arts-library':[36,105],
  'south-campus':[-219,325],zhengda:[-195,326],'south-pool':[-284,330],'south-dining':[-430,320],
 };
 const libraryPhotos=[
@@ -58,7 +58,9 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'邯郸路南侧',key:'south',p:[-200,195,308],t:[-27,0,105],fov:48},
  {name:'文科楼与五教',key:'wenke',p:[-2,45,174],t:[-47,14,97],fov:47},
  {name:'第五教学楼',key:'teaching5',p:[-34,6,131],t:[-49,6,118],fov:58},
- {name:'第六教学楼',key:'teaching6',p:[-52,9,124],t:[-49,6,148],fov:58},
+ {name:'五教转角楼梯',key:'teaching5-stairs',p:[-42.2,12.5,132.6],t:[-49.4,5.6,121.62],fov:62},
+ {name:'第六教学楼',key:'teaching6',p:[-52,9,126],t:[-49,6,148],fov:58},
+ {name:'六教北侧俯视',key:'teaching6-north',p:[-23,36,99],t:[-47.5,6,146],fov:54},
  {name:'经世书局',key:'bookstore',p:[-1,4.3,119],t:[15,3,112.5],fov:49},
  {name:'南区全景',key:'south-campus',p:[-575,346,690],t:[-300,0,337],fov:47},
  {name:'正大体育馆',key:'zhengda',p:[-232,46,363],t:[-159,10,316],fov:48},
@@ -322,6 +324,7 @@ export default function CampusScene(){
  function forView(key:string){
   const view=views.find(v=>v.key===key);
   const direct=labels.find(({data})=>destinations[data.id]===key||data.name===view?.name);
+  if(key==='teaching5-stairs'||key==='teaching6-north')return forView(key.split('-')[0]);
   if(key==='yeyaozhen-rear')return forView('yeyaozhen');
   if(key.startsWith('sundial-'))return forView('sundial');
   if(key==='danyuan-area')return forView('danyuan');
@@ -454,6 +457,9 @@ export default function CampusScene(){
     delta.y=0;
     transition.p.addScaledVector(delta.normalize(),Math.max(0,framing[activeViewKey]-transition.p.distanceTo(transition.t)));
     camera.fov=activeViewKey==='guanghua-roof'?60:83;camera.updateProjectionMatrix();
+   }
+   else if(/^teaching[56]/.test(activeViewKey)){
+    camera.fov=activeViewKey.endsWith('-stairs')?99:106;camera.updateProjectionMatrix();
    }
    else if(['yeyaozhen','yeyaozhen-south','yeyaozhen-rear','canteen','canteen-door','warehouse'].includes(activeViewKey)){
     const framing:Record<string,number>={yeyaozhen:110,'yeyaozhen-south':106,'yeyaozhen-rear':110,canteen:105,'canteen-door':112,warehouse:100};
@@ -649,7 +655,7 @@ export default function CampusScene(){
  },[active]);
  const photoView=['teaching','teaching-rear','office','office-court','claimed','claimed-top'].includes(views[active]?.key??'');
  const sourceKey=views[active]?.key?.split('-')[0]??'';
- const sources:Record<string,string>={yeyaozhen:'叶耀珍楼资料',canteen:'北区食堂资料',warehouse:'仓库建模说明',danyuan:'旦苑实景资料',sundial:'日晷与双池资料',history:'新馆实景资料',yizhu:'老馆实景资料',oldgate:'老校门资料'};
+ const sources:Record<string,string>={teaching5:'五教楼梯资料',teaching6:'六教俯拍资料',yeyaozhen:'叶耀珍楼资料',canteen:'北区食堂资料',warehouse:'仓库建模说明',danyuan:'旦苑实景资料',sundial:'日晷与双池资料',history:'新馆实景资料',yizhu:'老馆实景资料',oldgate:'老校门资料'};
  const vrStereo=xrState.mode==='stereo';
  return <main className={vrActive?'vr-active':walking?'walking':''}><div className="viewport" ref={mount}/>
  {vrActive&&<div className={`vr-overlay ${vrStereo?'stereo':'mono'}`} aria-hidden="true">{vrStereo?<><div className="vr-eye left"><span className="vr-eye-tag">L · 64mm IPD</span><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div><div className="vr-eye right"><span className="vr-eye-tag">R · 64mm IPD</span><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div></>:<div className="vr-eye mono-eye"><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div>}</div>}

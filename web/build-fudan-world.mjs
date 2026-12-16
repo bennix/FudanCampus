@@ -1,3 +1,5 @@
+import {fifthStairs} from './lib/fifth-stairs.mjs';
+import {fifthFlights} from './build-fifth-stairs.mjs';
 import {canteen,warehouse} from './build-north-services.mjs';
 import {activityCentre,southWing} from './build-student-centre.mjs';
 import {danyuan,scienceCourt} from './build-main-axis.mjs';
@@ -102,12 +104,16 @@ function halls({id,name,ring,dorm}){
  const wall=id==='1'?0xc7c6b9:name==='文科图书馆'?0xbd8b65:fifth||america||dining?brick:tower?0xc4ae91:dorm?[0xdacbb4,0xc5b59e,0xd4bca4][Number(id.slice(-1))%3]:cream;
  const count=levels[name]??(name.startsWith('南侧未命名')?(Math.max(...edges(ring).map(e=>e.w))>26?5:3):id==='1'?23:id==='2'?2:id==='6N'?3:id.startsWith('N')?7:dorm?6:5),floor=dorm?2.65:dining?3.85:3.15;
  const baseFloors=tower?3:dining?2:count;
+ const centreZ=mean(ring)[1];
  const entry=edges(ring).sort((a,b)=>b.w*(1+b.south*.65)-a.w*(1+a.south*.65))[0];
  function block(shape,start,end,paint){
   shell(id,shape,start?start*floor:-.12,end*floor,paint);
   for(const {f,w,south} of edges(shape)){
    if(w<1.35)continue;
-   const gallery=teaching&&w>8&&(fifth?south>.75:south<-.75);
+   // Six has flush window walls on the ends of its two north wings.
+   // Only the recessed frontage between them carries an external gallery.
+   const gallery=w>8&&((fifth&&south>.75)||(sixth&&south<-.75&&f(0,0).z>centreZ));
+   const stairs=gallery&&fifth&&f(fifthStairs.offset,0).distanceTo(at(fifthStairs.origin,0))<.05;
    const bays=Math.max(1,Math.round(w/(dorm?2.65:3.15))),step=w/bays;
    const curtain=paint===glass||america&&w<8;
    const entrance=!start&&f(0,0).distanceTo(entry.f(0,0))<.01;
@@ -115,8 +121,19 @@ function halls({id,name,ring,dorm}){
     const y=i*floor+floor*.52;
     if(gallery){
      box('trim',pale,f,0,i*floor+.04,.76,w,.19,1.65);
-     if(i)box('trim',cream,f,0,i*floor+.55,1.48,w,.9,.14);
-     for(let k=0;k<=bays;k++)box('posts',fifth?brick:cream,f,(k-bays/2)*step,y,1.32,.22,floor,.23);
+     if(i){
+      const {offset,halfRun,landing,deck,rail}=fifthStairs;
+      const right=offset-halfRun;
+      const spans=stairs?[[-w/2,right-landing],[right,w/2]]:[[-w/2,w/2]];
+      for(const [a,b] of spans){
+       const top=fifth?deck+rail:1;
+       box('trim',fifth?0xebe8dc:cream,f,(a+b)/2,i*floor+(top+.1)/2,1.48,b-a,top-.1,.14);
+       if(fifth)box('trim',0x787973,f,(a+b)/2,i*floor+top+.022,1.48,b-a,.044,.17);
+      }
+     }
+     // No free-standing uprights above the last supported gallery deck.
+     if(i<end-1)for(let k=0;k<=bays;k++)
+      box('posts',fifth?brick:cream,f,(k-bays/2)*step,(i+.5)*floor,1.32,.22,floor,.23);
     }
     if(!tier){
      pane(f,0,y,.04,w*.91,floor*.46,glass);continue;
@@ -155,27 +172,8 @@ function halls({id,name,ring,dorm}){
  }
  if(tower)block([[-60,83],[-26.5,81.7],[-26.3,88],[-59.8,89.3]],3,13,wall);
  if(dining)block(ring.map(([x,z])=>[-432+(x+432)*.82,291+(z-291)*.82]),2,3,glass);
- if(tier&&entry.w>9&&!tower)box('trim',stone,entry.f,0,count*floor+.78,-3.4,4.8,1.56,3.8);
- if(fifth){
-  // Switchback stairs along the south gallery, including the return landings.
-  const f=frame([-49,118.65],-.04);
-  for(let i=0;i<6;i++){
-   const dir=i%2?-1:1,z=i%2?2.45:3.98,y=i*floor/2;
-   const a=f(-dir*2.5,y,z),b=f(dir*2.5,y+floor/2,z);
-   for(const side of [-.68,.68]){
-    beam('stairs',pale,f(-dir*2.5,y+.47,z+side),f(dir*2.5,y+floor/2+.47,z+side),.65);
-   }
-   for(const side of [-.68,.68]){
-    beam('stairs',stone,f(-dir*2.5,y-.1,z+side),f(dir*2.5,y+floor/2-.1,z+side),.31);
-    for(const k of [0,.5,1])box('stairs',pale,f,(k-.5)*dir*5,y+floor/2*k+.2,z+side,.09,.55,.09);
-   }
-   box('stairs',stone,f,dir*3.3,y+floor/2,3.2,1.6,.18,3.12);
-   for(let j=0;j<10;j++){
-    const p=a.clone().lerp(b,(j+.5)/10);
-    box('stairs',cream,f,dir*(j-4.5)/2,p.y,z,.54,.19,1.5);
-   }
-  }
- }
+ if(tier&&entry.w>9&&!tower&&!sixth)box('trim',stone,entry.f,0,count*floor+.78,-3.4,4.8,1.56,3.8);
+ if(fifth)fifthFlights({frame,box,face});
  return count*floor+2;
 }
 function link({ring}){

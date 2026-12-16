@@ -1,3 +1,4 @@
+import {fifthStairs} from './fifth-stairs.mjs';
 import {axisInscriptions} from './axis-details';
 import * as THREE from 'three';
 
@@ -49,6 +50,33 @@ function westCampusSigns(){
 
 // Dimensions in metres, relative to the centre used by chemistry_geometry.py.
 export function buildingDetails(id: string) {
+  if (id === 'shared-south-academic') {
+    const {origin,angle,halfRun,landing,front,floor,deck} = fifthStairs;
+    const canvas = document.createElement('canvas');
+    canvas.width = 768;
+    canvas.height = 160;
+    const c = canvas.getContext('2d')!;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.font = 'bold 122px "STKaiti", "KaiTi", "Songti SC", serif';
+    for (const [i,ch] of Array.from('第五教学楼').entries()) {
+      const x = 384 + (i-2)*148;
+      c.fillStyle = '#5a3b21';
+      c.fillText(ch,x+3,85);
+      c.fillStyle = '#aa712d';
+      c.fillText(ch,x,80);
+    }
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.92,.4),
+      new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false}));
+    sign.name = 'Fifth teaching building inscription';
+    sign.rotation.y = -angle;
+    sign.position.set(origin[0],deck+floor/2+.43,origin[1]);
+    sign.translateX(halfRun+landing/2);
+    sign.translateZ(front+.079);
+    return sign;
+  }
   if (id === 'shared-02') return axisInscriptions();
   if (id === 'shared-01') return westCampusSigns();
   if (id === 'photo-yeyaozhen-south') {

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "triangles": 494007,
-  "bytes": 17784252,
-  "sha256": "65fbb4cdc67e002d028354baeaded78b1a6419505b780a54d4514ef5e4d4c15f",
+  "triangles": 493155,
+  "bytes": 17753580,
+  "sha256": "5abc712c5f4d3e1015e2355ccb5c5668d9f33d8caf79d8121b121e351908d0c0",
   "sourceRevisions": [
     [
       "shared-00",
@@ -830,7 +830,7 @@
     ],
     [
       "shared-south-academic",
-      "5e699a3de8cb"
+      "a126431ea2d9"
     ],
     [
       "shared-south-sports",

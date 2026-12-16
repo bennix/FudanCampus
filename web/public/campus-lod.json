@@ -10369,7 +10369,7 @@
     },
     {
       "id": "shared-south-academic",
-      "sourceRevision": "9f0c80c86748",
+      "sourceRevision": "9e34e6835e38",
       "name": "邯郸路南侧教学区",
       "labelPosition": null,
       "position": [
@@ -10385,7 +10385,7 @@
       "bounds": {
         "min": [
           -241.33018493652344,
-          -0.2478387951850891,
+          -0.1204683439327523,
           35.83922349212261
         ],
         "max": [
@@ -10399,21 +10399,21 @@
       "tiers": [
         {
           "url": "models/handan/academic-far.glb",
-          "revision": "5e699a3de8cb",
-          "bytes": 127840,
-          "triangles": 8096
+          "revision": "a126431ea2d9",
+          "bytes": 125184,
+          "triangles": 7460
         },
         {
           "url": "models/handan/academic-medium.glb",
-          "revision": "fdae610f0e5a",
-          "bytes": 312496,
-          "triangles": 22980
+          "revision": "b67335feac82",
+          "bytes": 309656,
+          "triangles": 22332
         },
         {
           "url": "models/handan/academic-near.glb",
-          "revision": "9f0c80c86748",
-          "bytes": 951372,
-          "triangles": 76224
+          "revision": "9e34e6835e38",
+          "bytes": 948260,
+          "triangles": 75576
         }
       ]
     },

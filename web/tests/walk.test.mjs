@@ -227,6 +227,12 @@ test('walking labels respect intervening walls without hiding the museum itself'
  assert.equal(labelBehindFacade(viewer,new THREE.Vector3(-371,80,-121),interiors),false);
 });
 
+test('the courtyard path connects the Teaching 5 staircase and both Teaching 6 approaches',()=>{
+ const {world,route}=campusRoutes();
+ for(const point of [[-49,116],[-49,151]])assert(world.blocked(...point));
+ route([-34,130],[-45.5,128],[-49,125],[-52,126],[-49,132],[-49,143]);
+});
+
 test('north canteen, warehouse and both student centre wings have separate clickable and walkable approaches',()=>{
  const {world,read,route}=campusRoutes();
  const plan=read('campus-plan');

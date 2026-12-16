@@ -23,7 +23,7 @@ export function viewAssets(key:string):string[]{
  }
  if(stem==='yeyaozhen')return ['photo-yeyaozhen-structure','photo-yeyaozhen-south'];
  if(['teaching3','xiyuan'].includes(stem))return ['photo-'+stem+'-structure','photo-'+stem+'-surface'];
- if(['wenke','bookstore','teaching5','teaching6','arts-library','south'].includes(key))return ['shared-south-academic'];
+ if(stem==='teaching5'||stem==='teaching6'||['wenke','bookstore','arts-library','south'].includes(key))return ['shared-south-academic'];
  if(['zhengda','south-pool','south-campus'].includes(key))return ['shared-south-sports'];
  if(key==='south-dining')return ['shared-south-residences'];
  if(key==='dormitories')return ['shared-03','shared-03-north2','shared-03-north3'];

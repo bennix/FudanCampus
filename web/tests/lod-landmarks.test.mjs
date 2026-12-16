@@ -5,6 +5,7 @@ import {Box3,Vector3,Raycaster} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {prepareLandmarkGeometry} from '../lib/landmark-geometry.ts';
+import {fifthStairs} from '../lib/fifth-stairs.mjs';
 
 globalThis.self=globalThis;
 globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
@@ -21,6 +22,49 @@ async function* models(id){
   yield scene;
  }
 }
+
+test('all six flights and turns at Teaching 5 have coping and an open route to each gallery',async()=>{
+ const {origin:[ox,oz],angle,halfRun:r,landing,front,rear,inner,outer,floor,deck,rail}=fifthStairs;
+ const c=Math.cos(angle),s=Math.sin(angle);
+ for await(const scene of models('shared-south-academic')){
+  function check(x,z,y,guard=true){
+   // Start below the next landing so an intact upper floor cannot hide a gap.
+   const start=new Vector3(ox+c*x-s*z,y+1.6,oz+s*x+c*z);
+   const hit=new Raycaster(start,new Vector3(0,-1,0)).intersectObject(scene)[0];
+   const expected=y+(guard?rail+.044:0);
+   assert(hit&&Math.abs(hit.point.y-expected)<.025,
+    JSON.stringify({x,z,expected,actual:hit?.point.y,part:hit?.object.name}));
+   if(guard)assert.equal(hit.object.name,'fifth_coping');
+  }
+  for(let i=0;i<6;i++){
+   const dir=i%2?-1:1,low=deck+i*floor/2,high=low+floor/2;
+   const sides=dir>0?[outer,front]:[rear,inner];
+   for(const t of [.04,.5,.96])for(const z of sides)check(dir*r*(2*t-1),z,low+t*floor/2);
+   const mid=dir*(r+landing/2);
+   check(mid,front,high);
+   check(dir*(r+landing),(rear+front)/2,high);
+   check(dir*r,(inner+outer)/2,high);
+   if(dir>0)check(mid,rear,high);
+   else check(mid,1.48,high,false);
+   if(i===5)check(-r,(outer+front)/2,high);
+  }
+ }
+});
+
+test('Teaching 6 has flush north wings, a recessed gallery and an unobstructed roof',async()=>{
+ for await(const scene of models('shared-south-academic')){
+  function top(x,z){
+   const hit=new Raycaster(new Vector3(x,22,z),new Vector3(0,-1,0)).intersectObject(scene)[0];
+   return hit?.point.y??0;
+  }
+  for(const [x,z] of [[-29,134.3],[-70,133.1]]){
+   assert(top(x,z)<1,'unexpected gallery outside the end wall');
+   assert(Math.abs(top(x,z+2)-15.75)<.025,'wing must still have five floors');
+  }
+  assert(Math.abs(top(-57.8,157.4)-15.75)<.025);
+  assert(Math.abs(top(-53,145.9)-12.735)<.025);
+ }
+});
 
 test('both blue roofs rise 5.7 m above the new sill, with no old masts underneath',async()=>{
  for await(const scene of models('buildings-27')){
