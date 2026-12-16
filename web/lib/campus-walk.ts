@@ -10,6 +10,26 @@ export function blockedInterior(x:number,z:number,polygons:Interior[],radius=.30
   for(const ring of p.rings)for(let i=1;i<ring.length;i++){const a=ring[i-1],b=ring[i],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<radius)return true;}
  }return false;
 }
+// Walking labels near eye level can project straight through the building
+// in front of us. Ignore the destination's own footprint and high sightlines.
+export function labelBehindFacade(eye:THREE.Vector3,point:THREE.Vector3,interiors:Interior[]){
+ const dx=point.x-eye.x,dz=point.z-eye.z;
+ const end=point.y>eye.y+4?4/(point.y-eye.y):1;
+ const x=eye.x+dx*end,z=eye.z+dz*end;
+ for(const {bounds:[x0,z0,x1,z1],rings} of interiors){
+  if(Math.min(eye.x,x)>x1||Math.max(eye.x,x)<x0||Math.min(eye.z,z)>z1||Math.max(eye.z,z)<z0)continue;
+  if(inRing(point.x,point.z,rings[0])&&!rings.slice(1).some(r=>inRing(point.x,point.z,r)))continue;
+  for(const ring of rings)for(let i=1;i<ring.length;i++){
+   const [ax,az]=ring[i-1],[bx,bz]=ring[i];
+   const vx=bx-ax,vz=bz-az,det=dx*vz-dz*vx;
+   if(Math.abs(det)<1e-8)continue;
+   const t=((ax-eye.x)*vz-(az-eye.z)*vx)/det;
+   const u=((ax-eye.x)*dz-(az-eye.z)*dx)/det;
+   if(t>0&&t<end&&u>=0&&u<=1)return true;
+  }
+ }
+ return false;
+}
 /** Fixed collision chunks: visual LOD swaps cannot remove a wall under the walker. */
 export class WalkWorld{
  private data:Float32Array;private cells=new Map<string,number[]>();private cache=new Map<string,Octree>();private global:Octree;

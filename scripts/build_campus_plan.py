@@ -180,7 +180,7 @@ plan['roads'] += polygons(approach)
 plan['roads'] += [[list(geo.box(-449,-5,505,13).exterior.coords)]]
 plan['green'] = [[r,*holes] for kind,r,*holes in south['ground'] if kind in ['court','field']]
 plan['green'] += polygons(lawn.simplify(.45)) + polygons(verge)
-for bounds in [(-319,-160,-285,-97),(-278,-127,-227,-96),(65,-203,189,-126),(-8,-51,49,-12)]:
+for bounds in [(-319,-160,-285,-97),(-304,-93.6,-276,-73),(-278,-127,-227,-96),(65,-203,189,-126),(-8,-51,49,-12)]:
     plan['green'].append(rings(geo.box(*bounds)))
 # The water narrows at the footbridge. Use the same contours in WebGL and SVG.
 pond = geo.Polygon([(-218,-35),(-215,-36.8),(-210,-36),(-208,-33),(-211,-30),
@@ -197,14 +197,42 @@ lanes = [
     (1.7,[(-224,-33),(-220,-38.5),(-214,-39),(-207,-38),(-201,-35),(-201,-25)])]
 walks = union_all([geo.LineString(line).buffer(w/2,quad_segs=3) for w,line in lanes])
 access = union_all([geo.box(-264,-51,-254,-6),geo.LineString([(-259,-30),(-254,-29),(-249,-31)]).buffer(2)])
-museum = union_all([geo.box(-343.5,-149,-338,-75),geo.box(-344,-120,-337,-108),
+# An asphalt lane serves the new museum. The old museum faces the lawn
+# across a transverse path, with no paved north-south cut through the grass.
+court = union_all([geo.box(-342.2,-137,-337.12,-78),geo.box(-344,-119.81,-337.12,-108.19)])
+museum = union_all([geo.box(-343.5,-149,-338,-75),
                     geo.box(-341,-74,-303,-70),geo.box(-342,-80,-337,-72),
-                    geo.box(-303,-73,-280,-68),geo.box(-292,-93,-287,-70)])
+                    geo.box(-303,-73,-277,-68.32)]).difference(court)
+alumni_lawn = geo.box(-304,-93.6,-276,-73)
 plan['garden'] = dict(pond=rings(pond)[0],grass=rings(garden.difference(pond)),
-                      walks=polygons(walks),access=polygons(access),museum=polygons(museum))
+                      walks=polygons(walks),access=polygons(access),museum=polygons(museum),
+                      court=polygons(court),alumniLawn=polygons(alumni_lawn))
 plan['green'] += [rings(garden)]
 plan['water'] = [rings(pond)]
-plan['roads'] += polygons(walks) + polygons(access) + polygons(museum) + [rings(geo.box(-218,-30,-210,-28))]
+# In the original plan the smaller pool is northwest of the larger one.
+# Cut the low basin against the high rim so the water surfaces never overlap.
+moon = geo.Point(-42.08,-242.7).buffer(2.81,quad_segs=16)
+sun = geo.Point(-38.78,-240.18).buffer(3.64,quad_segs=20)
+basins = [moon.difference(sun),sun]
+waters = [moon.buffer(-.34).difference(sun),sun.buffer(-.4)]
+court = moon.union(sun).buffer(1.48,quad_segs=6)
+approach = geo.box(-41.75,-238,-38.25,-217)
+lane = union_all([geo.box(-50.8,-251,-48.2,-216),geo.box(-31.8,-251,-29.2,-216),
+                  geo.box(-78,-251,-1,-247.6),geo.box(-78,-218,-1,-215),
+                  geo.box(-49,-243.6,-31,-241.1),court,approach])
+lawn = geo.box(-78,-251,-1,-215).difference(lane)
+plan['sundial'] = dict(centre=[-40,-235.9],lawn=polygons(lawn),paths=polygons(lane.difference(moon.union(sun))),
+                       basins=[rings(p)[0] for p in basins],water=[rings(p)[0] for p in waters])
+plan['green'] += polygons(lawn)
+plan['roads'] += plan['sundial']['paths']
+# East-gate lawn between the Guanghua podium and the front of Danyuan.
+dining = union_all([geo.box(206,-268,251,-260.8),geo.box(202,-261,256,-255.6),
+                    geo.box(202,-256,205.8,-196),geo.box(205,-199.2,256,-196)])
+plan['dining'] = dict(paths=polygons(dining),lawn=polygons(geo.box(205.8,-255.6,251,-199.2)))
+plan['roads'] += plan['dining']['paths']
+plan['green'] += plan['dining']['lawn']
+
+plan['roads'] += polygons(walks) + polygons(access) + polygons(museum.union(court)) + [rings(geo.box(-218,-30,-210,-28))]
 plan['buildings'].append(rings(geo.box(-264.7,-42.55,-253.7,-40.65)))
 plan['buildingIds'].append('41')
 (pub/'campus-plan.json').write_text(json.dumps(plan,ensure_ascii=False,separators=(',',':'))+'\n')

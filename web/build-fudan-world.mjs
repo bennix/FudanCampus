@@ -1,3 +1,4 @@
+import {danyuan,scienceCourt} from './build-main-axis.mjs';
 import {libraryFront} from './build-library-front.mjs';
 // Procedural exterior models on the south-map.json ODbL footprints. X east, Z south.
 import {historicDistrict} from './build-historic.mjs';
@@ -12,7 +13,7 @@ import {Color,ShapeUtils,Vector2,Vector3} from 'three';
 
 const pub=new URL('./public/',import.meta.url);
 const read=file=>JSON.parse(fs.readFileSync(new URL(file,pub)));
-const north=read('north-map.json');
+const north=read('north-map.json'),plan=read('campus-plan.json');
 const map=read('south-map.json'),lod=read('campus-lod.json'),manifest=read('campus-manifest.json'),labels=read('buildings.json');
 await MeshoptEncoder.ready;
 const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder});
@@ -536,18 +537,18 @@ function hipRoof(ring,h){
  return top;
 }
 const storeys={
-  '5E':4,'6M':2,11:4,15:5,18:5,19:6,21:5,22:5,24:5,30:3,31:3,32:3,44:4,45:5,
+  '6M':2,11:4,15:5,18:5,21:5,22:5,24:5,30:3,31:3,32:3,44:4,45:5,
   47:2,48:4,50:2,63:1,64:1,66:1,70:3,72:3,77:4,78:3,81:3,84:4,89:2
 };
 function district({id,ring,floors,hip}){
  const historic=hip&&!id.startsWith('87'),house=id.startsWith('87')||['70','71','72','73','77','78','79','81','83','88'].includes(id);
  const pitched=hip||['50','52','70','71','72','77','78','81'].includes(id);
  const red=['21','22','45','59','61','63','64','66','74','91','93','95'].includes(id);
- const fins=['19','23','44','5E','85','91','92','95'].includes(id);
+ const fins=['23','44','85','91','92','95'].includes(id);
  const bands=['22','24','45','61','74','85','85W','89','91','92','93','94','96'].includes(id);
  const wall=historic?0xb4aea1:red?0x944f3e:house?0xc2b4a0:bands?0xb1b2ad:fins?0xd8d3be:0xd3c6ac;
  const frameColor=historic?0x734333:house?0xe1d6bd:red?0xcac3b6:0x9fa8a6;
- const count=storeys[id]??floors,floor=historic?3.55:house?3.08:id==='5E'?4.16:count===1?3.95:3.44;
+ const count=storeys[id]??floors,floor=historic?3.55:house?3.08:count===1?3.95:3.44;
  const height=count*floor;
  shell(id,ring,-.08,height,wall);
  const sides=edges(ring).sort((a,b)=>b.w*(1+.62*b.south)-a.w*(1+.62*a.south));
@@ -646,7 +647,7 @@ labels.buildings=labels.buildings.filter(b=>!['34','35','H01'].includes(b.id));
 labels.buildings.push({id:'H01',name:'新校史馆',source:'fudan-yuan',category:'building'});
 Object.assign(labelFor('49'),{position:[-216.8,5.2,-29],category:'landmark',asset:'shared-01'});
 const rename={
- '5E':'本部食堂（旦苑餐厅）',13:'抹云楼',30:'景莱堂（蔡冠深人文馆，300号）',
+ '5E':'旦苑餐厅（本部食堂）',13:'抹云楼',30:'景莱堂（蔡冠深人文馆，300号）',
  33:'复旦科教供应服务中心（900号）',37:'运动场',39:'老校史馆（奕住堂·今校友馆）',48:'日本研究中心',49:'燕园',59:'立人生物楼',
  74:'学生活动中心',89:'艺教中心',92:'新闻学院',94:'新闻学院综合楼',95:'屠海鸣图书馆'
 };
@@ -657,12 +658,13 @@ labelFor('57').position=[-40,4,-151];
 labelFor('57').mapPixel=[1150,811.25];
 for(const [id,name,x,z] of [
  ['4','北区学生公寓',-406,-507],['26','停车场',177,-285],['27G','光华楼前草坪',126.4,-149.6],
- ['41','老校门',-259.2,-41.6],['67','宣传栏',-13.6,-35.2],['67B','宣传栏（篮球场西侧）',202,-100],
+ ['SD','日晷',...plan.sundial.centre],['41','老校门',-259.2,-41.6],['67','宣传栏',-13.6,-35.2],['67B','宣传栏（篮球场西侧）',202,-100],
  ['80','篮球场',216,-100],['87','燕园宾馆',324,-221],
  ['RW','日月西路',-56,-101],['RE','日月东路',-20,-101],['GA','光华大道',36,-120],
 ]){
  labels.buildings.push({id,name,position:[x,4,z],source:'map-index',category:'landmark'});
 }
+Object.assign(labelFor('SD'),{asset:'shared-02'});
 Object.assign(labelFor('41'),{position:[-259.2,7.3,-41.6],asset:'shared-01'});
 for(const a of lod.assets.filter(a=>a.id.startsWith('buildings-'))){
  const id=a.id.slice(10);
@@ -689,11 +691,14 @@ for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
    // One detailed tier for this small building. Use the same local origin at every distance.
    gym(north.gym.ring.map(([x,z])=>[x-asset.position[0],z-asset.position[2]]));
   }
-  const historic=id==='shared-01'?historicDistrict({garden:read('campus-plan.json').garden,tier,box,frame,face,slab,shell,edges,pane,sash,beam,tuft,tree,planeTree,hedge,lamp,v}):{};
+  const kit={tier,box,frame,face,slab,shell,edges,pane,sash,beam,tuft,tree,planeTree,hedge,lamp,v};
+  const historic=id==='shared-01'?historicDistrict({...kit,garden:plan.garden}):{};
   for(const b of group){
-   const h=historic[b.id]?.(b)??district(b);
-   if(b.id==='19'||b.id==='59'||b.id==='95'){
-    const [x,z]=b.id==='19'?[-39,-255]:b.id==='59'?[19,-148]:[430,-69];
+   const h=b.id==='5E'?danyuan(kit,b,plan.dining):
+    b.id==='19'?scienceCourt(kit,b,plan.sundial):
+    historic[b.id]?.(b)??district(b);
+   if(b.id==='59'||b.id==='95'){
+    const [x,z]=b.id==='59'?[19,-148]:[430,-69];
     const half=b.id==='95'?10:17;
     for(const side of [-1,1]){
      hedge(x+side*half-4,z,8,.77,true);
@@ -719,7 +724,7 @@ for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
  const original=await io.read(new URL(model.url,pub).pathname);
  tier=2;doc=new Document();scene=doc.createScene('理科图书馆');buffer=doc.createBuffer();batches=new Map();
  const asset=lod.assets.find(a=>a.id==='buildings-56');
- libraryFront(original,{box,face,frame,tuft},read('campus-plan.json').libraryEntry,asset.position);
+ libraryFront(original,{box,face,frame,tuft},plan.libraryEntry,asset.position);
  const entry=await writeTier('science-library');
  asset.tiers=Array(3).fill(entry);
  asset.bounds=getBounds(scene);
@@ -747,7 +752,6 @@ for(const [key,name] of Object.entries(names)){
    }
   }
   if(key==='avenues'){
-   const plan=read('campus-plan.json');
    const palette={statueWalk:[0xbeb8aa,plazaY],gateLine:[0xd6ae61,.412],plaza:[0xb3a693,.478],verge:[0x728e4f,.505],libraryWalk:[0xb8b4a6,.502],libraryRoad:[0x64696d,.485],
     libraryMark:[0xe7debf,.512],lawn:[0x7f9d58,.284],shoulder:[0xa19780,.116],walkway:[0xc7bfab,.391],curb:[0xe2dfd2,.415],asphalt:[0x50575a,.36],dash:[0xe7debf,.38]};
    for(const [surface,ring,...holes] of plan.surface){

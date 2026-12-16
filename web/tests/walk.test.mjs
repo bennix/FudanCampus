@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import * as THREE from 'three';import {WalkWorld,Walker,blockedInterior} from '../lib/campus-walk.ts';
+import * as THREE from 'three';import {WalkWorld,Walker,blockedInterior,labelBehindFacade} from '../lib/campus-walk.ts';
 import fs from 'node:fs';
 function box(x,y,z,w,h,d){const g=new THREE.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);return [...g.attributes.position.array];}
 const floor=box(0,-.1,0,100,.2,100);
@@ -187,4 +187,42 @@ test('the new gate axis, both plaza entrances and Yan Garden bridge are walkable
  assert(!plan.buildingIds.includes('49'));
  assert.deepEqual(plan.water,[[plan.garden.pond]]);
  for(const id of ['39','41','48','H01'])assert(plan.buildingIds.includes(id));
+});
+
+test('the museum steps meet their respective doorways and return paths',()=>{
+ const {route,world}=campusRoutes();
+ for(const [start,door,inside,height] of [
+  [[-337.5,-114],[-343,-114],[-345,-114],.472],
+  [[-289.6,-82],[-289.6,-66.9],[-289.6,-63],.522],
+ ]){
+  const {eye}=route(start,door);
+  assert(Math.abs(eye.y-1.68-height)<.05,JSON.stringify(eye));
+  route(door,start);
+  assert(world.blocked(...inside));
+ }
+});
+
+test('the sundial and Danyuan map entries have clear walkable approaches',()=>{
+ const {route,world,read}=campusRoutes();
+ const plan=read('campus-plan'),places=read('buildings').buildings;
+ const dial=places.find(b=>b.id==='SD'),hall=places.find(b=>b.id==='5E');
+ assert.deepEqual([dial.position[0],dial.position[2]],plan.sundial.centre);
+ assert.equal(plan.sundial.water.length,2);
+ assert.equal(hall.name,'旦苑餐厅（本部食堂）');
+ assert(plan.buildingIds.includes(hall.id));
+ route([-40,-230],[-40,-234.76]);
+ route([-39.13,-232.8],[-39.6,-234.68]);
+ route([-41.25,-233.5],[-43.7,-235.6],[-47,-237],[-47,-247],[-39.2,-248],[-39.2,-258]);
+ route([230.4,-246],[230.4,-257.9],[230.4,-264.99]);
+ assert(world.blocked(230.4,-272));
+});
+
+test('walking labels respect intervening walls without hiding the museum itself',()=>{
+ const interiors=JSON.parse(fs.readFileSync(new URL('../public/walk-interiors.json',import.meta.url)));
+ const viewer=new THREE.Vector3(-337.5,1.8,-114);
+ const labels=JSON.parse(fs.readFileSync(new URL('../public/buildings.json',import.meta.url))).buildings;
+ const hidden=id=>labelBehindFacade(viewer,new THREE.Vector3(...labels.find(b=>b.id===id).position),interiors);
+ assert.equal(hidden('H01'),false);
+ assert.equal(hidden('36'),true);
+ assert.equal(labelBehindFacade(viewer,new THREE.Vector3(-371,80,-121),interiors),false);
 });

@@ -27,6 +27,8 @@ export function viewAssets(key:string):string[]{
  if(key==='south-dining')return ['shared-south-residences'];
  if(key==='dormitories')return ['shared-03','shared-03-north2','shared-03-north3'];
  if(['yanyuan','oldgate','japan','history','yizhu'].includes(stem))return ['shared-01'];
+ if(key==='danyuan-area')return ['shared-02','buildings-27'];
+ if(stem==='sundial'||stem==='danyuan'||key==='science-hall')return ['shared-02'];
  if(stem==='cherry'||stem==='heart')return ['shared-guanghua-landscape','guanghua-cherry'];
  if(stem==='claimed')return ['buildings-46','buildings-51','shared-claimed-46-51-landscape'];
  if(key==='riyue'||key==='avenue')return ['shared-south-avenues'];

@@ -1,3 +1,4 @@
+import {axisInscriptions} from './axis-details';
 import * as THREE from 'three';
 
 // One transparent atlas for the inscriptions in the historic block.
@@ -15,22 +16,15 @@ function westCampusSigns(){
    c.fillText(ch,x+(vertical?0:offset),y+(vertical?offset:0));
   });
  };
- print('复旦大学',103,288,80,131);
+ // Read from the right on the original old-gate tablet.
+ c.fillStyle='#bba377';
+ print('學大旦復',107,288,80,132);
+ c.fillStyle='#e2bb75';
  print('日本研究中心',52,283,224,76);
- print('奕住堂',62,277,344,107);
- print('复旦大学校史馆',59,959,256,70,true);
- c.strokeStyle='#b5834e';c.fillStyle='#be9258';c.lineWidth=4;
- for(const r of [148,136,92]){
-  c.beginPath();c.arc(737,326,r,0,2*Math.PI);c.stroke();
- }
- print('復旦',53,737,301,59);print('大學',51,737,357,59);
- print('1905',32,737,440,23);
- c.font='bold 28px serif';
- const name='FUDAN UNIVERSITY';
- for(let i=0;i<name.length;i++){
-  c.save();c.translate(737,326);c.rotate((i-7.5)*.21);
-  c.fillText(name[i],0,-114);c.restore();
- }
+ c.fillStyle='#56381c';
+ print('復旦大學校史館',61,964,261,70,true);
+ c.fillStyle='#ffda83';
+ print('復旦大學校史館',61,959,256,70,true);
  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
  const pos:number[]=[],uv:number[]=[];
  function sign(x:number,y:number,z:number,angle:number,w:number,h:number,u:number,v:number,a:number,b:number){
@@ -41,12 +35,10 @@ function westCampusSigns(){
  }
  for(const dir of [-1,1]){
   const angle=dir>0?0:Math.PI;
-  sign(-259.2,4.37,-41.6+dir*.485,angle,2.82,.72,0,0,576,157);
-  sign(-259.2,1.91,-41.6+dir*.23,angle,1.04,1.04,582,171,310,310);
+  sign(-259.2,4.33,-41.6+dir*.624,angle,2.88,.77,0,0,576,157);
  }
  sign(-227.97,3.63,-39.915,0,3,.36,0,182,566,83);
- sign(-289.6,3.09,-66.125,Math.PI,2.38,.42,0,301,553,86);
- sign(-343.145,8.05,-107.08,Math.PI/2,1.04,6.31,918,4,82,504);
+ sign(-342.18,8.41,-107.05,Math.PI/2,.858,5.38,918,4,82,504);
  const geom=new THREE.BufferGeometry();
  geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  geom.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
@@ -57,6 +49,7 @@ function westCampusSigns(){
 
 // Dimensions in metres, relative to the centre used by chemistry_geometry.py.
 export function buildingDetails(id: string) {
+  if (id === 'shared-02') return axisInscriptions();
   if (id === 'shared-01') return westCampusSigns();
   if (id === 'buildings-3') {
     // The front frame runs along the long southeast wall in the local gym coordinates.

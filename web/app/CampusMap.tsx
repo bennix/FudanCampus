@@ -9,16 +9,16 @@ export function mapNumber(id:string){
  if(['27G','GA','RW','RE','80B','85W'].includes(id))return '';
  return id.match(/^([0-9]+)[A-Z]?$/)?.[1]??'';
 }
-type Plan=Record<'land'|'roads'|'water'|'buildings'|'green',Point[][][]>&{context:Point[][];buildingIds:(string|null)[];libraryEntry?:{landing:Point[];stairs:Point[][];ramps:Point[][]}};
+type Plan=Record<'land'|'roads'|'water'|'buildings'|'green',Point[][][]>&{context:Point[][];buildingIds:(string|null)[];sundial?:{water:Point[][]};libraryEntry?:{landing:Point[];stairs:Point[][];ramps:Point[][]}};
 const categories={
- 地标:(p:Place)=>['27','27G','57','29','43','49','54','65','17','59','S07','3','55','56','41','58','39','48','H01'].includes(p.id),
+ 地标:(p:Place)=>['27','27G','57','29','43','49','54','65','17','59','S07','3','55','56','41','58','39','48','H01','5E','SD','19','20'].includes(p.id),
  全部:()=>true,
  本部:(p:Place)=>p.x<=280&&p.z>=-340&&p.z<=15,
  教学楼:(p:Place)=>/教学楼|图书馆|物理楼|化学楼|文科楼|科学楼|生物楼|学院|实验室|研究所|研究中心|材料|物理所|抹云楼/.test(p.name),
  宿舍:(p:Place)=>/宿舍|公寓|(?:南区(?:一期)?|北区)\d+号楼/.test(p.name),
  南区:(p:Place)=>p.z>15,
  北区:(p:Place)=>p.z< -340,
- 园景:(p:Place)=>/园|国旗坪|草坪/.test(p.name),
+ 园景:(p:Place)=>/园|国旗坪|草坪|日晷/.test(p.name),
  街景:(p:Place)=>/门|书局|礼品|邮局|食堂|银行|大道|日月|停车场|宣传栏/.test(p.name),
  东区:(p:Place)=>p.x>280,
  文体:(p:Place)=>/体育|球场|游泳|活动|艺术|相辉堂|校史馆|博物|书局/.test(p.name)
@@ -37,7 +37,7 @@ export function markVisit(ids:Set<string>,id:string){
 
 export default function CampusMap({location:here,go,close}:{location:Location;go:(x:number,z:number,id?:string,view?:string)=>void;close:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null),svg=useRef<SVGSVGElement>(null);
- const [layers,setLayers]=useState<{context:string;land:string;green:string;water:string;roads:string;entry:string;stairs:string;roofs:{d:string;id?:string}[]}>();
+ const [layers,setLayers]=useState<{context:string;land:string;green:string;water:string;basins:string;roads:string;entry:string;stairs:string;roofs:{d:string;id?:string}[]}>();
  const [category,setCategory]=useState<keyof typeof categories>('地标');
  const [view,setView]=useState(overview);
  const [visited]=useState(visitedPlaces);
@@ -57,6 +57,7 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
   fetch('./campus-plan.json',{signal:ctrl.signal}).then(r=>r.json() as Promise<Plan>).then((data:Plan)=>{
    const entry=data.libraryEntry;
    setLayers({
+    basins:path((data.sundial?.water??[]).map(r=>[r])),
     entry:entry?path([[entry.landing],...entry.ramps.map(r=>[r]),[[...entry.stairs.map(r=>r[0]),...entry.stairs.map(r=>r[1]).reverse()]]]):'',
     stairs:entry?.stairs.map(r=>'M'+r.join('L')).join('')??'',
     context:data.context.map(r=>'M'+r.join('L')).join(''),land:path(data.land),green:path(data.green),water:path(data.water??[]),roads:path(data.roads),roofs:data.buildings.map((poly,i)=>({d:path([poly]),id:data.buildingIds?.[i]??undefined}))});
@@ -111,7 +112,9 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
  names.push({x:here.x,z:here.z,width:r*2.5,height:r*3});
  const textOffset=(p:Place)=>{
   const width=Array.from(p.name).reduce((n,ch)=>n+(ch.charCodeAt(0)>255?1:.62),0)*font;
-  for(const dz of [-r-font*.82,r+font*.82]){
+  // Leave room for the location arrow when it sits on top of a landmark.
+  const gap=Math.hypot(p.x-here.x,p.z-here.z)<r*2 ? 2*r+font : r+font*.82;
+  for(const dz of [-gap,gap]){
    const z=p.z+dz;
    if(names.some(b=>Math.abs(p.x-b.x)<(width+b.width)/2+font*.55&&Math.abs(z-b.z)<(font+b.height)/2+font*.24))continue;
    names.push({x:p.x,z,width,height:font});
@@ -150,6 +153,7 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
       <path d={layers.green} fill="#accc92"/>
       <path d={layers.water} fill="#74aeaa" data-place="49"/>
       <path d={layers.roads} fill="#d6c8b7"/>
+      <path d={layers.basins} data-place="SD" fill="#74aeaa" stroke="#9b9484" strokeWidth=".32" style={{cursor:'pointer'}}><title>日晷与双池</title></path>
       {layers.entry&&<g data-place="56" data-view="library-entry" stroke="#847d70" style={{cursor:'pointer'}}>
        <title>理科图书馆 · 台阶与坡道</title>
        <path d={layers.entry} fill="#f6efdd" strokeWidth=".24"/>

@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {loadVertices} from '../lib/walk-transfer.mjs';
-import {WalkWorld,Walker,type Interior} from '../lib/campus-walk';
+import {WalkWorld,Walker,labelBehindFacade,type Interior} from '../lib/campus-walk';
 import {CampusLod,viewAssets,type LodProgress,type LodManifest} from '../lib/campus-lod';
 import {buildingDetails, daylightSky, detailSurface} from '../lib/campus-details';
 import {CampusXRController, VR_LANDMARKS, type XRTelemetry} from '../lib/campus-xr';
@@ -26,14 +26,15 @@ type PerfSnapshot={
  mode:string;view:string;
 };
 const destinations:Record<string,string>={
- '56':'library','39':'yizhu','41':'oldgate','48':'japan','49':'yanyuan','H01':'history','58':'statue',
+ '5E':'danyuan','SD':'sundial','56':'library','39':'yizhu','41':'oldgate','48':'japan','49':'yanyuan','H01':'history','58':'statue',
  '29':'xianghui-front','65':'gate','27G':'guanghua-lawn','S06':'south-pool','S07':'zhengda',
  'S02':'wenke','S15':'south-dining','S27':'arts-library','42':'hanbing','46':'teaching','51':'office',
  '4':'dormitories','RW':'riyue','GA':'avenue',
 };
 const approaches:Record<string,[number,number]>={
+ danyuan:[230.4,-246],'danyuan-area':[230.4,-246],'danyuan-door':[230.4,-257.9],sundial:[-39.13,-232.8],'sundial-dial':[-41.25,-233.5],'sundial-pools':[-40,-230],
  library:[-88.5,-77.8],'library-entry':[-88.5,-80.8],
- gate:[-40,26],'yanyuan-bell':[-204.9,-27],history:[-338,-114],yizhu:[-289.6,-82],oldgate:[-259.2,-26],japan:[-229,-33],yanyuan:[-220,-21],
+ gate:[-40,26],'yanyuan-bell':[-204.9,-27],history:[-337.5,-114],'history-door':[-337.5,-114],'yizhu-door':[-289.6,-73],yizhu:[-289.6,-82],oldgate:[-259.2,-26],'oldgate-tablet':[-259.2,-36.65],'oldgate-seal':[-259.2,-39],japan:[-229,-33],yanyuan:[-220,-21],
  gym:[-443,-494],liren:[19,-135],'science-hall':[-39,-246],'tu-library':[430,-59],
  south:[-40,52],wenke:[-42,100],teaching5:[-34,130],teaching6:[-52,126],bookstore:[6,116],'arts-library':[36,105],
  'south-campus':[-219,325],zhengda:[-195,326],'south-pool':[-284,330],'south-dining':[-430,320],
@@ -69,14 +70,21 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'燕园小桥',key:'yanyuan-bridge',p:[-218,2.35,-20.3],t:[-214,1.32,-30],fov:48},
  {name:'燕园世纪钟亭',key:'yanyuan-bell',p:[-209.1,3.34,-24.47],t:[-204.9,3.36,-33.65],fov:52},
  {name:'老校门',key:'oldgate',p:[-259.2,2,-21.6],t:[-259.2,3.35,-41.6],fov:35},
+ {name:'老校门匾额',key:'oldgate-tablet',p:[-259.2,3.56,-36.65],t:[-259.2,4.43,-41.1],fov:39},
+ {name:'老校门校徽',key:'oldgate-seal',p:[-259.2,1.92,-39.78],t:[-259.2,1.91,-41.47],fov:51},
  {name:'日本研究中心',key:'japan',p:[-237.5,4.8,-24],t:[-234.2,5,-43],fov:49},
- {name:'新校史馆',key:'history',p:[-336.7,6.1,-98.2],t:[-343.5,6.6,-111.5],fov:61},
- {name:'老校史馆（奕住堂）',key:'yizhu',p:[-289.6,4.2,-91.4],t:[-289.6,4.9,-67],fov:41},
+ {name:'新校史馆',key:'history',p:[-335.86,1.95,-99.55],t:[-343,5.7,-106.23],fov:65},
+ {name:'新馆门廊',key:'history-door',p:[-337.34,1.77,-109.5],t:[-343.6,4.34,-113.27],fov:84},
+ {name:'老校史馆（奕住堂）',key:'yizhu',p:[-289.6,1.95,-91.4],t:[-289.6,4.14,-67],fov:37},
+ {name:'奕住堂正门',key:'yizhu-door',p:[-289.6,1.66,-77],t:[-289.6,2.47,-66],fov:36},
  {name:'曦园',key:'xiyuan',p:[-3,27,0],t:[24,2,-33],fov:48},
  {name:'第四教学楼',key:'teaching4',p:[-186.4,18,-157],t:[-154.4,9,-204],fov:48},
  {name:'四教书本雕塑',key:'teaching4-books',p:[-135,7,-179],t:[-142.7,3.5,-193.2],fov:48},
  {name:'四教背面',key:'teaching4-rear',p:[-123,20,-251],t:[-154.4,10,-204],fov:48},
  {name:'立人生物楼',p:[-12,19,-108],t:[15,8,-159],fov:52,key:'liren'},
+ {name:'日晷',key:'sundial',p:[-38.57,2.67,-231.97],t:[-40,1.704,-235.9],fov:49},
+ {name:'晷面刻度',key:'sundial-dial',p:[-41.51,3.47,-232.9],t:[-40,2.445,-235.9],fov:26},
+ {name:'日晷与双池',key:'sundial-pools',p:[-33.7,9.2,-223.4],t:[-40,1.52,-241.7],fov:48},
  {name:'科学楼',p:[-65,23,-216],t:[-43,10,-266],fov:52,key:'science-hall'},
  {name:'屠海鸣图书馆',p:[445,14,-45],t:[430,6,-80],fov:48,key:'tu-library'},
  {name:'北区食堂',p:[-351.2,22,-438.4],t:[-351.2,7,-514.4],fov:45,key:'canteen'},
@@ -85,6 +93,9 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'毛主席像',p:[-35,3,-45],t:[-40,4.1,-66.4],fov:36,key:'statue'},
  {name:'光华楼',key:'guanghua',p:[131.2,12,-129],t:[131.2,46,-224.8],fov:68},
  {name:'光华楼塔顶',key:'guanghua-roof',p:[167.2,99,-156.8],t:[131.2,84,-224.8],fov:35},
+ {name:'旦苑餐厅',key:'danyuan',p:[210.8,2.22,-196.4],t:[217.6,6.28,-261],fov:37},
+ {name:'光华楼与旦苑',key:'danyuan-area',p:[281,85,-75],t:[178,39,-239],fov:48},
+ {name:'旦苑正门',key:'danyuan-door',p:[230.4,2.13,-241.4],t:[230.4,7.4,-266],fov:54},
  {name:'光华楼前草坪',key:'guanghua-lawn',p:[236,115,-47],t:[127,12,-177],fov:50},
  {name:'草坪俯视',key:'lawn-top',p:[126,205,-160],t:[126,0,-160.1],fov:48},
  {name:'理科图书馆',key:'library',p:[-88.5,4.1,-59.5],t:[-88.5,5.25,-89.5],fov:44},
@@ -206,6 +217,12 @@ export default function CampusScene(){
  };
  const updateLook=()=>{if(!walker)return;camera.position.copy(walker.eye());if(!mobile&&(sun.shadow.camera.right!==70||Math.hypot(camera.position.x-sun.target.position.x,camera.position.z-sun.target.position.z)>16))shadowArea(70,camera.position.x,camera.position.z);camera.rotation.set(pitch,yaw,0,'YXZ');needsRender=true;};
  const endWalk=()=>{walkViewKey='';shadowArea(800,0,-280);if(document.pointerLockElement===renderer.domElement)document.exitPointerLock();setStop(null);destination=undefined;walkRequested=false;walker=undefined;keys.clear();drag=undefined;setWalking(false);setWalkLoading(false);setWalkMessage('');controls.enabled=true;camera.near=1;camera.fov=activeViewKey.startsWith('library')?libraryLens():43;camera.updateProjectionMatrix();camera.position.copy(previousPosition);controls.target.copy(previousTarget);needsRender=true;};
+ // The door, rather than the centre of a footprint or an aerial camera
+ // target, defines the direction from each of these sidewalk approaches.
+ const faceEntry=(key:string)=>{
+  if(key.startsWith('history')){yaw=Math.PI/2;pitch=.26;}
+  if(key.startsWith('danyuan')){yaw=0;pitch=.16;}
+ };
  const startWalk=async()=>{if(walkRequested)return;if(vrSim.isActive())await exitVR();walkRequested=true;setWalkLoading(true);setWalkMessage('正在准备室外碰撞，请稍候…');
   try{const world=await ensureWalkWorld();if(!world||!walkRequested||canceled)return;previousPosition.copy(camera.position);previousTarget.copy(controls.target);transition=undefined;
    const start=camera.position.y<7?camera.position.clone():controls.target.clone().add(camera.position.clone().sub(controls.target).setY(0).normalize().multiplyScalar(18));
@@ -213,6 +230,7 @@ export default function CampusScene(){
    if(entry)start.set(entry[0],0,entry[1]);
    else if(camera.position.y>100)start.set(-40,0,14);
    walker=new Walker(world,start);yaw=Math.atan2(walker.eye().x-controls.target.x,walker.eye().z-controls.target.z);pitch=activeViewKey==='gym'?.17:0;controls.enabled=false;controls.autoRotate=false;setRotate(false);camera.near=.08;camera.fov=65;camera.updateProjectionMatrix();renderer.domElement.focus();setWalking(true);setWalkMessage('室外自由行走 · 建筑内部不开放');
+   faceEntry(activeViewKey);
    if(activeViewKey.startsWith('library')){
     yaw=0;
     setStop('library');
@@ -275,7 +293,7 @@ export default function CampusScene(){
     walker=new Walker(walkWorld,new THREE.Vector3(entry?.[0]??pose?.[0]??x,0,entry?.[1]??pose?.[2]??z));
     if(label)yaw=Math.atan2(walker.eye().x-label.point.x,walker.eye().z-label.point.z);
     walkViewKey=views[index]?.key??'map-point';lastDetailCheck=-Infinity;
-    pitch=views[index]?.key==='gym'?.17:0;keys.clear();
+    pitch=views[index]?.key==='gym'?.17:0;faceEntry(walkViewKey);keys.clear();
     destination=label?.data.id==='56'?views.find(item=>item.key==='guanghua'):undefined;
     setStop(label?.data.id==='56'?'library':null);updateLook();
     setWalkMessage(label?.data.name??'已到达地图所选位置');
@@ -298,6 +316,10 @@ export default function CampusScene(){
  function forView(key:string){
   const view=views.find(v=>v.key===key);
   const direct=labels.find(({data})=>destinations[data.id]===key||data.name===view?.name);
+  if(key.startsWith('sundial-'))return forView('sundial');
+  if(key==='danyuan-area')return forView('danyuan');
+  if(key.startsWith('oldgate-'))return forView('oldgate');
+  if(key.endsWith('-door'))return forView(key.slice(0,-5));
   if(['overview','map','claimed','claimed-top'].includes(key))return undefined;
   const building=viewAssets(key)[0]?.match(/^buildings-(.+)$/)?.[1];
   return direct?.data??labels.find(({data})=>data.id===building)?.data;
@@ -365,7 +387,7 @@ export default function CampusScene(){
     if(road||terrain){const adjust=(m:THREE.Material)=>{const c=m.clone();c.polygonOffset=true;c.polygonOffsetFactor=road?0:2;c.polygonOffsetUnits=road?-1:4;return c;};o.material=Array.isArray(o.material)?o.material.map(adjust):adjust(o.material);}
     if(o.name.replaceAll('_',' ')==='metal sphere sculpture'){const material=(o.material as THREE.MeshStandardMaterial).clone();material.envMap=metalEnvironment.texture.clone();material.envMapIntensity=1.1;o.material=material;}
     const flatClaimed=claimed&&/道路|绿地|草坪|石板路/.test(o.name);
-    o.castShadow=!mobile&&!flatClaimed&&!o.name.includes('Continuous');o.receiveShadow=!mobile;
+    o.castShadow=!mobile&&!flatClaimed&&!o.name.includes('Continuous')&&!o.name.endsWith('inscriptions');o.receiveShadow=!mobile;
     if(o.userData.photoStudy&&/^(ground|pond[ _]water|planted[ _]island[ _]lawn)$/.test(o.name)){o.castShadow=false;o.receiveShadow=false;}
    }
    if(/Canop|Trunk|Tree bark/i.test(o.name)||o.userData.campusVegetation===true)o.visible=showTrees;
@@ -426,9 +448,34 @@ export default function CampusScene(){
     transition.p.addScaledVector(delta.normalize(),Math.max(0,framing[activeViewKey]-transition.p.distanceTo(transition.t)));
     camera.fov=activeViewKey==='guanghua-roof'?60:83;camera.updateProjectionMatrix();
    }
+   else if(activeViewKey==='danyuan-area'){
+    transition.p.set(349,139,-107);transition.t.set(191,28,-241);
+    camera.fov=74;camera.updateProjectionMatrix();
+   }
+   else if(activeViewKey==='danyuan'||activeViewKey==='danyuan-door'){
+    transition.p.set(226,2.1,activeViewKey==='danyuan'?-207:-226);
+    transition.t.set(230.4,7.6,-267);
+    camera.fov=90;camera.updateProjectionMatrix();
+   }
+   else if(activeViewKey==='sundial-dial'){
+    camera.fov=44;camera.updateProjectionMatrix();
+   }
+   else if(activeViewKey==='sundial'){
+    camera.fov=66;camera.updateProjectionMatrix();
+   }
+   else if(activeViewKey==='oldgate-tablet'){
+    camera.fov=93;camera.updateProjectionMatrix();
+   }
+   else if(activeViewKey==='history'||activeViewKey==='history-door'){
+    if(activeViewKey==='history'){
+     transition.p.set(-336.25,2.03,-99);
+     transition.t.set(-343.25,5.6,-109.8);
+    }
+    camera.fov=95;camera.updateProjectionMatrix();
+   }
    else if(activeViewKey==='japan'||activeViewKey==='yizhu'){
     if(activeViewKey==='japan')transition.p.set(-234,5.8,-20.3);
-    else transition.p.set(-289.6,4.6,-93.5);
+    else transition.p.set(-289.6,2.65,-93.5);
     camera.fov=89;camera.updateProjectionMatrix();
    }
    else{camera.fov=Math.min(88,camera.fov*1.65);camera.updateProjectionMatrix();}
@@ -542,7 +589,10 @@ export default function CampusScene(){
   for(const item of labels){
    const {data,point,button}=item;
    const chosen=data===focus;
-   const important=['27','27G','65','57','3','58','29','55','56','95','S07','S02','S15'].includes(data.id);
+   if(activeViewKey==='danyuan-area'&&!walker&&mode==='auto'&&!['27','5E'].includes(data.id)){
+    button.hidden=true;continue;
+   }
+   const important=['27','27G','65','57','3','58','29','55','56','95','S07','S02','S15','5E','SD'].includes(data.id);
    const distance=worldCamPos.distanceTo(point);
    const range=walker?45:focusDistance<155?Math.min(96,focusDistance*1.35+6):Infinity;
    const updated=data.source==='south-map'||data.source==='north-map';
@@ -555,6 +605,9 @@ export default function CampusScene(){
    }
    const x=(projected.x*.5+.5)*width,y=(-projected.y*.5+.5)*height;
    if(!chosen&&mode==='auto'&&(y<(width<=700?172:95)||y>height-48||width>700&&x<170)){
+    button.hidden=true;continue;
+   }
+   if(walker&&walkWorld&&mode==='auto'&&labelBehindFacade(worldCamPos,point,walkWorld.interiors)){
     button.hidden=true;continue;
    }
    const expanded=mode==='full'||chosen||important||distance<310||!mapNumber(data.id);
@@ -580,6 +633,8 @@ export default function CampusScene(){
  },[quality]);
  const vrActive=xrState.mode!=='off';
  const photoView=['teaching','teaching-rear','office','office-court','claimed','claimed-top'].includes(views[active]?.key??'');
+ const sourceKey=views[active]?.key?.split('-')[0]??'';
+ const sources:Record<string,string>={danyuan:'旦苑实景资料',sundial:'日晷与双池资料',history:'新馆实景资料',yizhu:'老馆实景资料',oldgate:'老校门资料'};
  const vrStereo=xrState.mode==='stereo';
  return <main className={vrActive?'vr-active':walking?'walking':''}><div className="viewport" ref={mount}/>
  {vrActive&&<div className={`vr-overlay ${vrStereo?'stereo':'mono'}`} aria-hidden="true">{vrStereo?<><div className="vr-eye left"><span className="vr-eye-tag">L · 64mm IPD</span><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div><div className="vr-eye right"><span className="vr-eye-tag">R · 64mm IPD</span><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div></>:<div className="vr-eye mono-eye"><div className="vr-reticle" style={{'--dwell':`${Math.round(xrState.gazeProgress*360)}deg`} as React.CSSProperties}/></div>}</div>}
@@ -598,6 +653,7 @@ export default function CampusScene(){
   </>:<a href={reference==='office'?'/office-building.jpg':reference==='chemistry'?'/chemistry-building.jpg':reference==='physics'?'/physics-building.jpg':reference==='map'?'/campus-map.png':reference==='yifu'?'/yifu-overall.jpg':reference==='science'?'/yifu-science-building.png':reference==='guanghua'?'/guanghua-building.png':reference==='gate'?'/gate-front.jpg':'/reference.jpg'} target="_blank" rel="noreferrer"><img src={reference==='office'?'/office-building.jpg':reference==='chemistry'?'/chemistry-building.jpg':reference==='physics'?'/physics-building.jpg':reference==='map'?'/campus-map.png':reference==='yifu'?'/yifu-overall.jpg':reference==='science'?'/yifu-science-building.png':reference==='guanghua'?'/guanghua-building.png':reference==='gate'?'/gate-front.jpg':'/reference.jpg'} alt={reference==='office'?'综合办公楼实景':reference==='chemistry'?'化学楼一侧入口':reference==='physics'?'恒隆物理楼实景':reference==='map'?'复旦大学校园地图':reference==='yifu'?'逸夫楼实景照片':reference==='science'?'逸夫科技楼实景照片':reference==='guanghua'?'光华楼实景照片':reference==='gate'?'复旦校门参考照片':'校园沙盘原始参考照片'}/></a>}{reference==='yifu'&&<a href="/yifu-entrance.jpg" target="_blank" rel="noreferrer"><img src="/yifu-entrance.jpg" alt="逸夫楼入口雨棚与面砖近景"/></a>}{reference==='gate'&&<><a href="/gate-front-wide.jpg" target="_blank" rel="noreferrer"><img src="/gate-front-wide.jpg" alt="校门正面全景"/></a><a href="/gate-rear.jpg" target="_blank" rel="noreferrer"><img src="/gate-rear.jpg" alt="校门背面（校内看向校外）"/></a></>}<p>楼号与旧地图图例对应，补充楼栋参照开放地图。点击图片可放大。</p></div>}
  {views[active]?.key?.startsWith('library')?
   <button className="field-photos-reopen" onClick={()=>setReference('library')}>理图入口实拍</button>:
+  sources[sourceKey]?<a className="field-photos-reopen" href={`./model-credits.html#${sourceKey}`} target="_blank" rel="noreferrer">{sources[sourceKey]}</a>:
   <FieldPhotos key={String(photoView)} expanded={photoView}/>}
  {!vrActive&&<div className="label-hint">选择左侧建筑探索 · 点击“WebVR 体验”或“步行漫游”进入沉浸视角</div>}
  <div className="campus-compass" role="img" aria-label="校园方向：正门朝外为正南，方向随视角旋转">

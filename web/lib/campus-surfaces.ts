@@ -40,6 +40,58 @@ float joint(vec2 p,vec2 width){
 `;
 
 const finishes = {
+ granite:`
+  vec2 uv=abs(n.y)>.7?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x))),p.y);
+  if (p.y>1.93 && abs(p.x+40.)<.63 && abs(p.z+235.9)<.63) uv=vec2(p.x,p.y-.42*p.z);
+  float chips=sampleGrain(floor(uv*265.));
+  float grains=sampleGrain(floor(uv*137.));
+  float pattern=.71+.28*grains+.29*chips+.24*step(.925,chips)-.36*step(grains,.083);
+  diffuseColor.rgb*=mix(pattern,1.,smoothstep(.003,.021,length(fwidth(uv))))*(.86+.19*broadGrain(uv*16.));
+  float underCap=smoothstep(1.41,1.59,p.y)*(1.-step(1.581,p.y));
+  diffuseColor.rgb*=1.-.42*underCap;
+ `,
+ diningGlass:`
+  vec3 ray=reflect(normalize(p-cameraPosition),n);
+  vec2 uv=vec2(ray.x,ray.y);
+  float trees=.048+.18*broadGrain(uv*14.)+.055*broadGrain(uv*112.);
+  float sky=smoothstep(trees-.012,trees+.021,ray.y);
+  vec3 tint=mix(vec3(.01,.02,.016),vec3(.041,.104,.119),sky);
+  diffuseColor.rgb=mix(diffuseColor.rgb,tint,.72);
+ `,
+ oak:`
+  vec2 uv=vec2((p.x+p.z*.48)*1.3,p.y);
+  float curl=broadGrain(uv*vec2(21.,2.5));
+  float streak=broadGrain(uv*vec2(154.,11.)+curl*2.);
+  float pores=sampleGrain(floor(uv*vec2(510.,142.)));
+  diffuseColor.rgb*=.41+.57*curl+.63*streak+.25*pores;
+  diffuseColor.rgb+=vec3(.036,.034,.033)*smoothstep(.57,.92,streak);
+ `,
+
+ museumGlass:`
+  vec3 ray=reflect(normalize(p-cameraPosition),n);
+  vec2 uv=vec2(ray.z,ray.y);
+  float trees=broadGrain(uv*vec2(25.,8.))*.16+broadGrain(uv*113.)*.06;
+  float sky=smoothstep(trees-.014,trees+.026,ray.y);
+  float haze=smoothstep(.36,.8,broadGrain(uv*6.5)+.24*broadGrain(uv*34.));
+  vec3 blue=mix(vec3(.035,.154,.46),vec3(.46,.65,.86),haze);
+  vec3 shade=mix(vec3(.019,.041,.029),vec3(.107,.128,.139),broadGrain(uv*45.));
+  diffuseColor.rgb=mix(diffuseColor.rgb,mix(shade,blue,sky),.55);
+ `,
+ greyBrick:`
+  vec2 uv=abs(n.y)>.7?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x))),p.y);
+  vec2 tile=uv/vec2(.249,.072);
+  vec2 stepSize=max(fwidth(tile),vec2(.002));
+  tile.x+=.5*mod(floor(tile.y),2.);
+  vec2 jointWidth=vec2(.014,.038);
+  vec2 coverage=min(clamp((jointWidth+.5*stepSize-(.5-abs(fract(tile)-.5)))/stepSize,0.,1.),2.*jointWidth/stepSize);
+  coverage=mix(coverage,2.*jointWidth,smoothstep(vec2(.35),vec2(.94),stepSize));
+  float seam=1.-(1.-coverage.x)*(1.-coverage.y);
+  float brick=sampleGrain(floor(tile));
+  diffuseColor.rgb*=.88+.12*broadGrain(uv*1.5)+.12*fine;
+  diffuseColor.rgb*=1.+.38*(brick-.5)*(1.-smoothstep(.2,.96,length(stepSize)));
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.43,.43,.42),seam*.58);
+ `,
+
  pond:`
   vec3 ray=reflect(normalize(p-cameraPosition),vec3(0.,1.,0.));
   vec2 uv=p.xz+ray.xz*3.2;
@@ -118,14 +170,14 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
   m.color.setHex(0xffe4a7);
   return true;
  }
- const kind=name==='still water'?'pond':/^glass$|Dark blue grey glazing|Chemistry glazing|Library green grey glazing/i.test(name)?'panes'
+ const kind=name==='granite'||name==='dial'||name==='volute'?'granite':name==='dining glass'?'diningGlass':name==='museum glass'?'museumGlass':name==='seal'||name==='gate oak'?'oak':name==='H01'?'greyBrick':name==='still water'?'pond':/^glass$|Dark blue grey glazing|Chemistry glazing|Library green grey glazing/i.test(name)?'panes'
   :/^(Trunk|Tree bark)$/.test(name)?'bark'
   :name==='S74'||name==='timber'?'timber'
   :/^(?:[NSAH]?\d+[A-Z]?|bridge)$|Warm ivory plaster/.test(name)?'wall'
   :/^tiles$|Charcoal grey roof tiles/.test(name)?'tiles'
   :/^(paving|lawn)$|Walkway stone|asphalt|Dry olive lawn|Courtyard lawn/i.test(name)?'ground':null;
  if(!kind)return false;
- if(kind==='panes'){m.roughness=.25;m.metalness=.26;}
+ if(kind==='panes'||kind==='museumGlass'){m.roughness=.25;m.metalness=.26;}
  m.customProgramCacheKey=()=>`handan-${kind}`;
  m.onBeforeCompile=shader=>{
   shader.vertexShader='varying vec3 campusP;\n'+shader.vertexShader.replace('#include <begin_vertex>',

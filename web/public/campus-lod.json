@@ -69,13 +69,13 @@
       "bounds": {
         "min": [
           -377.3299865722656,
-          -0.4997012271986456,
+          -0.500989686748996,
           -165.8661921337271
         ],
         "max": [
           -131.499755859375,
           17.206483951292356,
-          -5.999680561975254
+          -5.999876101678339
         ]
       },
       "nearDistance": 100,
@@ -83,21 +83,21 @@
       "tiers": [
         {
           "url": "models/handan/district-01-far.glb",
-          "revision": "04becf1ed924",
-          "bytes": 541776,
-          "triangles": 34478
+          "revision": "9f4a8bcd51a8",
+          "bytes": 684972,
+          "triangles": 45188
         },
         {
           "url": "models/handan/district-01-medium.glb",
-          "revision": "e0883fbd09a2",
-          "bytes": 815516,
-          "triangles": 55918
+          "revision": "b9d9f0a09b54",
+          "bytes": 1163448,
+          "triangles": 82568
         },
         {
           "url": "models/handan/district-01-near.glb",
-          "revision": "e90366d352bb",
-          "bytes": 1779872,
-          "triangles": 128122
+          "revision": "18cd24cbd8b6",
+          "bytes": 2420316,
+          "triangles": 171764
         }
       ]
     },
@@ -183,21 +183,21 @@
       "tiers": [
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 48496,
-          "revision": "3ea7351edb31",
-          "triangles": 4462
+          "bytes": 47376,
+          "revision": "e4770ed2c28c",
+          "triangles": 4354
         },
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 48496,
-          "revision": "3ea7351edb31",
-          "triangles": 4462
+          "bytes": 47376,
+          "revision": "e4770ed2c28c",
+          "triangles": 4354
         },
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 48496,
-          "revision": "3ea7351edb31",
-          "triangles": 4462
+          "bytes": 47376,
+          "revision": "e4770ed2c28c",
+          "triangles": 4354
         }
       ]
     },
@@ -4112,12 +4112,12 @@
       "bounds": {
         "min": [
           -393.5301208496094,
-          -0.13822306772297155,
+          -0.2259638942385882,
           -327.93184956792084
         ],
         "max": [
           286.8302001953125,
-          20.643578082189517,
+          20.680646230905026,
           -9.273142726390716
         ]
       },
@@ -4126,21 +4126,21 @@
       "tiers": [
         {
           "url": "models/handan/district-02-far.glb",
-          "revision": "5cbe970f9ba2",
-          "bytes": 529736,
-          "triangles": 38454
+          "revision": "2c24c9ec9791",
+          "bytes": 604180,
+          "triangles": 42950
         },
         {
           "url": "models/handan/district-02-medium.glb",
-          "revision": "731ea8fa1e67",
-          "bytes": 785508,
-          "triangles": 67062
+          "revision": "01fa79981d41",
+          "bytes": 941648,
+          "triangles": 78546
         },
         {
           "url": "models/handan/district-02-near.glb",
-          "revision": "f14f7a92a8ac",
-          "bytes": 1570840,
-          "triangles": 141182
+          "revision": "e00f6fc7e4ea",
+          "bytes": 1731020,
+          "triangles": 152572
         }
       ]
     },
@@ -8288,7 +8288,7 @@
         "max": [
           241.5458984375,
           8.25079345703125,
-          -239.75900268554688
+          -257.0738830566406
         ]
       },
       "nearDistance": 80,
@@ -8296,21 +8296,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-4-far.glb",
-          "bytes": 139144,
-          "triangles": 6272,
-          "revision": "9d16605cb6f9"
+          "bytes": 118772,
+          "triangles": 5312,
+          "revision": "ad6bdcd3adb0"
         },
         {
           "url": "models/lod/campus-tree-2_-4-middle.glb",
-          "bytes": 304836,
-          "triangles": 14112,
-          "revision": "d019c348d5a4"
+          "bytes": 259164,
+          "triangles": 11952,
+          "revision": "f3b090af6ad8"
         },
         {
           "url": "models/lod/campus-tree-2_-4-near.glb",
-          "bytes": 536248,
-          "triangles": 25088,
-          "revision": "70a39d1fd5ba"
+          "bytes": 455256,
+          "triangles": 21248,
+          "revision": "3fb800a37b68"
         }
       ]
     },
@@ -8531,9 +8531,9 @@
       ],
       "bounds": {
         "min": [
-          214.00982666015625,
+          220.57151794433594,
           1.521344542503357,
-          -233.17507934570312
+          -198.84205627441406
         ],
         "max": [
           241.2445526123047,
@@ -8546,21 +8546,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-3-far.glb",
-          "bytes": 30776,
-          "triangles": 1088,
-          "revision": "faabff9a856e"
+          "bytes": 23920,
+          "triangles": 768,
+          "revision": "53f69d6e52ca"
         },
         {
           "url": "models/lod/campus-tree-2_-3-middle.glb",
-          "bytes": 61064,
-          "triangles": 2448,
-          "revision": "baf73d207c20"
+          "bytes": 46248,
+          "triangles": 1728,
+          "revision": "1d9b411a8bd1"
         },
         {
           "url": "models/lod/campus-tree-2_-3-near.glb",
-          "bytes": 101548,
-          "triangles": 4352,
-          "revision": "00761d4de5c6"
+          "bytes": 77144,
+          "triangles": 3072,
+          "revision": "48422407773e"
         }
       ]
     },
@@ -8596,21 +8596,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-3-far.glb",
-          "bytes": 124240,
-          "triangles": 5568,
-          "revision": "2b65e586d557"
+          "bytes": 117440,
+          "triangles": 5248,
+          "revision": "6ca224bc9257"
         },
         {
           "url": "models/lod/campus-tree-3_-3-middle.glb",
-          "bytes": 271268,
-          "triangles": 12528,
-          "revision": "7f7c7d75baff"
+          "bytes": 256016,
+          "triangles": 11808,
+          "revision": "623f47f34ea4"
         },
         {
           "url": "models/lod/campus-tree-3_-3-near.glb",
-          "bytes": 476788,
-          "triangles": 22272,
-          "revision": "c3acc28bdfdc"
+          "bytes": 449748,
+          "triangles": 20992,
+          "revision": "0689d44f00b5"
         }
       ]
     },
@@ -9582,12 +9582,12 @@
       "bounds": {
         "min": [
           -70.95339965820312,
-          0.34060046076774597,
+          0.5988520979881287,
           -242.15415954589844
         ],
         "max": [
-          -26.83945083618164,
-          7.637872219085693,
+          -40.979095458984375,
+          6.319579601287842,
           -168.8257598876953
         ]
       },
@@ -9596,21 +9596,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--1_-3-far.glb",
-          "bytes": 68592,
-          "triangles": 2944,
-          "revision": "6c1d505724bd"
+          "bytes": 41324,
+          "triangles": 1664,
+          "revision": "71a12f98e5a1"
         },
         {
           "url": "models/lod/campus-tree--1_-3-middle.glb",
-          "bytes": 146192,
-          "triangles": 6624,
-          "revision": "09e8673a1b72"
+          "bytes": 85156,
+          "triangles": 3744,
+          "revision": "4b0b8c8c880c"
         },
         {
           "url": "models/lod/campus-tree--1_-3-near.glb",
-          "bytes": 254792,
-          "triangles": 11776,
-          "revision": "1b9cde80d588"
+          "bytes": 146500,
+          "triangles": 6656,
+          "revision": "002793b54230"
         }
       ]
     },
@@ -10319,7 +10319,7 @@
     },
     {
       "id": "shared-south-avenues",
-      "sourceRevision": "39827fb0f812",
+      "sourceRevision": "ae3d10ef95b3",
       "name": "光华大道与日月路等校园道路",
       "labelPosition": null,
       "position": [
@@ -10349,21 +10349,21 @@
       "tiers": [
         {
           "url": "models/handan/avenues-far.glb",
-          "revision": "2c38ccb8a984",
-          "bytes": 633908,
-          "triangles": 51843
+          "revision": "e2f07eaf31f3",
+          "bytes": 633900,
+          "triangles": 51844
         },
         {
           "url": "models/handan/avenues-medium.glb",
-          "revision": "a0d547a821e8",
-          "bytes": 1366244,
-          "triangles": 114563
+          "revision": "4fa561ca97ac",
+          "bytes": 1366236,
+          "triangles": 114564
         },
         {
           "url": "models/handan/avenues-near.glb",
-          "revision": "39827fb0f812",
-          "bytes": 1845640,
-          "triangles": 153969
+          "revision": "ae3d10ef95b3",
+          "bytes": 1845632,
+          "triangles": 153970
         }
       ]
     },

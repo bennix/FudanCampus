@@ -88,3 +88,40 @@ test('the library landing, five stair edges and both curved ramps match the plan
   }
  }
 });
+
+test('both sides of the Yan Garden gate keep a split seal and the tablet above it',async()=>{
+ for await(const scene of models('shared-01')){
+  const seal=scene.getObjectByName('seal');
+  const panes=new Box3().setFromObject(scene.getObjectByName('museum_glass'));
+  assert(panes.max.y>10&&panes.min.y<1);
+  const lions=new Box3().setFromObject(scene.getObjectByName('carving'));
+  assert(lions.min.x< -291&&lions.max.x> -288);
+  for(const s of [-1,1]){
+   const ray=(dx,y)=>new Raycaster(new Vector3(-259.2+dx,y,-41.6+s*2),new Vector3(0,0,-s));
+   for(const y of [1.48,1.91,2.34])assert.equal(ray(0,y).intersectObject(seal).length,0);
+   for(const x of [-.42,.42])assert(ray(x,1.91).intersectObject(seal)[0].distance<2);
+   const tablet=ray(0,4.33).intersectObject(scene)[0];
+   assert(Math.abs(tablet.distance-1.395)<.025,JSON.stringify(tablet.point));
+  }
+ }
+});
+
+test('the dial, two pools, dining hall curtain wall and twin roofs survive every detail tier',async()=>{
+ const {sundial}=JSON.parse(await readFile(new URL('campus-plan.json',root)));
+ for await(const scene of models('shared-02')){
+  const [x,z]=sundial.centre;
+  const pin=new Box3().setFromObject(scene.getObjectByName('gnomon'));
+  const dial=new Box3().setFromObject(scene.getObjectByName('dial'));
+  assert(Math.abs(dial.getCenter(new Vector3()).x-x)<.01&&Math.abs(dial.getCenter(new Vector3()).z-z)<.01);
+  assert(pin.max.y>2.7&&pin.max.z>z+.35&&dial.max.y>2.93);
+  const down=(x,z)=>new Raycaster(new Vector3(x,20,z),new Vector3(0,-1,0));
+  for(const [x,z] of [[-42.08,-242.7],[-38.78,-240.18]])
+   assert.equal(down(x,z).intersectObject(scene)[0].object.name,'still_water');
+  for(const s of [-1,1]){
+   const hit=down(230.4+18.25*s+.36,-270).intersectObject(scene)[0];
+   assert.equal(hit.object.name,'Danyuan_roof');
+  }
+  const front=dx=>new Raycaster(new Vector3(230.4+dx,5,-254),new Vector3(0,0,-1)).intersectObject(scene.getObjectByName('dining_glass'))[0].distance;
+  assert(front(10)>front(.5)+1.5);
+ }
+});

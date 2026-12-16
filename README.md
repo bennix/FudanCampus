@@ -8,6 +8,13 @@
 
 保留原校门和照片确认过的建筑细节，补充相辉堂南立面、理科图书馆与化学楼入口、道路铺装、绿化和路灯。南侧有 128 处建筑轮廓，其中 54 处暂未核实名称。北区按 121 个宿舍编号及留学生公寓重建。北区体育馆采用斜向轮廓、两层大窗、白色竖肋和采光屋面。本部、老校园与东区的 85 处街区建筑中，64 处将开放轮廓配准到旧图地块。西区按 2025 年“复旦源”航拍补建新校史馆，保留原校史馆奕住堂（今校友馆）。燕园、老校门和日本研究中心另建实景外观。缺少实测数据的楼高、门窗、道路和植栽为近似复原。
 
+### 校园近景
+
+- [日晷](https://bennix.github.io/FudanCampus/?view=sundial)在本部中轴线，位于科学楼与恒隆物理楼之间。[晷面刻度](https://bennix.github.io/FudanCampus/?view=sundial-dial)和[双池俯视](https://bennix.github.io/FudanCampus/?view=sundial-pools)分别展示石刻细节与周边园路。
+- [旦苑餐厅](https://bennix.github.io/FudanCampus/?view=danyuan)在本部东一门附近。可看[正门](https://bennix.github.io/FudanCampus/?view=danyuan-door)，或从高处看[光华楼与旦苑](https://bennix.github.io/FudanCampus/?view=danyuan-area)的位置。
+- [新校史馆](https://bennix.github.io/FudanCampus/?view=history)与[门廊](https://bennix.github.io/FudanCampus/?view=history-door)展示灰砖、连续高窗、竖排馆名与格栅。[奕住堂](https://bennix.github.io/FudanCampus/?view=yizhu)是原校史馆，现为校友馆。[北侧正门](https://bennix.github.io/FudanCampus/?view=yizhu-door)保留空白匾额。
+- [老校门](https://bennix.github.io/FudanCampus/?view=oldgate)的[匾额](https://bennix.github.io/FudanCampus/?view=oldgate-tablet)由右向左读「復旦大學」。[木门校徽](https://bennix.github.io/FudanCampus/?view=oldgate-seal)保留门缝、两圈浮雕、篆字、校名英文与年份。
+
 ### 致谢
 
 感谢张军平教授为校园模型的完善提出许多有价值的建议。
@@ -18,6 +25,8 @@
 
 [照片和校史依据](https://bennix.github.io/FudanCampus/model-credits.html)随署名页发布。新版街区采用以下处理。
 
+- `web/build-main-axis.mjs` 按实景重建 5E 旦苑餐厅、19 号科学楼及楼前的日晷。双池、步道和草坪使用平面图中的 `sundial` 和 `dining` 坐标。晷面刻线与石座铭文按照片绘制，角度和尺寸未经实测。
+- `web/build-gate-seal.mjs` 分别生成老校门两扇木门的浮雕。校门和新校史馆的题字用近似字形。
 - `web/build-historic.mjs` 与平面图共用燕园水岸和园路。西侧新馆 A 栋取代旧图 34、35 号地块的占位体量，49 号燕园恢复为园林。原地图仍可在“地图对照”查看。
 - `web/build-library-front.mjs` 保留原理图模型的墙体、窗框和金属字，重建中央双扇门、两侧窄窗和门前平台。石阶与两条弧形坡道共用平面图中的 `libraryEntry` 轮廓，步行碰撞由模型生成。
 - `web/lib/landmark-geometry.ts` 在每档模型加载时替换光华楼檐口以上的屋顶和三教雕塑球壳，网页与电影巡游共用。保留源 GLB 便于比对。
@@ -207,7 +216,7 @@ RENDER_VIEWS=none /Applications/Blender.app/Contents/MacOS/Blender -b -t 8 --pyt
 
 ## 浏览器分级显示（LOD）
 
-桌面与移动浏览器统一使用远、中、近三档模型。全校 212 个总览资源合计 36.70 MB、1,892,086 个三角面，优先加载当前视角、道路和地面。理图三档共用约 228 KB 的模型，实景对照先加载 WebP 预览。靠近其他建筑后按距离、覆盖范围和面数预算加载细节，远离时恢复总览并释放细节几何、材质与贴图。切换边界保留 25% 缓冲区，快速跳转取消过期请求；失败保留现有模型并延迟重试。
+桌面与移动浏览器统一使用远、中、近三档模型。全校 212 个总览资源合计 36.86 MB、1,904,305 个三角面，优先加载当前视角、道路和地面。理图三档共用约 228 KB 的模型，实景对照先加载 WebP 预览。靠近其他建筑后按距离、覆盖范围和面数预算加载细节，远离时恢复总览并释放细节几何、材质与贴图。切换边界保留 25% 缓冲区，快速跳转取消过期请求；失败保留现有模型并延迟重试。
 
 自动适配根据粗指针和 CPU 核数选择省电档，也可手动选择省电或高画质。省电档总可见几何预算 350 万三角面、普通单体细节不超过 18 万面，独立春樱近景允许 75 万面、最多 3 个普通建筑细节和 3 个并发请求，像素比最高 1.25、30 FPS 上限、关闭阴影。桌面高画质预算 500 万面、最多 6 个普通建筑细节和 5 个并发请求，60 FPS 上限、2048 阴影。静止时不重复渲染，后台标签页暂停渲染。预算不包含升级过程中短暂共存的旧模型和解析缓冲；这不是实际手机帧率保证。
 
