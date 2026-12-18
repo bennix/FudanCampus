@@ -1,11 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {Box3,Vector3,Raycaster} from 'three';
+import {Box3,Vector3,Raycaster,Group,PerspectiveCamera} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {prepareLandmarkGeometry} from '../lib/landmark-geometry.ts';
 import {fifthStairs} from '../lib/fifth-stairs.mjs';
+import {TeachingSphere} from '../lib/teaching-sphere.ts';
+import {createGateArms,removeBakedArms} from '../lib/gate-arms.mjs';
 
 globalThis.self=globalThis;
 globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
@@ -88,6 +90,57 @@ test('a ray passes through the lip to bronze spheres, while the lower hemisphere
   const rayAt=h=>new Raycaster(shell.localToWorld(new Vector3(0,h,2)),new Vector3(0,0,-1));
   assert.equal(rayAt(.55).intersectObject(shell)[0].object,beads);
   assert.equal(rayAt(-.55).intersectObject(shell)[0].object,shell);
+ }
+});
+
+test('the Third Teaching Building sphere spins independently and keeps its angle across LOD changes',async()=>{
+ const model=new Group(),motion=new TeachingSphere(),camera=new PerspectiveCamera(37,1,.1,1000);
+ camera.position.set(31.5,2.5,-89.9);
+ camera.lookAt(30.4,2.65,-94.7);
+ let angle=0,now=0;
+ for await(const scene of models('photo-teaching3-structure')){
+  for(const old of model.children)old.visible=false;
+  scene.userData.lodAssetId='photo-teaching3-structure';
+  model.add(scene);motion.sync(model);
+  const beads=scene.getObjectByName('Bronze spheres'),shell=beads.parent;
+  const plinth=scene.getObjectByName('sphere_sculpture_pedestal');
+  const at=o=>o.getWorldPosition(new Vector3());
+  const base=at(plinth),centre=at(shell);
+  assert.equal(shell.rotation.y,angle);
+  assert(motion.hit(new Raycaster(camera.position,centre.clone().sub(camera.position).normalize()).ray));
+  assert(!motion.hit(new Raycaster(camera.position,new Vector3(0,1,0)).ray));
+  motion.update(camera,now);
+  for(let i=0;i<10;i++)assert(motion.update(camera,now+=100));
+  angle+=Math.PI/10;
+  assert(Math.abs(shell.rotation.y-angle)<1e-6);
+  model.updateMatrixWorld(true);
+  assert(centre.equals(at(shell))&&base.equals(at(plinth))&&plinth.rotation.y===0);
+  assert(Math.abs(beads.matrixWorld.elements[2]+.83*Math.sin(angle))<.001);
+  assert(!motion.update(camera,now+=500,false));
+  assert(Math.abs(shell.rotation.y-angle)<1e-6);
+  camera.rotateY(Math.PI);
+  assert(!motion.update(camera,now+=100));
+  camera.lookAt(centre);
+  motion.turnBy(-Math.PI/20);
+  angle=shell.rotation.y;
+ }
+});
+
+test('the entrance has raised motor housings and no second beam at the original height',async()=>{
+ const {position}=assets.find(a=>a.id==='buildings-65');
+ const {group}=createGateArms();
+ group.updateMatrixWorld(true);
+ for await(const scene of models('buildings-65')){
+  scene.position.fromArray(position);
+  removeBakedArms(scene);
+  for(const pivot of group.children){
+   const {x,y,z}=pivot.position;
+   const housing=new Raycaster(new Vector3(x,2,z),new Vector3(0,-1,0)).intersectObject(scene)[0];
+   assert(housing&&Math.abs(housing.point.y-y-.21)<.01);
+   const beam=new Raycaster(new Vector3((x-40)/2,2,z),new Vector3(0,-1,0),0,1);
+   assert.equal(beam.intersectObject(scene).length,0);
+   assert(Math.abs(beam.intersectObject(group)[0].point.y-1.575)<.01);
+  }
  }
 });
 

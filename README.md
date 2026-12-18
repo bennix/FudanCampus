@@ -77,7 +77,9 @@ npm --prefix web run build:pages
 
 [进入校园](https://bennix.github.io/FudanCampus/) · [曦园](https://bennix.github.io/FudanCampus/?view=xiyuan) · [叶耀珍楼](https://bennix.github.io/FudanCampus/?view=yeyaozhen) · [第三教学楼](https://bennix.github.io/FudanCampus/?view=teaching3)
 
-三处照片模型已并入完整校园。三教雕塑为完整金属球体，用户确认不存在的附楼外置楼梯已删除。保留原有精修模型和鸟瞰入口，不添加遮挡场景的更新卡片。
+三处照片模型已并入完整校园。[三教金属球](https://bennix.github.io/FudanCampus/?view=teaching3-sphere)的银色球壳和内部铜色小球一起绕竖轴转动。近景中可以暂停，左右拖动球体调整朝向，拖动背景环视。演示转速约为每 20 秒一圈。系统启用「减少动态效果」时初始暂停。附楼外置楼梯已删除，主入口扶手沿用原模型。
+
+[正门道闸](https://bennix.github.io/FudanCampus/?view=gate-rear)以车道路面为基准，红白闸杆轴心距路面约 1.15 米。两侧机箱同步加高，步行接近时双杆自动抬起，离开后落下。
 
 点击「步行漫游」进入室外人眼视角：WASD／方向键移动，拖动画面调整视线，Shift 快走，Esc 或「退出步行」返回原视角；触屏可使用方向按钮。道路、草坪、广场、庭院等空旷区域均可通行，不限定路线。建筑内部封闭，建筑、树干、池岸和其他实体使用独立碰撞数据阻挡；视觉 LOD 切换不会删除碰撞。模型尺寸和碰撞轮廓均基于近似复原。
 

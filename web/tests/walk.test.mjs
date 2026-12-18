@@ -15,6 +15,8 @@ test('both gate lanes open from either side and allow a full crossing',async()=>
  const world=new WalkWorld(new Float32Array(bytes.buffer,bytes.byteOffset,bytes.length/4),JSON.parse(fs.readFileSync(new URL('../public/walk-interiors.json',import.meta.url))));
  for(const x of [-42,-38])for(const sign of [-1,1]){
   const gate=createGateArms(),walker=new Walker(world,new THREE.Vector3(x,0,-9.16-sign*12));
+  const clearance=gate.group.children[0].position.y-world.floor(x,-9.16);
+  assert(Math.abs(clearance-1.15)<.025,`hinge height above the lane: ${clearance}`);
   const direction=new THREE.Vector3(0,0,sign);let passed=false;
   for(let i=0;i<380;i++){
    walker.move(direction,1/60,4.5);const eye=walker.eye();gate.update(eye,1/60);

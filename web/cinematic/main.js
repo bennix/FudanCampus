@@ -1,3 +1,4 @@
+import {TeachingSphere} from '../lib/teaching-sphere';
 import {loadVertices} from '../lib/walk-transfer.mjs';
 import * as T from 'three';
 import { finish,skyline } from './finish';
@@ -140,7 +141,8 @@ function travel(dt){
 }
 const url=new URL('../campus-lod.json',location.href);
 const shotAssets=['guanghua','cherry','gate','xiyuan','teaching3','library','overview'].map(viewAssets);
-const lod=new CampusLod(model,url.href,mobile,prepare,()=>dirty=true);
+const sculpture=new TeachingSphere();
+const lod=new CampusLod(model,url.href,mobile,prepare,()=>{sculpture.sync(model);dirty=true;});
 function frame(now){
   if(document.hidden)return;
   const dt=Math.min(.075,(now-last)*.001);last=now;clock+=dt;
@@ -153,6 +155,7 @@ function frame(now){
     }
   }
   if(gate.update(walker?camera.position:null,dt))renderer.shadowMap.needsUpdate=true;
+  sculpture.update(camera,now,!reduced);
   rig.update(camera,walker?camera.position:controls.target,clock);
   render(scene);
 }

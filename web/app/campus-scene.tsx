@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 'use client';
 import CampusMap,{mapNumber,markVisit,visitedPlaces,type Location} from './CampusMap';
+import {TeachingSphere,bindSphereDrag} from '../lib/teaching-sphere';
 import {prepareLandmarkGeometry} from '../lib/landmark-geometry';
 import {finishSurface,preparePackedMaterial} from '../lib/campus-surfaces';
 import FieldPhotos from './FieldPhotos';
@@ -69,7 +70,7 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'相辉堂正面',key:'xianghui-front',p:[-308.8,3.9,-146],t:[-308.8,2.65,-171],fov:38},
  {name:'文科图书馆',key:'arts-library',p:[47,12,124],t:[35,6,96],fov:51},
  {name:'第三教学楼',key:'teaching3',p:[-10,26,-66],t:[21,6,-102],fov:50},
- {name:'三教金属球',key:'teaching3-sphere',p:[31.5,2.5,-89.9],t:[30.4,2.52,-94.7],fov:35},
+ {name:'三教金属球',key:'teaching3-sphere',p:[31.5,2.5,-89.9],t:[30.4,2.65,-94.7],fov:37},
  {name:'叶耀珍学生活动中心',key:'yeyaozhen',p:[75.6,5,-69],t:[69.6,6.72,-42.4],fov:55},
  {name:'叶耀珍楼与连廊',key:'yeyaozhen-rear',p:[38,26,-17],t:[70.4,6.4,-30.5],fov:54},
  {name:'叶耀珍楼（南楼）',key:'yeyaozhen-south',p:[89,9,14],t:[73,7.2,-18],fov:49},
@@ -133,6 +134,8 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'爱心长椅',key:'heart',p:[137.37,1.33,-126.27],t:[137.37,1.03,-129.8],fov:40},
 ];
 export default function CampusScene(){
+ const [spinning,setSpinning]=useState(()=>typeof window==='undefined'||!matchMedia('(prefers-reduced-motion: reduce)').matches);
+ const spinEnabled=useRef(spinning);
  const [campusMap,showMap]=useState<Location|null>(null);
  const mapOpen=useRef(false);
  const setCampusMap=(location:Location|null)=>{mapOpen.current=!!location;showMap(location);};
@@ -162,6 +165,7 @@ export default function CampusScene(){
  const mobile=quality==='battery'||(quality==='auto'&&(matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency||8)<=4));
  const scene=new THREE.Scene();const sky=daylightSky();scene.background=sky;scene.fog=new THREE.Fog('#cdd6d6',1800,3400);
  const camera=new THREE.PerspectiveCamera(43,el.clientWidth/el.clientHeight,1,4500);
+ const sphereLens=()=>camera.aspect<.8?Math.min(90,THREE.MathUtils.radToDeg(2*Math.atan(.27/camera.aspect))):37;
  // Keep both ramp feet in frame without moving behind the plane trees.
  const libraryLens=()=>{
   const base=views.find(v=>v.key===activeViewKey)?.fov??43;
@@ -188,6 +192,7 @@ export default function CampusScene(){
  let walker:Walker|undefined,walkWorld:WalkWorld|undefined,walkRequested=false,yaw=0,pitch=0,drag:number|undefined;
  const keys=new Set<string>(),previousPosition=camera.position.clone(),previousTarget=controls.target.clone();
  const gate=createGateArms();scene.add(gate.group);
+ const sculpture=new TeachingSphere();
  const campusSunOffset=sun.position.clone().sub(sun.target.position),localSunOffset=new THREE.Vector3(-40,100,45),sunOffset=campusSunOffset.clone();
  const shadowArea=(radius:number,x:number,z:number)=>{
    if(mobile)return;
@@ -196,6 +201,9 @@ export default function CampusScene(){
    sun.shadow.camera.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true;
  };
  const vrSim=new CampusXRController(scene,camera,renderer,state=>{if(!canceled)setXrState(state);});
+ const draggingSphere=bindSphereDrag(renderer.domElement,camera,sculpture,
+  ()=>activeViewKey==='teaching3-sphere'&&!walker&&!vrSim.isActive()&&!mapOpen.current,
+  ()=>{needsRender=true;},abort.signal);
  const ensureWalkWorld=async()=>{
   if(walkWorld)return walkWorld;
   const [vertices,interiors]=await Promise.all([
@@ -407,7 +415,7 @@ export default function CampusScene(){
  Promise.all([fetch(manifestUrl,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error('模型清单不可用');return r.json() as Promise<LodManifest>;}),fetch('/buildings.json',{signal:abort.signal}).then(r=>{if(!r.ok)throw Error('标签文件不可用');return r.json() as Promise<{buildings:Building[]}>;})]).then(async([manifest,data])=>{
   if(canceled)return;model=new THREE.Group();scene.add(model);
   setLoadProgress(null);
-  lod=new CampusLod(model,new URL(manifestUrl,location.href).href,mobile,prepare,()=>{renderer.shadowMap.needsUpdate=true;needsRender=true;},p=>{if(!canceled)setLoadProgress(p);});
+  lod=new CampusLod(model,new URL(manifestUrl,location.href).href,mobile,prepare,()=>{sculpture.sync(model!);renderer.shadowMap.needsUpdate=true;needsRender=true;},p=>{if(!canceled)setLoadProgress(p);});
   lod.initialize(manifest);
   if(canceled)return;lodReady=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
   const params=new URLSearchParams(location.search);
@@ -457,6 +465,9 @@ export default function CampusScene(){
     delta.y=0;
     transition.p.addScaledVector(delta.normalize(),Math.max(0,framing[activeViewKey]-transition.p.distanceTo(transition.t)));
     camera.fov=activeViewKey==='guanghua-roof'?60:83;camera.updateProjectionMatrix();
+   }
+   else if(activeViewKey==='teaching3-sphere'){
+    camera.fov=sphereLens();camera.updateProjectionMatrix();
    }
    else if(/^teaching[56]/.test(activeViewKey)){
     camera.fov=activeViewKey.endsWith('-stairs')?99:106;camera.updateProjectionMatrix();
@@ -517,6 +528,7 @@ export default function CampusScene(){
  const resize=()=>{
   needsRender=true;camera.aspect=el.clientWidth/el.clientHeight;
   if(!walker&&!vrSim.isActive()&&activeViewKey.startsWith('library'))camera.fov=libraryLens();
+  if(!walker&&!vrSim.isActive()&&activeViewKey==='teaching3-sphere')camera.fov=sphereLens();
   camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);
  };const observer=new ResizeObserver(resize);observer.observe(el);resize();
  const projected=new THREE.Vector3(),worldCamPos=new THREE.Vector3(),worldCamQuat=new THREE.Quaternion();let lastFrame=performance.now();
@@ -565,6 +577,7 @@ export default function CampusScene(){
    for(const {data,point} of labels)if(Math.hypot(point.x-pos.x,point.z-pos.z)<15)markVisit(visited,data.id);
    lastCheckIn=now;
   }
+  if(sculpture.update(camera,now,spinEnabled.current&&!draggingSphere()&&!mapOpen.current))needsRender=true;
   if(!needsRender&&!simActive)return;needsRender=false;
   const tRender0=performance.now();
   if(vrMode==='stereo'){
@@ -672,11 +685,15 @@ export default function CampusScene(){
     <img loading={i?'lazy':'eager'} src={`./library-${key}.${import.meta.env.BASE_URL==='/FudanCampus/'?'webp':'jpg'}`} alt={alt}/>
    </a>)}
   </>:<a href={reference==='office'?'/office-building.jpg':reference==='chemistry'?'/chemistry-building.jpg':reference==='physics'?'/physics-building.jpg':reference==='map'?'/campus-map.png':reference==='yifu'?'/yifu-overall.jpg':reference==='science'?'/yifu-science-building.png':reference==='guanghua'?'/guanghua-building.png':reference==='gate'?'/gate-front.jpg':'/reference.jpg'} target="_blank" rel="noreferrer"><img src={reference==='office'?'/office-building.jpg':reference==='chemistry'?'/chemistry-building.jpg':reference==='physics'?'/physics-building.jpg':reference==='map'?'/campus-map.png':reference==='yifu'?'/yifu-overall.jpg':reference==='science'?'/yifu-science-building.png':reference==='guanghua'?'/guanghua-building.png':reference==='gate'?'/gate-front.jpg':'/reference.jpg'} alt={reference==='office'?'综合办公楼实景':reference==='chemistry'?'化学楼一侧入口':reference==='physics'?'恒隆物理楼实景':reference==='map'?'复旦大学校园地图':reference==='yifu'?'逸夫楼实景照片':reference==='science'?'逸夫科技楼实景照片':reference==='guanghua'?'光华楼实景照片':reference==='gate'?'复旦校门参考照片':'校园沙盘原始参考照片'}/></a>}{reference==='yifu'&&<a href="/yifu-entrance.jpg" target="_blank" rel="noreferrer"><img src="/yifu-entrance.jpg" alt="逸夫楼入口雨棚与面砖近景"/></a>}{reference==='gate'&&<><a href="/gate-front-wide.jpg" target="_blank" rel="noreferrer"><img src="/gate-front-wide.jpg" alt="校门正面全景"/></a><a href="/gate-rear.jpg" target="_blank" rel="noreferrer"><img src="/gate-rear.jpg" alt="校门背面（校内看向校外）"/></a></>}<p>楼号与旧地图图例对应，补充楼栋参照开放地图。点击图片可放大。</p></div>}
- {views[active]?.key?.startsWith('library')?
+ {views[active]?.key==='teaching3-sphere'?
+  <button className="field-photos-reopen" title="左右拖动球体可手动旋转" onClick={()=>{
+   spinEnabled.current=!spinEnabled.current;setSpinning(spinEnabled.current);
+  }}>{spinning?'暂停球体转动':'继续转动球体'}</button>:
+  views[active]?.key?.startsWith('library')?
   <button className="field-photos-reopen" onClick={()=>setReference('library')}>理图入口实拍</button>:
   sources[sourceKey]?<a className="field-photos-reopen" href={`./model-credits.html#${sourceKey}`} target="_blank" rel="noreferrer">{sources[sourceKey]}</a>:
   <FieldPhotos key={String(photoView)} expanded={photoView}/>}
- {!vrActive&&<div className="label-hint">选择左侧建筑探索 · 也可步行漫游或体验 WebVR</div>}
+ {!vrActive&&<div className="label-hint">{views[active]?.key==='teaching3-sphere'&&!walking?'拖动球体旋转 · 拖动背景环视':'选择左侧建筑探索 · 也可步行漫游或体验 WebVR'}</div>}
  <div className="campus-compass" role="img" aria-label="校园方向：正门朝外为正南，方向随视角旋转">
   <svg ref={compass} viewBox="0 0 128 128" aria-hidden="true">
    <circle cx="64" cy="64" r="56" fill="none" stroke="#b7c4b7"/>
