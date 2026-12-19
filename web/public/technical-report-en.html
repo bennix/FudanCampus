@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building a campus for WebVR · Fudan Campus</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./reading.css"><script src="./edition.js"></script></head>
+<body><nav><a href="./?lang=en">← Fudan Campus</a><a href="./making-of/?lang=en">Making the film</a><a data-edition lang="zh-CN" href="./technical-report.html?lang=zh">中文</a></nav>
+<main><h1>Building a campus for WebVR</h1>
+<p>English edition of the project’s technical findings. The <a href="./technical-report.html?lang=zh">full Chinese research record</a> preserves the original diagrams, prompts, evaluation tables, hardware settings and bibliography.</p>
+<h2 id="abstract">A study of three landmarks</h2>
+<p>The study follows Guanghua Towers (27), Xianghui Hall (29) and Zibin Courtyard (43) in a campus build with 206 modular assets. It asks how much of a facade can be reconstructed from photographs and plans while keeping the model responsive in a headset.</p>
+<h2 id="sec1">1. The cost of a window</h2>
+<p>Each separately drawn window frame or strip of masonry adds work to a renderer. The project kept repeated components editable in the building code, then merged compatible geometry for browser delivery. The renderer selects a level of detail for each asset as the visitor moves.</p>
+<h2 id="sec2">2. Calibrating photographs</h2>
+<p>Start with the site footprint and the compass. Use broad photographs for the overall envelope, plans for depth and proportions, and close views for openings, railings and inscriptions. In the working coordinate system one unit is one meter. Ground level and a common origin let the three buildings share one campus. Check a second elevation before accepting a dimension from a perspective image.</p>
+<p>In Guanghua, compare the wings below the twin towers. In Xianghui, separate the original hall from the theater extension. In Zibin, count window groups on the end walls. See <a href="./elevation-research-report-en.html?lang=en">the facade study and 19 evidence plates</a>.</p>
+<h2 id="sec3">3. Turning observations into geometry</h2>
+<p>The original team used Kimi and Antigravity for successive rounds of code generation. They specified axes, dimensions, repeated bays and materials, then reviewed the results against the same views. Checkpoints included axis reversals, nonuniform scaling, roof pitches and disconnected volumes. A four-stage merge reduced rendering work while retaining the measured envelope.</p>
+<h2 id="sec4">4. Moving through the scene</h2>
+<p>Native WebXR uses six-degree-of-freedom tracking. Desktop users can simulate mono or stereo viewing. A projected teleport arc tests the proposed landing against the walkable surface. Gaze selection provides an alternative to a controller. The quality settings, visible triangle counts and frame time help diagnose the trade-off between detail and latency.</p>
+<p><a href="./?vr=stereo&amp;landmark=27&amp;perf=1&amp;lang=en">Open the stereo simulation with performance statistics</a></p>
+<h2 id="sec5">5. What the measurements show</h2>
+<p>The project’s comparison scored the three landmarks at 46.2% initially and 83.2% after the additional evidence and modeling passes. All 48 features on the authors’ checklist were present. The reported aspect-ratio score was 99.4%. These are project evaluation metrics, not a survey of the buildings.</p>
+<p>In the reported test, merging reduced 8,794 mesh nodes to eight and 3,182 draw calls to 68. The reported change in the bounding envelope was 0.000 m. At 1440 × 900 the authors measured 56–94 fps in stereo and 96 fps in mono. Device, browser and camera position affect results.</p>
+<button data-gallery="technical-report">Compare the first and final models</button><div class="gallery"></div>
+<h2 id="sec6">6. What remains uncertain</h2>
+<p>Even an exact silhouette can hide an incorrect plan. New field photographs of rear walls, rooflines and connections between wings are especially valuable. Keep the original capture direction and compare successive exports under matching camera settings.</p>
+<h2 id="refs">References and working records</h2>
+<p><a href="./technical-report.html?lang=zh#refs">Bibliography in the source report</a> · <a href="./technical-report.html?lang=zh#appA">Project milestones, prompts, assets and checklists</a> · <a href="./model-credits-en.html?lang=en">Credits</a></p>
+<script src="./plates.js" defer></script></main></body></html>

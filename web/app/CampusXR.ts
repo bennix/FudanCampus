@@ -25,14 +25,16 @@ export function pickTeleport(ray:THREE.Raycaster, targets:THREE.Object3D[], obst
 }
 
 export function createCampusXR(options:{scene:THREE.Scene;camera:THREE.PerspectiveCamera;
+ ui:(label:string)=>string;onLanguage:(refresh:()=>void)=>()=>void;
  renderer:THREE.WebGLRenderer;host:HTMLElement;ready:()=>boolean;
  obstacles:()=>THREE.Object3D[];onEnter:()=>void;onExit:()=>void;status:(s:string)=>void}){
- const {scene,camera,renderer,host}=options;
+ const {scene,camera,renderer,host,ui,onLanguage}=options;
  renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');
  // One rig transforms both the tracked head and the input rays.
  const rig=new THREE.Group();rig.name='XR viewer rig';scene.add(rig);rig.add(camera);
  const markers=new THREE.Group();markers.name='XR teleport stops';markers.visible=false;scene.add(markers);
  const targets:THREE.Mesh[]=[];const textures:THREE.Texture[]=[];
+ const repaint:(()=>void)[]=[];
  for(const stop of teleportStops){
   const root=new THREE.Group();root.position.fromArray(stop.position);markers.add(root);
   const ring=new THREE.Mesh(new THREE.RingGeometry(.52,.7,40),new THREE.MeshBasicMaterial({color:0x4bcdb0,side:THREE.DoubleSide}));
@@ -40,10 +42,13 @@ export function createCampusXR(options:{scene:THREE.Scene;camera:THREE.Perspecti
   const target=new THREE.Mesh(new THREE.SphereGeometry(.42,16,10),new THREE.MeshBasicMaterial({color:0x4bcdb0,transparent:true,opacity:.65}));
   target.position.y=1;target.userData.stop=stop;root.add(target);targets.push(target);
   const canvas=document.createElement('canvas');canvas.width=640;canvas.height=150;
-  const ctx=canvas.getContext('2d')!;ctx.fillStyle='#173c32';ctx.fillRect(0,0,640,150);
-  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='38px sans-serif';ctx.fillText(stop.name,320,60);
-  ctx.font='25px sans-serif';ctx.fillText('扳机瞬移 · 无手柄时凝视 2 秒',320,115);
   const texture=new THREE.CanvasTexture(canvas);textures.push(texture);
+  const ctx=canvas.getContext('2d')!;
+  repaint.push(()=>{ctx.fillStyle='#173c32';ctx.fillRect(0,0,640,150);
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='38px sans-serif';ctx.fillText(ui(stop.name),320,60,614);
+  ctx.font='25px sans-serif';ctx.fillText(ui('扳机瞬移 · 无手柄时凝视 2 秒'),320,115,614);
+  texture.needsUpdate=true;
+  });
   const label=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:true}));label.position.y=2;label.scale.set(3.2,.75,1);root.add(label);
  }
  const ray=new THREE.Raycaster();ray.far=90;
@@ -71,16 +76,21 @@ export function createCampusXR(options:{scene:THREE.Scene;camera:THREE.Perspecti
   controller.addEventListener('selectstart',select);controller.addEventListener('connected',connected);controller.addEventListener('disconnected',disconnected);
   handlers.push({controller,select,connected,disconnected});
  }
- const button=document.createElement('button');button.className='xr-entry';button.textContent='检测 VR 设备…';button.disabled=true;host.appendChild(button);
+ const button=document.createElement('button');button.className='xr-entry';button.textContent=ui('检测 VR 设备…');button.disabled=true;host.appendChild(button);
  const saved={position:new THREE.Vector3(),quaternion:new THREE.Quaternion(),near:1,fov:43};
  let disposed=false,busy=false,supported=false,gazeTarget:THREE.Object3D|undefined,gazeTime=0;
  async function detect(){
   try{supported=!!navigator.xr&&await navigator.xr.isSessionSupported('immersive-vr');}
   catch{supported=false;}
   if(disposed)return;
-  button.textContent=supported?'进入 VR':'VR 需兼容头显';button.disabled=!supported;
-  button.title=supported?'使用头显浏览器进入；扳机指向标记瞬移':'当前设备未提供沉浸式 VR；桌面浏览仍可用。头显须通过 HTTPS 访问。';
+  refresh();
  }
+ function refresh(){
+  repaint.forEach(paint=>paint());
+  button.textContent=renderer.xr.isPresenting?ui('退出 VR'):supported?ui('进入 VR'):ui('VR 需兼容头显');button.disabled=!supported;
+  button.title=supported?ui('使用头显浏览器进入；扳机指向标记瞬移'):ui('当前设备未提供沉浸式 VR；桌面浏览仍可用。头显须通过 HTTPS 访问。');
+ }
+ const unlisten=onLanguage(refresh);
  void detect();
  button.onclick=async()=>{
   if(busy)return;
@@ -98,12 +108,12 @@ export function createCampusXR(options:{scene:THREE.Scene;camera:THREE.Perspecti
  const enter=()=>{
   saved.position.copy(camera.position);saved.quaternion.copy(camera.quaternion);saved.near=camera.near;saved.fov=camera.fov;
   options.onEnter();rig.position.fromArray(teleportStops[0].position);camera.position.set(0,1.65,0);camera.rotation.set(0,0,0);camera.near=.1;camera.updateProjectionMatrix();
-  markers.visible=true;button.textContent='退出 VR';host.classList.add('xr-active');
+  markers.visible=true;button.textContent=ui('退出 VR');host.classList.add('xr-active');
   options.status('VR：头部自然观察，扳机指向青色标记瞬移；无手柄可凝视 2 秒');
  };
  const leave=()=>{
   markers.visible=false;rig.position.set(0,0,0);camera.position.copy(saved.position);camera.quaternion.copy(saved.quaternion);camera.near=saved.near;camera.fov=saved.fov;camera.updateProjectionMatrix();
-  gazeTarget=undefined;gazeTime=0;button.textContent='进入 VR';host.classList.remove('xr-active');options.onExit();
+  gazeTarget=undefined;gazeTime=0;button.textContent=ui('进入 VR');host.classList.remove('xr-active');options.onExit();
  };
  renderer.xr.addEventListener('sessionstart',enter);renderer.xr.addEventListener('sessionend',leave);
  return {
@@ -116,7 +126,7 @@ export function createCampusXR(options:{scene:THREE.Scene;camera:THREE.Perspecti
    else if(target){gazeTime+=dt;if(gazeTime>=2)move(target);}
   },
   position(){return renderer.xr.isPresenting?renderer.xr.getCamera().getWorldPosition(head):camera.position;},
-  dispose(){disposed=true;button.remove();renderer.xr.removeEventListener('sessionstart',enter);renderer.xr.removeEventListener('sessionend',leave);void renderer.xr.getSession()?.end();
+  dispose(){unlisten();disposed=true;button.remove();renderer.xr.removeEventListener('sessionstart',enter);renderer.xr.removeEventListener('sessionend',leave);void renderer.xr.getSession()?.end();
    for(const h of handlers){h.controller.removeEventListener('selectstart',h.select);h.controller.removeEventListener('connected',h.connected);h.controller.removeEventListener('disconnected',h.disconnected);}
    markers.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.Sprite){if(o instanceof THREE.Mesh)o.geometry.dispose();(o.material as THREE.Material).dispose();}});textures.forEach(t=>t.dispose());markers.removeFromParent();
    controllers.forEach(c=>{c.traverse(o=>{if(o instanceof THREE.Line){o.geometry.dispose();(o.material as THREE.Material).dispose();}});c.removeFromParent();});scene.attach(camera);rig.removeFromParent();host.classList.remove('xr-active');

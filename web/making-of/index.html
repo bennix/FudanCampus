@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Between Sun and Moon · Rendering Fudan University</title>
+  <meta name="description" content="How we turned the 3D model of Fudan University’s Handan Campus into a short film, from a paper map to a 1,628-frame Cycles render.">
+  <link rel="alternate" hreflang="en" href="https://bennix.github.io/FudanCampus/making-of/?lang=en">
+  <link rel="alternate" hreflang="zh-CN" href="https://bennix.github.io/FudanCampus/making-of/?lang=zh">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <a data-campus href="../" class="brand"><svg viewBox="0 0 48 36" aria-hidden="true"><path fill="#e4503d" d="M1 10 47 1 16 18Z"/><path fill="#992522" d="m16 18 31-17-25 22-6 11Z"/><path fill="#f27055" d="M47 1 34 32 20 21Z"/></svg><span class="en">Fudan Campus</span><span class="zh">复旦校园</span></a>
+    <div class="tools">
+      <a data-campus href="../cinematic/"><span class="en">Live tour</span><span class="zh">实时巡游</span> ↗</a>
+      <button class="language-switch" type="button">中文</button>
+    </div>
+  </header>
+  <main>
+    <section class="cover">
+      <img src="./stills/map.webp" alt="A red paper plane on the original campus map" data-zh="红纸飞机停在原版校园地图上" fetchpriority="high" width="1800" height="810">
+      <div class="cover-type">
+        <p class="kicker"><span class="en">Paper Fudan II　 /　 Production journal</span><span class="zh">纸上复旦 II　 /　 制作手记</span></p>
+        <h1><span class="en">Between Sun<br>and <em>Moon</em></span><span class="zh">日月之间</span></h1>
+        <p class="en">How we filmed the Handan campus<br>from the tip of a paper plane.</p>
+        <p class="zh">跟着一架红纸飞机，<br>从校园地图飞进复旦。</p>
+      </div>
+    </section>
+
+    <nav aria-label="Chapters" data-zh="章节">
+      <a href="#scene">01 <span class="en">Scene</span><span class="zh">场景</span></a>
+      <a href="#surfaces">02 <span class="en">Materials</span><span class="zh">材质</span></a>
+      <a href="#planting">03 <span class="en">Planting</span><span class="zh">植被</span></a>
+      <a href="#camera">04 <span class="en">Camera</span><span class="zh">运镜</span></a>
+      <a href="#render">05 <span class="en">Render</span><span class="zh">渲染</span></a>
+      <a href="#sound">06 <span class="en">Sound</span><span class="zh">声音</span></a>
+      <a href="#finish">07 <span class="en">Finishing</span><span class="zh">交付</span></a>
+    </nav>
+    <article>
+      <section id="scene" class="spread">
+        <div>
+          <span class="number">01</span>
+          <h2 class="en">From map to set</h2><h2 class="zh">让地图成为片场</h2>
+          <div class="en">
+            <p>The first and last shots share a desk. On it lies the same campus map you can open in the tour. We folded a red plane in 3D and gave it a route through a single day, from the brick gate to the lights of Guanghua Towers.</p>
+            <p>We started with the web project’s building and landscape models. We matched their positions to the campus plan in Blender 5.1 and checked the main axis against the gate and library. We kept the lettering on the real buildings. The desk, skyline and changing seasons belong to the film.</p>
+          </div>
+          <div class="zh">
+            <p>片头与片尾是同一张桌子，桌上铺着漫游项目里的原版校园地图。我们在三维空间里折出一架红纸飞机，让它从红砖校门飞到华灯初上的光华楼。</p>
+            <p>我们从网页项目中取出建筑和景观模型，在 Blender 5.1 里按校园平面图定位，用正门和理科图书馆校对中轴关系。建筑保留原有题字，书桌、城市天际线与季节转换则为影片设计。</p>
+          </div>
+          <a data-campus href="../?view=gate" class="jump"><span class="en">Stand at the main gate</span><span class="zh">去正门看看</span> ↗</a>
+        </div>
+        <figure><img src="./stills/gate.webp" alt="The brick gate, lettering and tree shadows" data-zh="正门红砖、题字和树影"><figcaption>00:04.42　 <span class="en">Handan Road · Main Gate</span><span class="zh">邯郸路正门</span></figcaption></figure>
+      </section>
+      <section id="surfaces">
+        <div class="intro">
+          <div><span class="number">02</span><h2 class="en">Wood, glass and copper</h2><h2 class="zh">旧木、玻璃与铜</h2></div>
+          <p class="en">We started material tests in raking light. The same highlight that belongs on a piece of polished metal makes a bridge rail look like plastic. We adjusted roughness, surface relief and reflections separately for each material, then moved the camera to check the result.</p>
+          <p class="zh">我们用侧光测试材质。金属上的一道亮光落在桥栏上，就可能让木头看起来像塑料。我们分别调节各类材质的粗糙度、表面起伏与反射，再移动相机，观察高光如何变化。</p>
+        </div>
+        <div class="pair">
+          <figure><img loading="lazy" src="./stills/bridge.webp" alt="Wooden handrails and stone beside the pond" data-zh="池边山石与木桥扶手">
+            <figcaption>00:19.17　 <a data-campus href="../?view=yanyuan-bridge"><span class="en">Yan Garden</span><span class="zh">燕园</span> ↗</a></figcaption>
+            <p class="en">We aligned weathered grain with the rails, broke up the stone edges and checked the waterline for gaps. At the Science Library, brass letters stand proud of the brick. Glass reflects the trees while letting the darker interior show through.</p>
+            <p class="zh">旧木纹沿扶手走向铺开，岸石轮廓错落，接水处逐一检查缝隙。理科图书馆用实体黄铜字，投影落在砖面上。玻璃映出树影，也透出室内的暗部。</p>
+          </figure>
+          <figure><img loading="lazy" src="./stills/sphere.webp" alt="A split in the rotating sphere reveals weathered copper beads" data-zh="金属球裂口内的旧铜珠">
+            <figcaption>00:38.00　 <a data-campus href="../?view=teaching3-sphere"><span class="en">Teaching Building 3</span><span class="zh">第三教学楼</span> ↗</a></figcaption>
+            <p class="en">We attached 117 small copper spheres to the same rotation axis as the shell. Variations in tarnish and roughness separate the beads in the dark opening. We held the camera close as the cut edge crossed the light.</p>
+            <p class="zh">117 颗小铜珠与外壳共用一根转轴。氧化斑驳与粗糙度的变化，让相邻的铜珠在暗处也能分开。镜头在这里停留，等裂口的边缘转过亮处。</p>
+          </figure>
+        </div>
+      </section>
+      <section id="planting">
+        <div class="intro">
+          <div><span class="number">03</span><h2 class="en">Putting down roots</h2><h2 class="zh">让植物真正落地</h2></div>
+          <p class="en">A low camera exposed two problems. Some shrubs floated above the bed, and distant trees repeated the same silhouette. We fitted 17 trees adapted from scans near the gate, sculpted soil under 48 shrubs and 80 ground-cover plants, and checked that all 128 roots met the soil.</p>
+          <p class="zh">低机位显露了两个问题，绿篱根部悬空，远处树冠轮廓雷同。我们在正门附近布置了 17 株由扫描模型改造的乔木，给中轴线两侧的 48 株灌木和 80 株地被补上起伏的种植土，逐株核对根部位置。</p>
+        </div>
+        <div class="comparison">
+          <img loading="lazy" src="./stills/after.webp" alt="Revised tulip bed and trees, frame 949" data-zh="第 949 帧，更新后的郁金香与树木">
+          <img loading="lazy" class="before" src="./stills/before.webp" alt="The original flower bed at the same frame" data-zh="同帧原版花坛">
+          <span class="tag first"><span class="en">Before</span><span class="zh">修订前</span></span><span class="tag last"><span class="en">After</span><span class="zh">修订后</span></span>
+          <div class="rule" aria-hidden="true"><span>↔</span></div>
+          <input type="range" min="0" max="100" value="46" aria-label="Reveal more of the original planting" data-zh="拖动查看花坛修订前后的变化">
+        </div>
+        <figcaption>00:39.50　 <a data-campus href="../?view=teaching4-books"><span class="en">Teaching Building 4 · Drag to compare frame 949</span><span class="zh">第四教学楼 · 拖动对比第 949 帧</span> ↗</a></figcaption>
+        <p class="en note">At Building 4 we placed 237 clumps of tulips, 49 of ground cover, 39 shrubs and 15 ferns. We checked all 340 against the clock pedestal. The layout is an interpretation of the campus. Some leaves use alpha masks, and distant flowers have fewer details.</p>
+        <p class="zh note">四教花坛有 237 丛郁金香、49 丛地被、39 丛灌木和 15 丛蕨类。我们检查了这 340 丛植物与钟座是否相交。植物按镜头布置，未经逐株实地测绘。部分叶缘使用透明贴图，远景花朵减少了细节。</p>
+      </section>
+      <section id="camera" class="spread reverse">
+        <div>
+          <span class="number">04</span>
+          <h2 class="en">Following the plane</h2><h2 class="zh">跟着纸飞机走</h2>
+          <p class="en">We placed camera cuts on the music at 24 frames per second. A low pass through the gate leads to a slower glide over the pond. The plane draws the eye from the blossoms to the towers, where the camera rises above the roofs.</p>
+          <p class="zh">按每秒 24 帧把切点落在音乐上。穿过校门时压低相机，到了池边就放慢。纸飞机把视线从花枝带向双塔，镜头再越过屋顶。</p>
+          <p class="en">We focused on the cherry branch and checked the building behind it for depth. Each camera move had to work at the start, middle and end, especially where a branch crossed the lens. The cuts take shortcuts across campus. Use the interactive map to plan a virtual walk.</p>
+          <p class="zh">对焦花枝时，背景建筑还要留有纵深。每段运镜都检查起点、中段与终点，尤其留意枝条从镜头前经过的位置。影片用跳切跨越景点，实际漫游请参考互动地图。</p>
+          <a data-campus href="../?view=cherry" class="jump"><span class="en">Visit the East Garden</span><span class="zh">去东花园看樱花</span> ↗</a>
+        </div>
+        <figure><img loading="lazy" src="./stills/cherry.webp" alt="Clusters of blossoms on branches" data-zh="东花园的樱花枝条"><figcaption>00:45.13　 <span class="en">East Garden · spring</span><span class="zh">东花园春樱</span></figcaption></figure>
+      </section>
+      <section id="render">
+        <div class="intro">
+          <div><span class="number">05</span><h2 class="en">Rendering in passes</h2><h2 class="zh">分镜渲染</h2></div>
+          <p class="en">The browser streams models at different levels of detail. For the film, Blender Cycles rendered each frame offline. We packed 233 images into the scene, tested framing on Apple Metal and used NVIDIA GPUs on Google Colab for the four revised sequences.</p>
+          <p class="zh">浏览器按距离加载不同精度的模型。制作影片时，我们把 233 张图像打包进工程，在本机用 Apple Metal 试镜，再用 Google Colab 的 NVIDIA GPU 和 Blender Cycles 离线渲染四段修订镜头。</p>
+        </div>
+        <figure><img loading="lazy" src="./stills/air.webp" alt="An aerial view across the Handan campus" data-zh="从空中俯瞰复旦邯郸校区"><figcaption>00:53.46　 <a data-campus href="../?view=overview"><span class="en">Handan Campus · aerial</span><span class="zh">邯郸校区航拍</span> ↗</a></figcaption></figure>
+        <table>
+          <caption><span class="en">Final vegetation pass · 459 frames</span><span class="zh">林木修订 · 459 帧</span></caption>
+          <thead><tr><th><span class="en">Shot</span><span class="zh">镜头</span></th><th><span class="en">Frame range</span><span class="zh">帧号</span></th><th>GPU</th><th><span class="en">Max samples</span><span class="zh">采样上限</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="en">Gate and avenue</span><span class="zh">正门与中轴线</span></td><td>84–263</td><td>L4</td><td>36</td></tr>
+            <tr><td><span class="en">Teaching Building 4</span><span class="zh">第四教学楼</span></td><td>949–987</td><td>T4</td><td>44</td></tr>
+            <tr><td><span class="en">Guanghua Towers</span><span class="zh">光华楼</span></td><td>1104–1223</td><td>T4</td><td>32</td></tr>
+            <tr><td><span class="en">Campus aerial</span><span class="zh">校园航拍</span></td><td>1224–1343</td><td>L4</td><td>40</td></tr>
+          </tbody>
+        </table>
+        <p class="en note">We culled distant geometry for the gate and Building 4. The aerial needed the entire canopy, so we moved it to a higher-memory L4 runtime. We used adaptive sampling and denoising, saved 16-bit RGB PNGs, verified each transfer against its SHA-256 checksum and reunited the new frames with 1,169 unchanged frames before grading.</p>
+        <p class="zh note">正门与四教镜头剔除了远处无关的几何体。航拍需要完整树冠，因此转到内存更大的 L4 实例。自适应采样与降噪后输出 16 位 RGB PNG，回传时逐帧核对 SHA-256，再与沿用的 1,169 帧底片合并，统一调色。</p>
+      </section>
+      <div class="pair endnotes">
+        <section id="sound">
+          <span class="number">06</span><h2 class="en">The last piano note</h2><h2 class="zh">最后一个琴音</h2>
+          <p class="en">The Google Flow Music score runs for 67.808 seconds. We kept its original tempo and added 1,216 silent samples at 48 kHz to reach the final frame boundary. Paper, birds, leaves, water and a bell sit beneath the music. The stereo mix measures −14.5 LUFS integrated, with a true peak of −2.1 dBTP.</p>
+          <p class="zh">Google Flow Music 制作的《日月之间》长 67.808 秒。保留原速，在 48 kHz 的末尾补 1,216 个静音采样，刚好对齐最后一帧。纸翼、鸟鸣、树叶、水声和钟声铺在音乐下方。立体声混音综合响度为 −14.5 LUFS，真峰值为 −2.1 dBTP。</p>
+        </section>
+        <section id="finish">
+          <span class="number">07</span><h2 class="en">Back to the desk</h2><h2 class="zh">回到书桌</h2>
+          <p class="en">We added place names and a QR code linking to this tour, then encoded a standard H.264 edition, a 10-bit HEVC edition and a clean version without overlays. We decoded all three, matched the audio tracks and checked the code on every end-card frame at six widths, down to 480 pixels.</p>
+          <p class="zh">纸飞机落回地图，叠上地名和指向本站的二维码。我们输出 H.264、10 位 HEVC 与无字版，分别完整解码，核对音轨。两版带字成片的片尾逐帧做了六种尺寸的扫码测试，最小宽度为 480 像素。</p>
+        </section>
+      </div>
+      <figure class="final"><img loading="lazy" src="./stills/dusk.webp" alt="The paper plane beside Guanghua Towers at dusk" data-zh="薄暮中，纸飞机飞过光华楼"><figcaption>1920 × 864　 /　 24 fps　 /　 <span class="en">1,628 frames</span><span class="zh">1,628 帧</span>　 /　 67.833 s</figcaption></figure>
+      <div class="return"><a class="cta" data-campus href="../cinematic/"><span class="en">Explore the real-time tour</span><span class="zh">进入实时电影巡游</span> →</a><a data-campus href="../?map"><span class="en">Open the map</span><span class="zh">打开校园地图</span> ↗</a></div>
+    </article>
+  </main>
+  <footer>
+    <p class="en">Stills from <em>Paper Fudan II · Between Sun and Moon</em>. The interactive tour uses a separate real-time renderer. The campus model is an artistic reconstruction.</p>
+    <p class="zh">剧照来自《纸上复旦 II · 日月之间》。在线漫游单独实时渲染，校园模型为艺术复原。</p>
+    <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://github.com/realhansguo-ai/fudan-world">Fudan World</a> · <a data-campus href="../model-credits.html#thanks"><span class="en">Campus sources and credits</span><span class="zh">校园来源与致谢</span></a> · <a href="https://github.com/bennix/FudanCampus"><span class="en">Project on GitHub</span><span class="zh">项目源码</span></a></p>
+    <p><span class="en">Film assets</span><span class="zh">影片素材</span> · <a href="https://polyhaven.com/license">Poly Haven</a> / <a href="https://mint.gg/free-3d-models/potted-tulips">Mint</a> (CC0) · <a href="https://sketchfab.com/3d-models/ef18c25e1e094cf99e2b377ad7377d05">1821427398</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, <span class="en">adapted plinth, scale and materials</span><span class="zh">调整基座、尺寸与材质</span>)</p>
+  </footer>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

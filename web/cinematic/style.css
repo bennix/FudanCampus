@@ -28,3 +28,20 @@ nav{margin-left:-10px;gap:7px}nav button{font-size:22px}#stops button{min-width:
 @media(max-height:490px){#hud{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}.walking .pad{bottom:max(14px,env(safe-area-inset-bottom))}}
 
 a.brand{color:inherit;text-decoration:none;pointer-events:auto;min-height:44px}
+
+#film{pointer-events:auto;text-decoration:none;color:inherit;font-size:14px;text-shadow:0 1px 4px #102833;padding:10px}
+#film:hover{text-decoration:underline}
+#language{min-width:64px;padding-inline:10px}
+html:lang(en) .chapter h1{font-family:Georgia,serif;letter-spacing:-.025em}
+html:lang(en) .brand{letter-spacing:0}
+html:lang(en) .brand small{display:none}
+html:lang(en) .overline{letter-spacing:1.5px}
+html:lang(en) .choices button,html:lang(en) #hint{letter-spacing:0}
+@media(max-width:800px){
+ #film{position:fixed;left:20px;top:69px;font-size:12px;padding:5px 0}
+ #language{font-size:12px;min-width:51px;padding:7px}
+ html:lang(en) .choices button{padding:0 13px}
+ html:lang(en) #hint{font-size:11px}
+}
+@media(max-width:420px){.tools #light span{display:none}.brand{letter-spacing:1px;font-size:16px}}
+@media(max-height:480px){#film{top:55px}}

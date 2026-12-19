@@ -100,5 +100,5 @@ export default defineConfig({
     },
     react(),
   ],
-  build: { outDir: 'dist-pages', rollupOptions: { input: { main: path.resolve('index.html'), cinematic: path.resolve('cinematic/index.html') } } },
+  build: { outDir: 'dist-pages', rollupOptions: { input: { main: path.resolve('index.html'), cinematic: path.resolve('cinematic/index.html'), makingOf: path.resolve('making-of/index.html') } } },
 });

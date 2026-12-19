@@ -1,4 +1,14 @@
-# 校园场景复原
+# 复旦大学 · 邯郸校区三维漫游
+
+**中文** · [English](README.en.md)　|　[进入校园](https://bennix.github.io/FudanCampus/?lang=zh) · [实时电影巡游](https://bennix.github.io/FudanCampus/cinematic/?lang=zh) · [《日月之间》制作手记](https://bennix.github.io/FudanCampus/making-of/?lang=zh) · [Making the film](https://bennix.github.io/FudanCampus/making-of/?lang=en)
+
+## 中英双语与影片制作
+
+在首页、三维场景、地图、VR 面板、实时巡游和制作手记内均可切换语言。链接中的 `?lang=zh` 或 `?lang=en` 优先，其次采用本机上次的选择。首次访问时，英文浏览器使用英文，其余默认中文。已选景点、地图坐标与打卡记录使用同一套原始数据。校门匾额、实拍照片、地图原件和历史资料保留原文字。
+
+《纸上复旦 II · 日月之间》的[制作手记](https://bennix.github.io/FudanCampus/making-of/?lang=zh)从校园地图讲到模型定位、PBR 材质、植物替换、运镜、Google Colab 渲染、混音与交付。可在四教花坛拖动对照第 949 帧，也能从剧照跳入对应的实时场景。网站收录了精选静帧，离线电影工程、原曲和影片母版单独保存。
+
+本地预览可在 `web/` 运行 `npm ci` 和 `npx vite --config vite.local.config.ts`。语言选择见 `web/lib/locale.ts`，界面译文和地点名见 `web/lib/copy.ts` 与 `web/lib/places.ts`。新增地点后保留原始编号与名称，补充英文显示名，再运行 `npm run test:language`。网页报告的英文导读与图版链接可从[立面调研](https://bennix.github.io/FudanCampus/elevation-research-report-en.html?lang=en)及[技术报告](https://bennix.github.io/FudanCampus/technical-report-en.html?lang=en)访问。
 
 ## 邯郸校区地图与街景
 

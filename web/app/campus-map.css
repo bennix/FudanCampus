@@ -102,3 +102,10 @@
 @media(max-width:700px) and (max-height:330px){
  main>.campus-compass{display:none}
 }
+
+.campus-map .language-switch{position:absolute;top:14px;right:66px;z-index:2;background:#fff;color:#183f4c;box-shadow:0 1px 6px #273a2928;font-size:13px;padding:11px}
+html:lang(en) .map-menu{gap:9px;overflow:auto}
+html:lang(en) .map-menu button,html:lang(en) .map-menu select{font-size:13px}
+html:lang(en) .map-menu p,html:lang(en) .map-menu small{font-size:13px;line-height:1.4}
+html:lang(en) .map-list{min-height:84px}
+@media(max-width:700px){html:lang(en) .map-list{min-height:0}}

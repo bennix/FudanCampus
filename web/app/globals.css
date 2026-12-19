@@ -70,3 +70,75 @@ nav button{flex:none}
 @media(max-width:520px){.entry-links a{flex:1 1 calc(50% - 6px);justify-content:center;padding:12px 14px}.entry-links a:first-child{flex-basis:100%}}
 .building-label.focused{background:#23493d;color:white;border-color:#f5efd6;opacity:1}
 .building-label.focused .label-id{background:#eae1be;color:#23493d}
+
+/* Language controls stay outside the canvas and its pointer-lock surface. */
+.language-switch{font:600 13px/1.2 system-ui,sans-serif;color:inherit;background:transparent;border:1px solid #62766b80;border-radius:5px;padding:9px 12px;white-space:nowrap}
+.language-switch:is(:hover,:focus-visible){background:#d6e5db;color:#183027}
+header .mark{text-decoration:none}
+.entry-top{display:flex;align-items:center;gap:24px;justify-content:space-between}
+.entry-top .language-switch{border-color:#fff9;background:#0a241d73;color:white;min-height:40px}
+.entry-top .language-switch:is(:hover,:focus-visible){background:#fff;color:#173b30}
+.campus-entry{display:block}
+.entry-content{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(22px,5vh,64px);padding-bottom:max(5vh,24px);max-width:930px}
+.entry-top{margin-bottom:auto;padding-bottom:clamp(24px,8vh,110px)}
+.entry-campus{text-shadow:0 1px 5px #002522}
+.entry-photo,.campus-entry::after{position:fixed}
+.campus-entry::after{background:linear-gradient(0deg,#061f19fa,#061f19ab 43%,#061f1920 82%,#061f1944),linear-gradient(90deg,#071e19bf,transparent 85%)}
+.entry-content h1{margin-top:0}
+.entry-links a{line-height:1.3;text-align:center}
+.film-link{width:fit-content;display:flex;gap:12px;align-items:center;min-height:48px;margin-top:19px;text-decoration:none;color:#fff6dc;font-size:16px}
+.film-link svg{width:35px;flex:none;transition:transform .32s ease}
+.film-link b{font-size:16px;font-weight:400}
+.film-link:hover span,.film-link:focus-visible span{text-decoration:underline;text-underline-offset:5px}
+@media(prefers-reduced-motion:no-preference){.film-link:hover svg{transform:translate(3px,-3px)}}
+.entry-content .entry-contributor{margin-top:8px;max-width:620px}
+:lang(en) .entry-campus{letter-spacing:.06em}
+html:lang(en) .entry-content h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}
+html:lang(en) .entry-content p{line-height:1.55;max-width:35em}
+html:lang(en) .entry-content .entry-contributor{max-width:48em}
+html:lang(en) .viewpoints button{font-size:13px;letter-spacing:0}
+html:lang(en) header h1{letter-spacing:0}
+html:lang(en) .viewpoints{max-width:245px}
+html:lang(en) .label-hint{letter-spacing:0}
+html:lang(en) .walk-actions select{max-width:44vw}
+@media(max-width:1100px){
+  html:lang(en) aside{max-width:calc(100vw - 28px)}
+  html:lang(en) footer span:nth-child(2){display:none}
+}
+@media(max-width:700px){
+  .entry-top{gap:10px;padding-bottom:48px}
+  .entry-campus{font-size:14px}
+  .entry-content{padding-inline:22px}
+  .entry-links{gap:8px;margin-top:20px}
+  .entry-links a{font-size:14px;padding:10px 8px}
+  .film-link{font-size:15px;gap:9px}
+  header{max-width:calc(100vw - 28px);gap:8px}
+  header .language-switch,header .map-open{padding:9px 8px;font-size:12px}
+  header h1{font-size:16px}
+  header p{font-size:10px}
+  html:lang(en) .viewpoints{max-width:none}
+  html:lang(en) aside button,html:lang(en) aside label{padding:8px;font-size:12px}
+  html:lang(en) footer{font-size:10px}
+}
+@media(max-width:440px){
+  header p{display:none}
+  header .mark{display:none}
+  header h1{font-size:15px;letter-spacing:0}
+  html:lang(en) .entry-content h1{font-size:clamp(40px,12.4vw,55px)}
+}
+
+@media(max-width:1050px){
+  html main:not(.walking):not(.vr-active) aside{flex-wrap:nowrap;max-width:calc(100vw - 28px);overflow-x:auto;bottom:49px;scrollbar-width:thin}
+  html main:not(.walking):not(.vr-active) aside>*{white-space:nowrap;flex:none}
+  .field-photos-reopen{bottom:107px}
+  .campus-compass{bottom:108px}
+  .xr-entry{display:none}
+  .xr-entry:enabled{display:block;bottom:160px}
+}
+@media(max-width:440px){
+  header h1 a{color:inherit;text-decoration:none}
+  .entry-top{padding-bottom:38px}
+  .entry-links{grid-template-columns:1fr 1fr;display:grid}
+  .entry-links a:first-child{grid-column:1 / -1}
+  .entry-content .film-link{font-size:14px}
+}

@@ -1,3 +1,6 @@
+import LanguageSwitch from './LanguageSwitch';
+import {ui} from '../lib/copy';
+import {link, say} from '../lib/locale';
 import {useEffect,useRef,useState,type PointerEvent} from 'react';
 import './campus-map.css';
 
@@ -111,7 +114,8 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
  const names=places.map(p=>({x:p.x,z:p.z,width:r*2,height:r*2}));
  names.push({x:here.x,z:here.z,width:r*2.5,height:r*3});
  const textOffset=(p:Place)=>{
-  const width=Array.from(p.name).reduce((n,ch)=>n+(ch.charCodeAt(0)>255?1:.62),0)*font;
+  const width=Array.from(ui(p.name)).reduce((n,ch)=>n+(ch.charCodeAt(0)>255?1:.62),0)*font;
+  if(Math.abs(p.x-view.x)+width/2+font*.4>w/2)return;
   // Leave room for the location arrow when it sits on top of a landmark.
   const gap=Math.hypot(p.x-here.x,p.z-here.z)<r*2 ? 2*r+font : r+font*.82;
   for(const dz of [-gap,gap]){
@@ -121,28 +125,28 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
    return dz;
   }
  };
- const title=(p:Place)=>mapNumber(p.id)?mapNumber(p.id)+' · '+p.name:p.name;
+ const title=(p:Place)=>mapNumber(p.id)?mapNumber(p.id)+' · '+ui(p.name):ui(p.name);
  return <dialog ref={dialog} className="campus-map" aria-labelledby="map-title" onCancel={close}>
-  <button className="map-close" onClick={close} aria-label="关闭校园地图">×</button>
+  <LanguageSwitch/><button className="map-close" onClick={close} aria-label={ui('关闭校园地图')}>×</button>
   <div className="map-menu">
-   <h2 id="map-title">邯郸校区</h2>
-   <p>拖动或缩放地图，点校内任意位置前往。</p>
+   <h2 id="map-title">{ui('邯郸校区')}</h2>
+   <p>{ui('拖动或缩放地图，点校内任意位置前往。')}</p>
    <div className="map-tools">
-    <button onClick={()=>zoom(1.6)} aria-label="放大地图">＋</button><button onClick={()=>zoom(.625)} aria-label="缩小地图">−</button>
-    <button onClick={()=>setView(overview)}>全校</button>
-    <button onClick={()=>setView({x:here.x,z:here.z,zoom:4})}>我的位置</button>
+    <button onClick={()=>zoom(1.6)} aria-label={ui('放大地图')}>＋</button><button onClick={()=>zoom(.625)} aria-label={ui('缩小地图')}>−</button>
+    <button onClick={()=>setView(overview)}>{ui('全校')}</button>
+    <button onClick={()=>setView({x:here.x,z:here.z,zoom:4})}>{ui('我的位置')}</button>
    </div>
-   <div className="map-tabs">{(Object.keys(categories) as (keyof typeof categories)[]).map(k=><button key={k} aria-pressed={category===k} onClick={()=>setCategory(k)}>{k}</button>)}</div>
-   <select aria-label="按建筑前往" value="" onChange={e=>jump(here.places.find(p=>p.id===e.target.value)!)}>
-    <option value="" disabled>按建筑前往 · 全校 {here.places.length} 处</option>
+   <div className="map-tabs">{(Object.keys(categories) as (keyof typeof categories)[]).map(k=><button key={k} aria-pressed={category===k} onClick={()=>setCategory(k)}>{ui(k)}</button>)}</div>
+   <select aria-label={ui('按建筑前往')} value="" onChange={e=>jump(here.places.find(p=>p.id===e.target.value)!)}>
+    <option value="" disabled>{say(`按建筑前往 · 全校 ${here.places.length} 处`,`Find a place · ${here.places.length} locations`)}</option>
     {here.places.map(p=><option key={p.id} value={p.id}>{title(p)}</option>)}
-    <option disabled>97 · 宣传文化干部培训中心（原图位置待核）</option>
+    <option disabled>{ui('97 · 宣传文化干部培训中心（原图位置待核）')}</option>
    </select>
-   <div className="map-list">{places.map(p=><button key={p.id} className={visited.has(p.id)?'done':''} onClick={()=>jump(p)}>{visited.has(p.id)?'✓ ':''}{p.name} ↗</button>)}</div>
-   <small role="status">{notice||'放大可见更多楼名。金色为待打卡地点，绿色为已到访。'}</small>
+   <div className="map-list">{places.map(p=><button key={p.id} className={visited.has(p.id)?'done':''} onClick={()=>jump(p)}>{visited.has(p.id)?'✓ ':''}{ui(p.name)} ↗</button>)}</div>
+   <small role="status">{ui(notice)||ui('放大可见更多楼名。金色为待打卡地点，绿色为已到访。')}</small>
   </div>
   <div className="map-pane">
-   <svg ref={svg} viewBox={[view.x-w/2,view.z-h/2,w,h].join(' ')} aria-label="校园平面图"
+   <svg ref={svg} viewBox={[view.x-w/2,view.z-h/2,w,h].join(' ')} aria-label={ui('校园平面图')}
     onWheel={e=>{const p=world(e.clientX,e.clientY);zoom(Math.exp(-e.deltaY*.002),p.x,p.y);}}
     onPointerDown={e=>{svg.current!.setPointerCapture(e.pointerId);points.current.set(e.pointerId,[e.clientX,e.clientY]);dragged.current=points.current.size>1;}}
     onPointerMove={move} onPointerUp={pick} onPointerCancel={e=>points.current.delete(e.pointerId)}>
@@ -153,9 +157,9 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
       <path d={layers.green} fill="#accc92"/>
       <path d={layers.water} fill="#74aeaa" data-place="49"/>
       <path d={layers.roads} fill="#d6c8b7"/>
-      <path d={layers.basins} data-place="SD" fill="#74aeaa" stroke="#9b9484" strokeWidth=".32" style={{cursor:'pointer'}}><title>日晷与双池</title></path>
+      <path d={layers.basins} data-place="SD" fill="#74aeaa" stroke="#9b9484" strokeWidth=".32" style={{cursor:'pointer'}}><title>{ui('日晷与双池')}</title></path>
       {layers.entry&&<g data-place="56" data-view="library-entry" stroke="#847d70" style={{cursor:'pointer'}}>
-       <title>理科图书馆 · 台阶与坡道</title>
+       <title>{ui('理科图书馆 · 台阶与坡道')}</title>
        <path d={layers.entry} fill="#f6efdd" strokeWidth=".24"/>
        <path d={layers.stairs} fill="none" strokeWidth=".15"/>
       </g>}
@@ -169,14 +173,14 @@ export default function CampusMap({location:here,go,close}:{location:Location;go
      return <g key={p.id} data-place={p.id} transform={`translate(${p.x},${p.z})`} style={{cursor:'pointer'}}>
       <title>{title(p)}</title>
       <circle r={r} fill={visited.has(p.id)?'#137967':'#ef9519'} stroke="white" strokeWidth={r*.24}/>
-      {offset!==undefined&&<text y={offset} dominantBaseline="central" textAnchor="middle" fontSize={font} fontWeight="700" fill="#17354b" stroke="white" strokeWidth={r*.47} paintOrder="stroke">{p.name}</text>}
+      {offset!==undefined&&<text y={offset} dominantBaseline="central" textAnchor="middle" fontSize={font} fontWeight="700" fill="#17354b" stroke="white" strokeWidth={r*.47} paintOrder="stroke">{ui(p.name)}</text>}
      </g>;
     })}
     <path d="M0 -22L16 16L0 10L-16 16Z" transform={`translate(${here.x} ${here.z}) rotate(${here.angle}) scale(${r/13})`} stroke="white" strokeWidth={3} fill="#245bd5" pointerEvents="none"/>
    </svg>
    <strong>▲ N</strong>
-   <span className="map-scale" style={{width:metres*px}} title="按场景距离估算">约 {metres} m</span>
-   <a href="./model-credits.html" target="_blank" rel="noreferrer">© OpenStreetMap 贡献者 · 致谢</a>
+   <span className="map-scale" style={{width:metres*px}} title={ui('按场景距离估算')}>{say('约 ', '≈ ')}{metres} m</span>
+   <a href={link("./model-credits.html")} target="_blank" rel="noreferrer">{ui('© OpenStreetMap 贡献者 · 致谢')}</a>
   </div>
  </dialog>;
 }
