@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "triangles": 493155,
-  "bytes": 17753580,
-  "sha256": "5abc712c5f4d3e1015e2355ccb5c5668d9f33d8caf79d8121b121e351908d0c0",
+  "triangles": 497236,
+  "bytes": 17900496,
+  "sha256": "24f2af07f838d54ae2783dc5f0bc51d0e8af8b74d5dc9f441f9b123e032d68e0",
   "sourceRevisions": [
     [
       "shared-00",
@@ -10,7 +10,7 @@
     ],
     [
       "shared-01",
-      "9f4a8bcd51a8"
+      "855470ed57ee"
     ],
     [
       "shared-04",

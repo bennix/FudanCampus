@@ -20,6 +20,7 @@ for(const a of lod.assets){
   const name=n.getName().toLowerCase();let extras={};for(let o=n;o;o=o.getParentNode())extras={...o.getExtras(),...extras};
   // Match the renderer: replaced legacy buildings must not leave invisible walls.
   if(['shared-02','shared-03'].includes(a.id)&&['3','5','7'].includes(String(extras.building_id??'')))continue;
+  if(/^yan_(vine|foliage|pollen|petal|pads|stem|lettering|tiles|sill|joinery|brass|inscription|interior|stucco)$/.test(name))continue;
   const trunk=/trunk|bark|tree stem/.test(name);
   if(!trunk&&(extras.campusVegetation||/canop|leav|leaf|foliage|blossom|flower|grass|shrub|lotus|lily|twig/.test(name)))continue;
   if(/joint|grout|letter|text|sign|ceiling grid|downlight|pebble|water|glazing|glass/.test(name))continue;

@@ -77,6 +77,12 @@ const finishes = {
   vec3 tint=mix(vec3(.01,.02,.016),vec3(.041,.104,.119),sky);
   diffuseColor.rgb=mix(diffuseColor.rgb,tint,.72);
  `,
+ weatheredWood:`
+  bool post=abs(p.x+214.)>3.8 || abs(fract((p.x+214.)/1.29+.5)-.5)<.054;
+  vec2 uv=abs(n.y)>.75?p.xz:post?vec2(p.x+p.z,p.y):p.yx;
+  float grain=broadGrain(uv*vec2(56.,2.)+broadGrain(uv*4.));
+  diffuseColor.rgb*=.65+.52*grain+.22*fine;
+ `,
  oak:`
   vec2 uv=vec2((p.x+p.z*.48)*1.3,p.y);
   float curl=broadGrain(uv*vec2(21.,2.5));
@@ -189,7 +195,10 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
   m.color.setHex(0xffe4a7);
   return true;
  }
- const kind=name==='ceramic'||name==='74'?'ceramic'
+ const kind=name==='yan_rail'||name==='yan_deck'?'weatheredWood'
+  :name==='yan_arch'||name==='yan_taihu'||name==='yan_shore'||name==='yan_trim'?'granite'
+  :name==='yan_studyGlass'?'panes'
+  :name==='ceramic'||name==='74'?'ceramic'
   :name==='7'||name==='metal panels'?'panel':name==='shutters'?'roller'
   :name==='granite'||name==='dial'||name==='volute'?'granite':name==='dining glass'?'diningGlass':name==='museum glass'?'museumGlass':name==='seal'||name==='gate oak'?'oak':name==='H01'?'greyBrick':name==='still water'?'pond':/^glass$|Dark blue grey glazing|Chemistry glazing|Library green grey glazing/i.test(name)?'panes'
   :/^(Trunk|Tree bark)$/.test(name)?'bark'

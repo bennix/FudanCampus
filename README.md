@@ -4,7 +4,31 @@
 
 **[▶ 观看《纸上复旦 II · 日月之间》](https://bennix.github.io/FudanCampus/?film&lang=zh)**　·　01:08　·　35 MB
 
-[![播放影片，红纸飞机飞过薄暮中的光华楼](web/making-of/stills/dusk.webp)](https://bennix.github.io/FudanCampus/?film&lang=zh)
+[![播放影片，红纸飞机转入燕园](web/making-of/stills/yan-gate.webp)](https://bennix.github.io/FudanCampus/?film&lang=zh)
+
+[走进燕园](https://bennix.github.io/FudanCampus/?view=yanyuan-gate&lang=zh) · [日本研究中心](https://bennix.github.io/FudanCampus/?view=japan&lang=zh) · [木桥与荷塘](https://bennix.github.io/FudanCampus/?view=yanyuan-bridge&lang=zh)
+
+从中轴广场到老校门，跟着红纸飞机从右往左转进燕园门洞。穿过竹影，先见日本研究中心，再到木桥与荷塘。网页漫游同步了影片的门洞、深色弧栏、太湖石、荷花和研究中心南立面。
+
+<details>
+<summary>燕园模型与步行碰撞</summary>
+
+在 web 目录运行下列命令即可从压缩几何数据重建三档模型与步行碰撞。网页构建直接使用已生成的 GLB。
+
+```sh
+node build-fudan-world.mjs --garden-only
+node build-walk-collision.mjs
+npm run test:lod && npm run test:walk
+```
+
+若从本地影片工程重新提取几何，先运行下列命令。影片工程和未压缩中间文件不随网页发布。
+
+```sh
+blender -b --factory-startup --disable-autoexec film.blend --python-exit-code 1 -P ../scripts/export_yan_garden.py -- /tmp/yan-export
+node pack-yan-garden.mjs /tmp/yan-export/film-meshes.bin
+```
+
+</details>
 
 ## 中英双语与影片制作
 

@@ -22,6 +22,7 @@ const names: Record<string, string> = {
   "叶耀珍楼与连廊": "Ye Yaozhen · skywalk",
   "叶耀珍楼（南楼）": "Ye Yaozhen · South Wing",
   "燕园": "Yan Garden",
+  "燕园门洞": "Yan Garden · hexagonal gate",
   "燕园小桥": "Yan Garden · bridge",
   "燕园世纪钟亭": "Centennial Bell Pavilion",
   "老校门": "Old Gate",

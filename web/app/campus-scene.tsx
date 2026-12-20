@@ -39,7 +39,7 @@ const destinations:Record<string,string>={
 const approaches:Record<string,[number,number]>={
  danyuan:[230.4,-246],'danyuan-area':[230.4,-246],'danyuan-door':[230.4,-257.9],sundial:[-39.13,-232.8],'sundial-dial':[-41.25,-233.5],'sundial-pools':[-40,-230],
  library:[-88.5,-77.8],'library-entry':[-88.5,-80.8],
- gate:[-40,26],'yanyuan-bell':[-204.9,-27],history:[-337.5,-114],'history-door':[-337.5,-114],'yizhu-door':[-289.6,-73],yizhu:[-289.6,-82],oldgate:[-259.2,-26],'oldgate-tablet':[-259.2,-36.65],'oldgate-seal':[-259.2,-39],japan:[-229,-33],yanyuan:[-220,-21],
+ gate:[-40,26],'yanyuan-gate':[-221.83,-15.6],'yanyuan-bell':[-204.9,-27],history:[-337.5,-114],'history-door':[-337.5,-114],'yizhu-door':[-289.6,-73],yizhu:[-289.6,-82],oldgate:[-259.2,-26],'oldgate-tablet':[-259.2,-36.65],'oldgate-seal':[-259.2,-39],japan:[-229,-33],yanyuan:[-220,-21],
  yeyaozhen:[69.6,-53.7],'yeyaozhen-rear':[75,-30.5],'yeyaozhen-south':[78.4,-7.6],
  canteen:[-351.2,-483.3],'canteen-door':[-346.2,-484],warehouse:[-364.8,-254],
  gym:[-443,-494],liren:[19,-135],'science-hall':[-39,-246],'tu-library':[430,-59],
@@ -78,6 +78,7 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'叶耀珍楼与连廊',key:'yeyaozhen-rear',p:[38,26,-17],t:[70.4,6.4,-30.5],fov:54},
  {name:'叶耀珍楼（南楼）',key:'yeyaozhen-south',p:[89,9,14],t:[73,7.2,-18],fov:49},
  {name:'燕园',key:'yanyuan',p:[-226,13,-12],t:[-216,2,-29.5],fov:52},
+ {name:'燕园门洞',key:'yanyuan-gate',p:[-222.32,1.64,-13.96],t:[-221.83,1.98,-19.45],fov:46},
  {name:'燕园小桥',key:'yanyuan-bridge',p:[-218,2.35,-20.3],t:[-214,1.32,-30],fov:48},
  {name:'燕园世纪钟亭',key:'yanyuan-bell',p:[-209.1,3.34,-24.47],t:[-204.9,3.36,-33.65],fov:52},
  {name:'老校门',key:'oldgate',p:[-259.2,2,-21.6],t:[-259.2,3.35,-41.6],fov:35},
@@ -251,6 +252,7 @@ export default function CampusScene(){
  // The door, rather than the centre of a footprint or an aerial camera
  // target, defines the direction from each of these sidewalk approaches.
  const faceEntry=(key:string)=>{
+  if(key==='yanyuan-gate'){yaw=0;pitch=.03;}
   if(key.startsWith('history')){yaw=Math.PI/2;pitch=.26;}
   if(key.startsWith('danyuan')){yaw=0;pitch=.16;}
  };
@@ -388,7 +390,7 @@ export default function CampusScene(){
  renderer.domElement.tabIndex=0;refreshLabels();renderer.domElement.style.touchAction='none';
  window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',clearKeys);window.addEventListener('pointerup',clearKeys);document.addEventListener('visibilitychange',clearKeys);renderer.domElement.addEventListener('pointerdown',lookDown);renderer.domElement.addEventListener('pointermove',lookMove);renderer.domElement.addEventListener('pointerup',lookUp);renderer.domElement.addEventListener('contextmenu',preventContext);
 
- const manifestUrl='/campus-lod.json';
+ const manifestUrl='/campus-lod.json?v=yan-garden';
  const prepare=(group:THREE.Group)=>{
   const assetId=String(group.userData.lodAssetId??'');
   const claimed=['buildings-46','buildings-51','shared-claimed-46-51-landscape'].includes(assetId);

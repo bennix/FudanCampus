@@ -83,21 +83,21 @@
       "tiers": [
         {
           "url": "models/handan/district-01-far.glb",
-          "revision": "9f4a8bcd51a8",
-          "bytes": 684972,
-          "triangles": 45188
+          "revision": "855470ed57ee",
+          "bytes": 944336,
+          "triangles": 65749
         },
         {
           "url": "models/handan/district-01-medium.glb",
-          "revision": "b9d9f0a09b54",
-          "bytes": 1163448,
-          "triangles": 82568
+          "revision": "1c59c7839201",
+          "bytes": 1974852,
+          "triangles": 142062
         },
         {
           "url": "models/handan/district-01-near.glb",
-          "revision": "18cd24cbd8b6",
-          "bytes": 2420316,
-          "triangles": 171764
+          "revision": "f1a9a6dc2d34",
+          "bytes": 4065456,
+          "triangles": 306457
         }
       ]
     },

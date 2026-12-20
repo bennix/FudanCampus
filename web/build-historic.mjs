@@ -58,7 +58,7 @@ export function historicDistrict({garden,tier,box,frame,face,slab,shell,edges,pa
     const x=(j+.5-count/2)*step;
     trim(f,x-step/2+.09,4,.16,.17,7.18,.36);
     for(const y of [2.05,5.54]){
-     if(normal>.95&&y<3&&x>3&&x<7.4)continue;
+     if(normal>.95)continue; // The film mesh supplies the south glazing and timber grid.
      sash(f,x,y,step*.63,2.19,0x4a4942,3,.079);
      if(tier)for(const dy of [-.52,0])pane(f,x,y+dy,.13,step*.65,.049,ink);
     }
@@ -82,13 +82,13 @@ export function historicDistrict({garden,tier,box,frame,face,slab,shell,edges,pa
     const h=2.66-Math.abs(j)*.224;
     trim(g,.34*j,7.6+h/2,.05,.038,h,.05,0x70665b);
    }
-   sash(g,0,8.47,2,.98,wood,5,.12);
+   if(s<0)sash(g,0,8.47,2,.98,wood,5,.12);
   }
   for(let i=0;i<3;i++)pave(portal,0,.325+i*.13,1.48,6.78-i*.64,.15,3.36-i*.46);
-  sash(portal,0,2.02,3.53,2.77,ink,5,.4);
+
   for(const x of [-2.33,-1.96,1.96,2.33])trim(portal,x,2.18,1.74,.26,3.05,.28);
   trim(portal,0,3.63,1.28,5.4,.35,2.4);
-  trim(portal,0,3.63,2.51,3.3,.36,.075,wood);
+
   roof(sub(portal,0,1.32),3.11,1.55,3.94,.71,1.23,tiles,.27);
   return 10.92;
  }
@@ -455,52 +455,12 @@ export function historicDistrict({garden,tier,box,frame,face,slab,shell,edges,pa
  function pond(){
   slab('lawn',0x75944a,garden.grass[0],.105,garden.grass.slice(1));
   slab('still water',0x316567,garden.pond,.013);
-  let seed=0;
-  for(const {f,w} of edges(garden.pond)){
-   const count=Math.ceil(w/.78);
-   for(let j=0;j<count;j++){
-    const p=f(w*((j+.5)/count-.5),0,-.09);
-    if(Math.abs(p.z+29)<1.39)continue;
-    const r=.41+.2*Math.pow(Math.sin(seed*1.6),2);
-    stone(p.x,-.09,p.z,r,r*(.87+.51*Math.sin(seed*4)**2),seed++);
-    if(j%2===0)tuft(f(w*(j/count-.5),.34,-.48),.68,.53,0x537031,4);
-   }
-  }
-  // The low arch spans the narrow waist. Top faces form the walk surface.
-  const p=(x,z,y)=>v(-214+x,.148+.71*(1-(x/4)**2)+y,-29+z);
-  const count=tier?36:16;
-  for(let j=0;j<count;j++){
-   const x=-4+8*j/count,b=x+8/count;
-   face('bridge',j%2?0x81472d:0x764027,p(x,1,0),p(b,1,0),p(b,-1,0),p(x,-1,0));
-   for(const s of [-1,1]){
-    face('bridge',grey,p(x,s,0),p(x,s,-.22),p(b,s,-.22),p(b,s,0));
-    for(const h of [.16,.52,.66])beam('timber',h===.66?0xbf713a:0x934722,p(x,.94*s,h),p(b,.94*s,h),.145);
-   }
-  }
-  for(const s of [-1,1])for(let i=-4;i<=4;i++)beam('timber',wood,p(i,.94*s,.015),p(i,.94*s,.67),.116);
-  for(let i=0;i<43;i++){
-   const x=-214+Math.sin(i*4.4)*2.68,z=(i%2?-33.49:-24.03)+Math.cos(i*2.3)*1.39;
-   const r=.16+.14*Math.sin(9*i)**2;
-   const pad=frame([x,z],i*2.4);
-   for(let j=1;j<9;j++){
-    const a=t=>pad(Math.sin(t*.698)*r,.053+.016*Math.sin(t+i),Math.cos(t*.698)*r);
-    face('flower',i%2?0x609046:0x668c4b,pad(0,.036),a(j),a(j+1));
-    if(i%6===0)face('flower',0xe4a1ac,pad(0,.05),pad(.14*Math.sin(j),.22,.14*Math.cos(j)),pad(.14*Math.sin(j+1),.22,.14*Math.cos(j+1)));
-   }
-  }
-  for(let i=0;i<13;i++){
-   const x=-214+Math.sin(i)*3.33,z=-35.6-Math.cos(i*2)*.94;
-   stone(x,.09,z,.79+.23*Math.cos(i),.78+1.57*Math.sin(i*3.8)**2,i);
-  }
+  // The film geometry now supplies the arched deck, shore, Taihu rocks and lotus.
   for(let i=0;i<14;i++){
    if(i===3||i===4)continue;
    const a=i*.476;
    tuft(v(-204.9+3.46*Math.cos(a),.77,-33.65+3.23*Math.sin(a)),1.13,.88,0x426c2a,6);
    if(i<8)tuft(v(-217+i,.61,-36.96),1.46,1.09,0x46702d,6);
-  }
-  for(let j=0;j<5;j++){
-   const x=-212.4+j*.125;
-   face('bridge waterfall',j%2?0x97bdb5:0x709898,v(x,.064,-33.93),v(x+.15,.064,-33.93),v(x+.15,1.48,-35.14),v(x,1.48,-35.14));
   }
  }
  function belfry(){
@@ -527,7 +487,7 @@ export function historicDistrict({garden,tier,box,frame,face,slab,shell,edges,pa
  pave(frame([-228,-40.15]),0,.206,0,3.61,.16,3.24);
  oldGate();pond();belfry();
  for(const [i,[x,z,h]] of [
-  [-246,-40,10],[-244,-27,9],[-242,-17,13],[-232,-16,10],[-229,-23,6],[-224,-15,9],
+  [-246,-40,10],[-244,-27,9],[-242,-17,13],[-232,-16,10],[-229,-23,6],[-229.1,-15,9],
   [-221,-36,8],[-215,-41,11],[-209,-39,11],[-203,-39,13],[-198,-31,8],[-199,-19,12],
   [-206,-16,9],[-211,-14,8],[-247,-15,9],[-253,-18,11]
  ].entries())(i%3===0?planeTree:tree)([x,z,h],i,false);
@@ -535,8 +495,8 @@ export function historicDistrict({garden,tier,box,frame,face,slab,shell,edges,pa
   const x=-218.6+i*1.94;
   tuft(v(x,1.72,-40+.74*Math.sin(i*7)),2.56,2.22,0x386039,7);
  }
- for(let j=0;j<9;j++)hedge(-248+j*5.4,-14.57,5.11,1.08,j%2===0);
- for(const [x,z] of [[-243,-35.8],[-227,-21],[-221,-18],[-222,-40],[-206,-21],[-198,-24],[-250,-34]])lamp(x,z);
+ for(let j=0;j<9;j++)if(j!==5)hedge(-248+j*5.4,-14.57,5.11,1.08,j%2===0);
+ for(const [x,z] of [[-243,-35.8],[-227,-21],[-215,-17.4],[-222,-40],[-206,-21],[-198,-24],[-250,-34]])lamp(x,z);
  // Upright bamboo canes on the western garden path.
  for(let i=0;i<(tier?42:12);i++){
   const x=-247.3+Math.sin(i*2.3)*1.08,z=-27+Math.cos(i)*5.36,h=3.7+1.33*Math.cos(i*4.2);

@@ -4,9 +4,33 @@
 
 **[▶ Watch Paper Fudan II · Between Sun and Moon](https://bennix.github.io/FudanCampus/?film&lang=en)**　·　01:08　·　35 MB
 
-[![Play the film · A red paper plane passes Guanghua Towers at dusk](web/making-of/stills/dusk.webp)](https://bennix.github.io/FudanCampus/?film&lang=en)
+[![Play the film · A red paper plane enters Yan Garden](web/making-of/stills/yan-gate.webp)](https://bennix.github.io/FudanCampus/?film&lang=en)
+
+[Enter Yan Garden](https://bennix.github.io/FudanCampus/?view=yanyuan-gate&lang=en) · [Center for Japanese Studies](https://bennix.github.io/FudanCampus/?view=japan&lang=en) · [Bridge and lotus pond](https://bennix.github.io/FudanCampus/?view=yanyuan-bridge&lang=en)
+
+Follow the red plane from the plaza past the old gate and through the hexagonal doorway. The Center for Japanese Studies appears behind the bamboo before the camera turns to the pond. The tour now shares the film’s gate, arched bridge, Taihu rocks, lotuses and south façade.
 
 FudanCampus reconstructs the Handan campus of Fudan University in Shanghai. It combines a virtual walk, a map, an orbit camera and a real-time tour. The models cover the main grounds and the east, north and south areas. This is a community reconstruction. Building names span different map editions. Heights, landscaping, entrances and footpaths may differ from the campus today. Use the map to explore the model. It is unsuitable for real-world navigation or surveying.
+
+<details>
+<summary>Yan Garden models and walking collisions</summary>
+
+Run these commands in web/ to rebuild the three levels of detail and the walking mesh from the compressed geometry. The Pages build uses the checked-in GLBs.
+
+```sh
+node build-fudan-world.mjs --garden-only
+node build-walk-collision.mjs
+npm run test:lod && npm run test:walk
+```
+
+To extract the geometry again from the local film project, run these commands first. The offline scene and temporary meshes stay out of the web distribution.
+
+```sh
+blender -b --factory-startup --disable-autoexec film.blend --python-exit-code 1 -P ../scripts/export_yan_garden.py -- /tmp/yan-export
+node pack-yan-garden.mjs /tmp/yan-export/film-meshes.bin
+```
+
+</details>
 
 ## Choose a way to visit
 

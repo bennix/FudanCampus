@@ -1,3 +1,4 @@
+import {addGarden,gardenMaterial} from './build-yan-garden.mjs';
 import {fifthStairs} from './lib/fifth-stairs.mjs';
 import {fifthFlights} from './build-fifth-stairs.mjs';
 import {canteen,warehouse} from './build-north-services.mjs';
@@ -592,6 +593,7 @@ function district({id,ring,floors,hip}){
  return pitched?hipRoof(ring,height):height;
 }
 async function writeTier(key){
+ if(key==='district-01')addGarden(tier,face,batches);
  for(const [group,b] of batches){
   const node=doc.createNode(group);
   if(/^[NSAH]?\d+[A-Z]?$/.test(group))node.setExtras({building_id:group});
@@ -604,6 +606,7 @@ async function writeTier(key){
     .setAttribute('NORMAL',acc('VEC3',new Float32Array(b.normal)))
     .setAttribute('COLOR_0',acc('VEC3',new Uint8Array(b.color)).setNormalized(true))
     .setIndices(acc('SCALAR',new Uint32Array(b.indices)));
+  if(group.startsWith('yan_'))gardenMaterial(group,material);
   if(group==='still water')material.setRoughnessFactor(.23).setMetallicFactor(.22);
   if(group==='lantern')material.setEmissiveFactor([.92,.76,.46]);
   if(group==='flower')material.setDoubleSided(true);
@@ -682,7 +685,8 @@ function region(b){
  const [x,z]=mean(b.ring);
  return x>280?'shared-04':x< -130&&z> -184?'shared-01':'shared-02';
 }
-for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
+const gardenOnly=process.argv.includes('--garden-only');
+for(const id of gardenOnly?['shared-01']:['buildings-3','shared-01','shared-02','shared-04']){
  const asset=lod.assets.find(a=>a.id===id),key=id==='buildings-3'?'gym':'district-'+id.slice(-2);
  const tiers=[];
  const group=plots.filter(b=>b.id!=='74'&&region(b)===id);
@@ -718,6 +722,12 @@ for(const id of ['buildings-3','shared-01','shared-02','shared-04']){
  for(const end of ['min','max'])bounds[end]=bounds[end].map((n,i)=>n+asset.position[i]);
  asset.bounds=bounds;
  console.log(key,group.length,tiers.map(t=>[t.triangles,t.bytes]));
+}
+if(gardenOnly){
+ const original=read('campus-lod.json');
+ original.assets.find(a=>a.id==='shared-01').tiers=lod.assets.find(a=>a.id==='shared-01').tiers;
+ fs.writeFileSync(new URL('campus-lod.json',pub),JSON.stringify(original,null,2)+'\n');
+ process.exit(0);
 }
 // Supersede all three versions together so a quality change cannot bring
 // back a missing wall or the former second copy of the round building.

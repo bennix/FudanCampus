@@ -21,7 +21,6 @@ function westCampusSigns(){
  c.fillStyle='#bba377';
  print('學大旦復',107,288,80,132);
  c.fillStyle='#e2bb75';
- print('日本研究中心',52,283,224,76);
  c.fillStyle='#56381c';
  print('復旦大學校史館',61,964,261,70,true);
  c.fillStyle='#ffda83';
@@ -38,7 +37,6 @@ function westCampusSigns(){
   const angle=dir>0?0:Math.PI;
   sign(-259.2,4.33,-41.6+dir*.624,angle,2.88,.77,0,0,576,157);
  }
- sign(-227.97,3.63,-39.915,0,3,.36,0,182,566,83);
  sign(-342.18,8.41,-107.05,Math.PI/2,.858,5.38,918,4,82,504);
  const geom=new THREE.BufferGeometry();
  geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));

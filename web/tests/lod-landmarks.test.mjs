@@ -285,3 +285,17 @@ test('crowns on the two verge strips clear the angled windows even in the far ti
   assert(count>100&&low>9&&high<22.8,JSON.stringify({count,low,high}));
  }
 });
+
+test('Yan Garden keeps its passage, arch and study windows through all three tiers',async()=>{
+ for await(const scene of models('shared-01')){
+  const bounds=key=>new Box3().setFromObject(scene.getObjectByName('yan_'+key));
+  const wall=scene.getObjectByName('yan_wall');
+  const ray=x=>new Raycaster(new Vector3(x,1.65,-16),new Vector3(0,0,-1),0,5);
+  assert.equal(ray(-221.83).intersectObject(wall).length,0);
+  assert(ray(-224).intersectObject(wall).length>0);
+  assert(bounds('deck').max.y>.86 && bounds('arch').min.y<0);
+  assert(bounds('rail').max.y>1.5 && bounds('studyGlass').max.y>8.9);
+  assert(bounds('taihu').max.y>4 && bounds('petal').max.y>.29);
+  assert(bounds('pads').min.z< -31 && bounds('pads').max.z> -23);
+ }
+});

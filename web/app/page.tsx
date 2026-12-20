@@ -34,6 +34,7 @@ export default function Home(){
       <div className="entry-links">
         <a href={link('./cinematic/')}>{say('观看实时电影巡游','Start the live tour')} <span aria-hidden="true">→</span></a>
         <a href={link('?walk')}>{say('开始步行漫游','Walk the campus')}</a>
+        <a href={link('?view=yanyuan-gate')}>{say('走进燕园','Enter Yan Garden')}</a>
         <a href={link('?map')}>{ui('校园地图')}</a>
         <a href={link('?view=overview')}>{say('校园鸟瞰','Aerial view')}</a>
         <a href={link('?view=wenke')}>{ui('邯郸路南侧')}</a>

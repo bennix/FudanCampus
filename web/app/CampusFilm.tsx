@@ -3,8 +3,8 @@ import {useEffect, useRef, useState} from 'react';
 import {language, link, say} from '../lib/locale';
 import LanguageSwitch from './LanguageSwitch';
 
-const poster = new URL('../making-of/stills/dusk.webp', import.meta.url).href;
-const source = './between-sun-and-moon.mp4';
+const poster = new URL('../making-of/stills/yan-gate.webp', import.meta.url).href;
+const source = './between-sun-and-moon.mp4?v=yan-garden';
 
 export default function CampusFilm() {
   const dialog = useRef<HTMLDialogElement>(null);
