@@ -30,11 +30,11 @@ The [central plaza statue](https://sketchfab.com/3d-models/ef18c25e1e094cf99e2b3
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via the [Fudan World GIS snapshot](https://github.com/realhansguo-ai/fudan-world/tree/def48a4ff7f7b3ecd2bfad98c16e91c82d34e0b9/gis). The filtered and transformed north, south, main and campus plan datasets are available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The [credits page](https://bennix.github.io/FudanCampus/model-credits-en.html?lang=en#data) provides downloads and distinguishes those databases from software, art and photographs.
 
-## Film stills · 影片剧照
+## Film and stills · 影片与剧照
 
-The production journal contains selected frames from *Paper Fudan II · Between Sun and Moon*. The code license does not grant rights to the film, music, marks or third-party material. The film uses [Poly Haven](https://polyhaven.com/license) trees, shrubs, rough wood, rock and ground cover, and Mint’s [Potted Tulips](https://mint.gg/free-3d-models/potted-tulips) and [White Lotus Flower](https://mint.gg/free-3d-models/white-lotus-flower) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The statue and map credits above apply where visible.
+The site presents a web edition and selected frames from *Paper Fudan II · Between Sun and Moon*. The code license does not grant rights to the film, music, marks or third-party material. The film uses [Poly Haven](https://polyhaven.com/license) trees, shrubs, rough wood, rock and ground cover, and Mint’s [Potted Tulips](https://mint.gg/free-3d-models/potted-tulips) and [White Lotus Flower](https://mint.gg/free-3d-models/white-lotus-flower) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The statue and map credits above apply where visible.
 
-制作手记使用《纸上复旦 II · 日月之间》精选静帧。代码许可不授予影片、音乐、标识或第三方素材的使用权。片中另使用 Poly Haven 与 Mint 提供的 CC0 植物、木材和山石素材，雕像与地图按各自许可署名。
+网站提供《纸上复旦 II · 日月之间》网页播放版和精选剧照。代码许可不授予影片、音乐、标识或第三方素材的使用权。片中另使用 Poly Haven 与 Mint 提供的 CC0 植物、木材和山石素材，雕像与地图按各自许可署名。
 
 ## 毛主席雕塑像（58 号）
 

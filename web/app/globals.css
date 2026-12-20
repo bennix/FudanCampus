@@ -142,3 +142,39 @@ html:lang(en) .walk-actions select{max-width:44vw}
   .entry-links a:first-child{grid-column:1 / -1}
   .entry-content .film-link{font-size:14px}
 }
+
+/* The film shares the journal's dusk frame. Only playback requests the MP4. */
+.film-preview{display:flex;align-items:center;gap:16px;width:fit-content;margin-top:22px;text-decoration:none;color:#fff8e9}
+.film-frame{position:relative;flex:none;display:grid;place-items:center;border:1px solid #ffefd782;border-radius:4px;overflow:hidden}
+.film-frame img{display:block;width:138px;aspect-ratio:20/9;object-fit:cover}
+.film-preview small{display:block;font:600 12px/1.5 system-ui,sans-serif;color:#ffdda9;letter-spacing:.07em}
+.film-preview strong,#film-title{display:block;font:500 24px/1.2 Georgia,"Songti SC",serif}
+.film-preview strong{margin-top:4px}
+.film-play{position:absolute;display:grid;place-items:center;width:36px;aspect-ratio:1;border-radius:50%;background:#081c188c;border:1px solid #fff9ec;color:#fff9ec}
+.film-play:after{content:"";margin-left:8%;border-block:5px solid transparent;border-left:8px solid currentColor}
+.film-preview:is(:hover,:focus-visible) .film-play,.film-start:is(:hover,:focus-visible) .film-play{background:#fff9ec;color:#17372c}
+.film-player{margin:auto;padding:0;border:0;width:min(1280px,94vw);max-width:none;max-height:96dvh;background:#0c1b17;color:#fff9ec;box-shadow:0 12px 62px #0007}
+.film-player::backdrop{background:#03100dee}
+.film-bar{display:flex;align-items:center;gap:16px;font-size:14px;padding:10px 18px;font-variant-numeric:tabular-nums;justify-content:space-between}
+#film-title{margin-right:auto}
+.film-bar a{color:#ffdda9;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:36px}
+.film-bar .language-switch{border-color:#fffc}
+.film-close{border:0;font-size:28px;width:42px;height:42px;color:inherit;background:none}
+.film-close:hover{color:#ffdda9}
+.film-screen{position:relative;background:#000}
+.film-screen video{display:block;width:100%;aspect-ratio:20/9;max-height:calc(96dvh - 126px);object-fit:contain}
+.film-start,.film-fallback{position:absolute;inset:0;display:grid;place-items:center;background:#04110c29;border:none;width:100%;color:inherit}
+.film-start:focus-visible{outline:0}
+.film-start:focus-visible .film-play{outline:2px solid white;outline-offset:4px}
+.film-start .film-play{width:clamp(48px,6vw,80px)}
+.film-start .film-play:after{border-width:10px 0 10px 16px}
+.film-fallback{background:#071611d9}
+@media(max-width:540px){
+ .film-preview{gap:12px;margin-top:16px;text-shadow:0 1px 5px #031510}
+ .campus-entry::after{background:linear-gradient(0deg,#061f19f5,#061f198c 63%,#061f194d),linear-gradient(90deg,#071e198c,transparent)}
+ .film-frame img{width:clamp(90px,29vw,124px)}
+ .film-preview strong,#film-title{font-size:clamp(17px,5.15vw,22px)}
+ .film-preview small{font-size:11px;letter-spacing:.02em}
+ .film-player{width:100vw}
+ .film-bar{gap:8px;padding-inline:12px;font-size:13px}
+}

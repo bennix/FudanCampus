@@ -22,6 +22,8 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1.03;letter-spacing:-
 h1{font-size:clamp(55px,6.9vw,104px);margin:26px 0}
 h1 em{color:#ffdda9}
 html:lang(zh) :is(h1,h2){letter-spacing:.035em;line-height:1.22}
+.watch-film{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:10px 18px;font-size:15px;font-weight:600;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:4px}
+.watch-film:hover,.watch-film:focus-visible{background:#ffdda9}
 .cover p{font-size:clamp(17px,1.45vw,24px);line-height:1.52}
 .cover .kicker,.number,nav,figcaption,caption{font-size:12px;font-weight:650;letter-spacing:.065em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .cover .kicker{letter-spacing:.16em;color:#ffdda9}

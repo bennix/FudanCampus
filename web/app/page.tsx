@@ -2,6 +2,7 @@
 import {lazy, Suspense, useEffect, useState, useSyncExternalStore} from 'react';
 import {language, link, onLanguage, say} from '../lib/locale';
 import {ui} from '../lib/copy';
+import CampusFilm from './CampusFilm';
 import LanguageSwitch from './LanguageSwitch';
 
 const CampusScene=lazy(() => import('./campus-scene'));
@@ -16,8 +17,8 @@ export default function Home(){
   useEffect(()=>{
     document.title = say('复旦大学 · 邯郸校区｜三维校园漫游','Fudan University · Handan Campus in 3D');
     document.querySelector('meta[name="description"]')?.setAttribute('content',say(
-      '从复旦大学邯郸校区的正门走到光华楼。浏览校园地图、实时巡游，或阅读《日月之间》的制作手记。',
-      'Explore Fudan University’s Handan campus on foot, by map or on a real-time 3D tour. See how we filmed Between Sun and Moon.'
+      '从复旦大学邯郸校区的正门走到光华楼。浏览校园地图、实时巡游，观看短片《日月之间》或阅读制作手记。',
+      'Explore Fudan University’s Handan campus on foot, by map or on a real-time 3D tour. Watch Between Sun and Moon and see how we made the film.'
     ));
   },[lang]);
   if(exploring===null)return null;
@@ -28,6 +29,7 @@ export default function Home(){
       <div className="entry-top"><div className="entry-campus">{say('复旦大学 · 邯郸校区','Fudan University · Handan Campus')}</div><LanguageSwitch/></div>
       <h1>{say('校园漫游','Campus Tour')}</h1>
       <p>{say('跟随镜头穿过光华楼、东花园春樱、复旦校门与曦园。途中可以随时接过镜头，环顾四周，或落地步行。','Follow the camera past the twin towers, cherry blossoms and garden paths. Take control at any point to look around or continue on foot.')}</p>
+      <CampusFilm/>
       <ol className="entry-stops" aria-label={say('电影巡游七景','Seven stops on the tour')}>{stops.map(n=><li key={n}>{ui(n)}</li>)}</ol>
       <div className="entry-links">
         <a href={link('./cinematic/')}>{say('观看实时电影巡游','Start the live tour')} <span aria-hidden="true">→</span></a>

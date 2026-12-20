@@ -2,6 +2,10 @@
 
 [中文](README.md) · **English**　|　[Explore the campus](https://bennix.github.io/FudanCampus/?lang=en) · [Map](https://bennix.github.io/FudanCampus/?map&lang=en) · [Seven-stop tour](https://bennix.github.io/FudanCampus/cinematic/?lang=en) · [Making the film](https://bennix.github.io/FudanCampus/making-of/?lang=en)
 
+**[▶ Watch Paper Fudan II · Between Sun and Moon](https://bennix.github.io/FudanCampus/?film&lang=en)**　·　01:08　·　35 MB
+
+[![Play the film · A red paper plane passes Guanghua Towers at dusk](web/making-of/stills/dusk.webp)](https://bennix.github.io/FudanCampus/?film&lang=en)
+
 FudanCampus reconstructs the Handan campus of Fudan University in Shanghai. It combines a virtual walk, a map, an orbit camera and a real-time tour. The models cover the main grounds and the east, north and south areas. This is a community reconstruction. Building names span different map editions. Heights, landscaping, entrances and footpaths may differ from the campus today. Use the map to explore the model. It is unsuitable for real-world navigation or surveying.
 
 ## Choose a way to visit
@@ -25,7 +29,7 @@ FudanCampus reconstructs the Handan campus of Fudan University in Shanghai. It c
 
 The [production journal](https://bennix.github.io/FudanCampus/making-of/?lang=en) follows the red paper plane from a printed map to a 67.833-second film. It includes frames from the final edit, links to matching interactive views, a draggable planting comparison and a shot-by-shot record of the final render pass.
 
-We used the campus layouts and models as a starting point for a separate Blender 5.1 Cycles scene. We worked on brick, rough wood, glass and brass, rebuilt planting around the camera paths and timed the cameras to the score. Google Colab rendered 459 revised frames on T4 and L4 GPUs. The remaining 1,169 frames came from the previous ungraded sequence. We verified the 16-bit PNG files, graded the edit, added titles and sound and checked the QR code after encoding. The live browser tour has its own camera paths, materials and detail budget. The site includes selected stills. The film master, soundtrack and offline Blender production files remain separate.
+We used the campus layouts and models as a starting point for a separate Blender 5.1 Cycles scene. We worked on brick, rough wood, glass and brass, rebuilt planting around the camera paths and timed the cameras to the score. Google Colab rendered 459 revised frames on T4 and L4 GPUs. The remaining 1,169 frames came from the previous ungraded sequence. We verified the 16-bit PNG files, graded the edit, added titles and sound and checked the QR code after encoding. The live browser tour has its own camera paths, materials and detail budget. The site includes the full film in a compact web edition and selected stills. The master, standalone soundtrack and offline Blender files are stored separately.
 
 ## Run the web project
 
