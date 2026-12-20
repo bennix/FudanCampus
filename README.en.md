@@ -116,7 +116,7 @@ The [Chinese project record](README.md) contains building-specific regeneration 
 
 ## Sources and licensing
 
-See [Licensing](LICENSING.md), [GPL-3.0-only](LICENSE) and [model credits and downloads](https://bennix.github.io/FudanCampus/model-credits-en.html?lang=en). Original code by bennix, third-party models and the map databases have distinct terms. Map data © OpenStreetMap contributors, via Guo Haobo’s [Fudan World](https://github.com/realhansguo-ai/fudan-world), under ODbL 1.0. See the [production journal](https://bennix.github.io/FudanCampus/making-of/?lang=en#planting) for additional film assets.
+See [Licensing](LICENSING.md), [MITNC-1.0](LICENSE) and [model credits and downloads](https://bennix.github.io/FudanCampus/model-credits-en.html?lang=en). Original code by bennix, third-party models and the map databases have distinct terms. Map data © OpenStreetMap contributors, via Guo Haobo’s [Fudan World](https://github.com/realhansguo-ai/fudan-world), under ODbL 1.0. See the [production journal](https://bennix.github.io/FudanCampus/making-of/?lang=en#planting) for additional film assets.
 
 ## Official distribution territory and assumption of risk
 
