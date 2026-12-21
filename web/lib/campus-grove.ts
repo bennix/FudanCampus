@@ -5,7 +5,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 // Keep every original mesh available for aerial views and slow connections.
 // A plant ID covers both the old trunk and all its sprays. Only remove them
 // when a complete replacement is actually being drawn at the same location.
-type Plant=[number,number,number,number,number,number];
+type Plant=[number,number,number,number,number,number,('tulip'|'redTip'|'evergreen')?];
 type Choice={group:T.Object3D,id:number,p:Plant,d:number};
 type Batch={mesh:T.InstancedMesh,local:T.Matrix4};
 // Irregular bark ridges in world metres. Thin leaves receive a small
@@ -108,25 +108,35 @@ export function campusGrove(scene:T.Scene,mobile:boolean,redraw:()=>void){
   const next=new Map<T.Object3D,Set<number>>();
   let treeBudget=mobile?520000:1510000,shrubBudget=mobile?235000:540000;
   for(const {group,id,p,d} of options.sort((a,b)=>a.d-b.d)){
-   const [x,y,z,r,h,tint]=p;
+   const [x,y,z,r,h,tint,bed]=p;
    const budget=r?shrubBudget:treeBudget;
    const near=d<(r?Math.max(3.8,r*8):18)*(mobile?.58:1);
    let key:string;
-   if(r<0)key='bed';
+   if(bed){
+    // A single quality choice for the entire bed avoids partial replacement.
+    const detail=Math.hypot(camera.position.x+40,camera.position.z+60)<(mobile?6:25);
+    key=bed+Number(detail);
+    if(bed==='tulip')key+=Math.floor(1.49+1.49*Math.sin(x*2.1+z*.92+Math.sin(id)*1.27));
+   }
    else if(!r)key=near&&budget>650000?'tree1':d>36||budget<175000?'treeFar':'tree0';
    else key=(r<.62&&d>5)||budget<172000?'bush':near?'shrub1':'shrub0';
    const {mesh,local}=batches.get(key)!,cost=mesh.geometry.index!.count/3;
-   if(budget<cost||mesh.count>=mesh.instanceMatrix.count)continue;
-   if(r)shrubBudget-=cost;else treeBudget-=cost;
+   if((!bed&&budget<cost)||mesh.count>=mesh.instanceMatrix.count)continue;
+   if(!bed){if(r)shrubBudget-=cost;else treeBudget-=cost;}
    const a=x*37.42+z*15.17;
    const width=r?Math.abs(r)*(key==='bush'?1.2:.96):h*.086;
    position.set(x,y,z).add(group.position);
    rotation.setFromAxisAngle(yAxis,a);
    scale.set(width*(1+.1*Math.sin(a)),r?h*.97:h*.094,width);
-   mesh.setMatrixAt(mesh.count,matrix.compose(position,rotation,scale).multiply(local));
+   if(bed==='tulip')scale.set(1,.96+.115*Math.sin(a*2.37),1);
+   matrix.compose(position,rotation,scale);
+   if(bed==='tulip'){
+    matrix.elements[1]-=.13*matrix.elements[2];
+    matrix.elements[9]-=.13*matrix.elements[10];
+   }
+   mesh.setMatrixAt(mesh.count,matrix.multiply(local));
    color.setHex(tint).multiplyScalar(2.6).lerp(white,.68);
-   if(r>0&&(tint===0x7a493d||tint===0x583e36))color.setRGB(1.4,.28,.64);
-   if(r<0)color.setRGB(1,.72+.26*Math.sin(a),.87);
+   if(bed)color.setRGB(.92+.12*Math.sin(a),.91+.14*Math.cos(a),.92+.11*Math.sin(a));
    mesh.setColorAt(mesh.count++,color);
    if(!next.has(group))next.set(group,new Set());
    next.get(group)!.add(id);

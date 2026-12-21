@@ -354,9 +354,14 @@ test('3D plant meshes have opaque surfaces and all original sprays are addressab
  const data=await readFile(new URL('../lib/botany.glb',import.meta.url));
  const {scene}=await loader.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'');
  const count=name=>scene.getObjectByName(name).geometry.index.count/3;
- for(const name of ['bed','bush','treeFar','tree0','tree1','shrub0','shrub1']){
+ for(const name of ['tulip00','tulip10','redTip1','evergreen1','bush','treeFar','tree0','tree1','shrub0','shrub1']){
   const m=scene.getObjectByName(name).material;
   assert(!m.map&&!m.alphaMap&&!m.transparent&&m.alphaTest===0);
+ }
+ for(const name of ['tulip10','tulip11','tulip12']){
+  const box=new Box3().setFromObject(scene.getObjectByName(name),true);
+  assert(box.min.y<0&&box.max.y>.34&&box.max.y<.61);
+  assert(count(name)>=3000);
  }
  assert(count('tree1')>180000&&count('tree0')<40000&&count('shrub1')>count('shrub0'));
  for(const asset of ['shared-01','shared-02','shared-south-avenues','shared-south-landscape',
@@ -364,7 +369,14 @@ test('3D plant meshes have opaque surfaces and all original sprays are addressab
   for await(const group of models(asset)){
    const plants=group.userData.plantings,seen=new Set();
    assert(plants.length>0,asset);
-   if(asset==='shared-south-avenues')assert.equal(plants.filter(p=>p[3]<0).length,266);
+   if(asset==='shared-south-avenues'){
+    for(const [name,count] of [['tulip',266],['redTip',55],['evergreen',8]])
+     assert.equal(plants.filter(p=>p[6]===name).length,count);
+    for(const [x,y,z] of plants.filter(p=>p[6]==='tulip')){
+     assert(Math.abs(y-(.53-.13*(z+58.15)))<.001);
+     assert(Math.abs(x+40)<5.3);
+    }
+   }
    group.traverse(o=>{
     const ids=o.geometry?.attributes._plant;
     if(!ids)return;

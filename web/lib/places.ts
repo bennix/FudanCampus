@@ -47,6 +47,7 @@ const names: Record<string, string> = {
   "北区食堂入口": "North Dining Hall · entrance",
   "北区体育馆": "North Campus Gymnasium",
   "仓库": "Warehouse",
+  "正门郁金香花坛": "Main Gate Tulip Bed",
   "毛主席像": "Chairman Mao Statue",
   "光华楼": "Guanghua Towers",
   "光华楼塔顶": "Guanghua · rooftop",

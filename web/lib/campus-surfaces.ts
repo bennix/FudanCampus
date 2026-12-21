@@ -184,6 +184,12 @@ const finishes = {
   diffuseColor.rgb=mix(diffuseColor.rgb,reflection,.12+.43*pow(1.-abs(ray.y),2.));
   diffuseColor.rgb+=.018*ripple;
  `,
+ soil:`
+  vec2 soilUV=p.xz;
+  float crumbs=broadGrain(soilUV*61.);
+  float humus=broadGrain(soilUV*7.);
+  diffuseColor.rgb*=.27+.48*humus+.52*crumbs+.19*fine;
+ `,
  gardenPond:`
   float depth=broadGrain(p.xz*.65);
   float ripple=broadGrain(p.xz*vec2(4.,19.)+depth);
@@ -238,6 +244,7 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
  if(!extension&&!simple&&!science&&asset!=='buildings-65')return false;
  const name=m.name;
  const kind=name==='yan_rail'?'weatheredWood':name==='yan_deck'?'planks'
+  :name==='planting soil'?'soil'
   :name==='yan_pads'?'lotus'
   :name==='yan_taihu'||name==='yan_shore'?'limestone'
   :name==='still water'&&asset==='shared-01'?'gardenPond'

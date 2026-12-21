@@ -40,14 +40,14 @@ export function unpackVertices(bytes){
 export async function loadVertices(base,signal){
  if(typeof DecompressionStream==='function'){
   try{
-   const compressed=await fetch(base+'walk-collision-delta.bin?v=measured-landmarks',{signal,priority:'high'});
+   const compressed=await fetch(base+'walk-collision-delta.bin?v=tulip-bed',{signal,priority:'high'});
    if(compressed.ok&&compressed.body){
     const stream=compressed.body.pipeThrough(new DecompressionStream('gzip'));
     return unpackVertices(new Uint8Array(await new Response(stream).arrayBuffer()));
    }
   }catch(error){if(signal?.aborted)throw error;}
  }
- const response=await fetch(base+'walk-collision.bin?v=measured-landmarks',{signal});
+ const response=await fetch(base+'walk-collision.bin?v=tulip-bed',{signal});
  if(!response.ok)throw Error('碰撞数据加载失败');
  return new Float32Array(await response.arrayBuffer());
 }

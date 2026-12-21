@@ -33,7 +33,7 @@ export function viewAssets(key:string):string[]{
  if(stem==='cherry'||stem==='heart')return ['shared-guanghua-landscape','guanghua-cherry'];
  if(stem==='claimed')return ['buildings-46','buildings-51','shared-claimed-46-51-landscape'];
  if(key==='riyue'||key==='avenue')return ['shared-south-avenues'];
- if(key==='statue')return ['shared-58','shared-south-avenues'];
+ if(stem==='statue')return ['shared-58','shared-south-avenues'];
  if(key==='overview'||key==='map')return ['shared-00','buildings-27','shared-south-avenues','shared-south-landscape'];
  return [];
 }

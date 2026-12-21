@@ -10319,7 +10319,7 @@
     },
     {
       "id": "shared-south-avenues",
-      "sourceRevision": "7a28584a700e",
+      "sourceRevision": "51b949d4a371",
       "name": "光华大道与日月路等校园道路",
       "labelPosition": null,
       "position": [
@@ -10349,20 +10349,20 @@
       "tiers": [
         {
           "url": "models/handan/avenues-far.glb",
-          "revision": "a79978dac51a",
-          "bytes": 675032,
+          "revision": "bcc518ec0cf9",
+          "bytes": 679112,
           "triangles": 51694
         },
         {
           "url": "models/handan/avenues-medium.glb",
-          "revision": "59cb7e6f5f58",
-          "bytes": 1411036,
+          "revision": "312fa3e1eb3e",
+          "bytes": 1415292,
           "triangles": 114186
         },
         {
           "url": "models/handan/avenues-near.glb",
-          "revision": "7a28584a700e",
-          "bytes": 1894524,
+          "revision": "51b949d4a371",
+          "bytes": 1898856,
           "triangles": 153516
         }
       ]

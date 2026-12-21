@@ -1,3 +1,4 @@
+import {tulips,hedgePlant} from './build-forecourt.mjs';
 // Reusable, opaque geometry. Dimensions below are metres for a 10 m tree,
 // or a 2 m shrub. Every leaf begins on a twig and folds along its midrib.
 import fs from 'node:fs';
@@ -72,30 +73,17 @@ function plant(name,shrub,detail,seed){
    indices.push(...(sign>0?[prev,end,ridge]:[prev,ridge,end]));
   }
  }
- if(name==='bed'||name==='bush'){
-  // A ring of cupped petals with folded basal leaves on each flower stem.
-  for(let i=0;i<(name==='bed'?4:13);i++){
+ const kit={vertex,indices,random,stem};
+ if(name.startsWith('tulip'))tulips(kit,!detail,Number(name.at(-1)));
+ else if(name.startsWith('redTip')||name.startsWith('evergreen'))
+  hedgePlant(kit,!detail,name.startsWith('evergreen'));
+ else if(name==='bush'){
+  for(let i=0;i<13;i++){
    const a=i*2.4;
    const from=polar(a,.11*random(),0),bud=polar(a,.22+.53*random(),1.08+.66*random());
    stem([from,bud],[.038,.017],3);
    for(let j=0;j<6;j++)
     leaf(from.clone().lerp(bud,.09+j*.145),a+j*2.4,.44+.13*random(),.67+random()*.68,palette[j%4],.87);
-   if(name!=='bed')continue;
-   for(let j=0;j<6;j++){
-    const angle=j*2.4,outer=j%2,red=new Color([0xc0321a,0xf26124,0xd72917,0xf78327][i]);
-    const start=vertex(bud,up,red,.46);
-    let prev=start;
-    for(const [height,width,r] of [[.11,.11,.14],[.25,.13,.17],[.34,.069,.14]]){
-     const n=polar(angle,1,.2);
-     const centre=bud.clone().add(polar(angle,r+.027*outer,height-.043*outer));
-     const side=polar(angle+Math.PI/2,width,0);
-     const a=vertex(centre.clone().sub(side),n,red,.68+height*1.56);
-     const b=vertex(centre.add(side),n,red,.76+height*1.4);
-     if(prev===start)indices.push(start,a,b);
-     else indices.push(prev,a,b,prev,b,prev+1);
-     prev=a;
-    }
-   }
   }
  }else{
  const origin=v(0,-.11,0),fork=v(.1,shrub?.24:3.05,-.11);
@@ -173,7 +161,11 @@ function plant(name,shrub,detail,seed){
  console.log(name,indices.length/3,'triangles');
 }
 plant('treeFar',false,false,217);
-plant('bed',true,false,145);
+for(const detail of [false,true]){
+ for(let i=0;i<3;i++)plant('tulip'+Number(detail)+i,true,detail,145+i*27);
+ plant('redTip'+Number(detail),true,detail,335);
+ plant('evergreen'+Number(detail),true,detail,742);
+}
 plant('bush',true,false,331);
 for(const detail of [false,true]){
  plant('tree'+Number(detail),false,detail,217);

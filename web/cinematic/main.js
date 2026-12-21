@@ -176,7 +176,7 @@ function travel(dt){
   camera.position.copy(shot.p).sub(shot.t).applyAxisAngle(up,shot.arc*t).multiplyScalar(1-.085*t).add(shot.t);
   camera.position.y+=Math.sin(Math.PI*t)*(index===0?5:.45);camera.lookAt(shot.t);
 }
-const url=new URL('../campus-lod.json?v=measured-landmarks',location.href);
+const url=new URL('../campus-lod.json?v=tulip-bed',location.href);
 const shotAssets=['guanghua','cherry','gate','xiyuan','teaching3','library','overview'].map(viewAssets);
 const sculpture=new TeachingSphere();
 const lod=new CampusLod(model,url.href,mobile,prepare,()=>{sculpture.sync(model);dirty=true;});

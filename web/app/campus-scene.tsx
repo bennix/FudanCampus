@@ -106,6 +106,7 @@ const views:{name:string;p:number[];t:number[];fov?:number;key?:string}[]=[
  {name:'北区体育馆',p:[-392,24,-499],t:[-461,6,-513],fov:45,key:'gym'},
  {name:'仓库',p:[-393.8,19,-236],t:[-364.8,5,-272],fov:40,key:'warehouse'},
  {name:'毛主席像',p:[-35,3,-45],t:[-40,4.1,-66.4],fov:36,key:'statue'},
+ {name:'正门郁金香花坛',p:[-39.32,1.57,-56.58],t:[-40,.995,-59.8],fov:32,key:'statue-flowers'},
  {name:'光华楼',key:'guanghua',p:[131.2,12,-129],t:[131.2,46,-224.8],fov:68},
  {name:'光华楼塔顶',key:'guanghua-roof',p:[167.2,99,-156.8],t:[131.2,84,-224.8],fov:35},
  {name:'旦苑餐厅',key:'danyuan',p:[210.8,2.22,-196.4],t:[217.6,6.28,-261],fov:37},
@@ -247,9 +248,9 @@ export default function CampusScene(){
   if(local!==localLighting){localLighting=local;ambient.intensity=local?2.3:2.0;sun.intensity=local?2:3;renderer.toneMappingExposure=local?.95:1.15;scene.environmentIntensity=local?0:.55;sunOffset.copy(local?localSunOffset:campusSunOffset);sun.position.copy(sun.target.position).add(sunOffset);sun.shadow.camera.far=local?350:1800;sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=local?.12:0;needsRender=true;renderer.shadowMap.needsUpdate=true;}
   if(!walkingOrXR&&!mobile){
    const street=(activeViewKey==='riyue'||activeViewKey==='avenue')&&camera.position.y<18;
-   const close=/^(gate|statue|oldgate|library|library-entry|japan|yanyuan(?:-.+)?)$/.test(activeViewKey)
+   const close=/^(gate|statue|statue-flowers|oldgate|library|library-entry|japan|yanyuan(?:-.+)?)$/.test(activeViewKey)
     &&camera.position.distanceTo(controls.target)<65;
-   const radius=close?32:street?52:local?110:800;
+   const radius=close?(activeViewKey==='statue-flowers'?10:activeViewKey==='statue'?22:32):street?52:local?110:800;
    sun.shadow.normalBias=close||street?.018:local?.12:0;
    sun.shadow.bias=close||street?(local?-.000025:-.000005):-.0003;
    if(close||street){
@@ -404,7 +405,7 @@ export default function CampusScene(){
  renderer.domElement.tabIndex=0;refreshLabels();renderer.domElement.style.touchAction='none';
  window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',clearKeys);window.addEventListener('pointerup',clearKeys);document.addEventListener('visibilitychange',clearKeys);renderer.domElement.addEventListener('pointerdown',lookDown);renderer.domElement.addEventListener('pointermove',lookMove);renderer.domElement.addEventListener('pointerup',lookUp);renderer.domElement.addEventListener('contextmenu',preventContext);
 
- const manifestUrl='/campus-lod.json?v=measured-landmarks';
+ const manifestUrl='/campus-lod.json?v=tulip-bed';
  const prepare=(group:THREE.Group)=>{
   const assetId=String(group.userData.lodAssetId??'');
   const claimed=['buildings-46','buildings-51','shared-claimed-46-51-landscape'].includes(assetId);
@@ -516,6 +517,9 @@ export default function CampusScene(){
     transition.p.set(226,2.1,activeViewKey==='danyuan'?-207:-226);
     transition.t.set(230.4,7.6,-267);
     camera.fov=90;camera.updateProjectionMatrix();
+   }
+   else if(activeViewKey==='statue-flowers'){
+    camera.fov=44;camera.updateProjectionMatrix();
    }
    else if(activeViewKey==='sundial-dial'){
     camera.fov=44;camera.updateProjectionMatrix();

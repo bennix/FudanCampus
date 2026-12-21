@@ -31,8 +31,10 @@ const at=([x,z],y)=>v(x,y,z);
 const mean=ring=>ring.reduce(([x,z],[a,b])=>[x+a/ring.length,z+b/ring.length],[0,0]);
 let tier,doc,scene,buffer,batches;
 let plantings=[],plantID=0;
-function plant(x,y,z,r,h,color){
- return plantings.push([x,y,z,r,h,color].map(n=>Math.round(n*1000)/1000));
+function plant(x,y,z,r,h,color,kind){
+ const row=[x,y,z,r,h,color].map(n=>Math.round(n*1000)/1000);
+ if(kind)row.push(kind);
+ return plantings.push(row);
 }
 
 // Batch by collision role, not by individual window or trim.
@@ -368,25 +370,34 @@ function gateGarden(){
  box('paving',0xe4b347,f,0,.401,1.78,21,.044,.14);
  box('paving',granite,f,0,.46,-.1,11.2,.24,.2);
  const bank=(x,z)=>f(x,.53-.13*z,z);
- face('lawn',0x67813e,bank(-5.5,0),bank(5.5,0),bank(5.5,-3.6),bank(-5.5,-3.6));
+ face('planting soil',0x523e2e,bank(-5.5,0),bank(5.5,0),bank(5.5,-3.6),bank(-5.5,-3.6));
  face('lawn',0x506938,bank(5.5,-3.6),bank(-5.5,-3.6),f(-5.5,.28,-4.3),f(5.5,.28,-4.3));
  for(const s of [-1,1]){
   box('paving',granite,f,s*5.49,.56,-2.11,.22,.55,4.22);
   box('paving',granite,f,s*8.92,.48,-2.19,.22,.3,4.38);
   for(const x of [5.48,8.92])box('paving',granite,f,s*x,.63,-.32,.37,.63,.42);
-  for(let j=0;j<4;j++)tuft(f(s*10.1,1.03,-.75-j*1.15),1.24,1.15,0x395e32,8);
+  for(let j=0;j<4;j++){
+   const p=f(s*10.1,1.03,-.75-j*1.15);
+   plantID=plant(p.x,.24,p.z,1.06,1.32,0x395e32,'evergreen');
+   tuft(p,1.24,1.15,0x395e32,8);
+   plantID=0;
+  }
   // Mature trees frame the sightline from the open gates.
   for(let i=0;i<5;i++)planeTree([-40+s*(8.7+.54*Math.cos(i*3)), -16-7.35*i,14.9+Math.sin(i*4+s)*1.8],i+(s>0?7:0),false);
   for(let i=0;i<4;i++)planeTree([-40+s*10.9,-63-i*7.6,12.4+Math.sin(i*5+s)],i+4,false);
  }
  for(let i=0;i<4;i++)planeTree([-48+i*5.75,-89+Math.sin(i)*1.6,14.5+Math.sin(i*4)*1.6],i+9,false);
  for(let i=0;i<11;i++){
-  const p=f(i-5,1.23,-3.29);
-  for(let j=0;j<5;j++)tuft(p.clone().add(v(.29*Math.cos(j*2.4),.12*Math.sin(j*2),.24*Math.sin(j*2.4))),.54,.54,j%2?0x7a493d:0x583e36,tier?5:3);
+  for(let j=0;j<5;j++){
+   const p=bank(i-5+.29*Math.cos(j*2.4),-3.25+.21*Math.sin(j*2.4));
+   plantID=plant(p.x,p.y-.02,p.z,.472,.55+.046*Math.sin(i*3+j),0x4b682f,'redTip');
+   tuft(p.add(v(0,.29,0)),.52,.43,j%2?0x687337:0x415827,tier?5:3);
+   plantID=0;
+  }
  }
  for(let i=0;i<38;i++)for(let j=0;j<7;j++){
-  const p=bank(-4.98+i*.269+.04*Math.sin(j+i),-.49-j*.32+.05*Math.cos(i));
-  plantID=plant(p.x,p.y-.04,p.z,-.3,.32,0x72973d);
+  const p=bank(-5.13+i*.277+.068*Math.sin(j*7.31+i*3.3),-.27-j*.38+.06*Math.cos(i*4.8+j*2.1));
+  plantID=plant(p.x,p.y,p.z,.28,.44,0x72973d,'tulip');
   tuft(p,.3,.32,(i+j)%2?0x547433:0x476429,2);
   const c=[0xd5362a,0xec5334,0xd86e24,0xad2c25][(i*3+j*5)%4];
   for(let k=0;k<=(tier?2:0);k++){
