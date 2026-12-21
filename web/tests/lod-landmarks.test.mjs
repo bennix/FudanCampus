@@ -126,6 +126,25 @@ test('the Third Teaching Building sphere spins independently and keeps its angle
  }
 });
 
+test('the gate inscription spans the middle bay and is seated against the lintel',async()=>{
+ const asset=assets.find(a=>a.id==='buildings-65');
+ for(const file of asset.tiers)assert(file.triangles<10000 && file.bytes<150000);
+ for await(const scene of models(asset.id)){
+  assert(!scene.getObjectByName('Gate_pale_mortar'));
+  const title=new Box3().setFromObject(scene.getObjectByName('Gate_university_name'),true);
+  const front=(mesh,x,y)=>new Raycaster(new Vector3(x,y,5),new Vector3(0,0,-1))
+   .intersectObject(scene.getObjectByName(mesh))[0].point.z;
+  const brick=scene.getObjectByName('Gate_warm_red_brick');
+  const pier=new Raycaster(new Vector3(0,4,0),new Vector3(1,0,0)).intersectObject(brick)[0];
+  const span=(title.max.x-title.min.x)/(2*pier.point.x);
+  assert(span>.70 && span<.79);
+  const surface=front('Gate_white_concrete',0,7);
+  assert(title.min.z<=surface && title.min.z>surface-.003);
+  assert(Math.abs(title.max.z-surface-.055)<.002);
+  assert(Math.abs(front('Gate_warm_red_brick',11.7,4.75)-1.45)<.001);
+ }
+});
+
 test('the entrance has raised motor housings and no second beam at the original height',async()=>{
  const {position}=assets.find(a=>a.id==='buildings-65');
  const {group}=createGateArms();
@@ -150,6 +169,15 @@ test('science library has one pair of handles and intact lettering and approache
   assert(handles.min.x>8&&handles.max.x<8.6);
   const title=new Box3().setFromObject(scene.getObjectByName('Library_gold_signage'));
   assert(title.min.y>5&&title.max.y>8.8);
+  const material=scene.getObjectByName('Library_gold_signage').material;
+  assert(material.metalness>.8 && material.roughness<.4);
+  const brick=scene.getObjectByName('56');
+  for(const y of [5.85,7.56,9.12]){
+   const ray=new Raycaster(new Vector3(-2,y,0),new Vector3(0,0,-1));
+   const wall=ray.intersectObject(brick)[0].point.z;
+   assert(title.min.z<=wall && title.min.z>=wall-.003);
+   assert(Math.abs(title.max.z-wall-.038)<.002);
+  }
   assert(new Box3().setFromObject(scene.getObjectByName('paving')).max.z> -3.5);
  }
 });
@@ -297,5 +325,81 @@ test('Yan Garden keeps its passage, arch and study windows through all three tie
   assert(bounds('rail').max.y>1.5 && bounds('studyGlass').max.y>8.9);
   assert(bounds('taihu').max.y>4 && bounds('petal').max.y>.29);
   assert(bounds('pads').min.z< -31 && bounds('pads').max.z> -23);
+ }
+});
+
+test('all 39 lotus blades meet their petioles to within 2 mm at every distance',async()=>{
+ for await(const scene of models('shared-01')){
+  const stem=scene.getObjectByName('yan_stem'),leaf=scene.getObjectByName('yan_pads');
+  assert(leaf.geometry.attributes.uv);
+  const positions=stem.geometry.attributes.position,groups=[];
+  for(let i=0;i<positions.count;i++){
+   const p=new Vector3().fromBufferAttribute(positions,i).applyMatrix4(stem.matrixWorld);
+   const group=groups.find(g=>g.some(v=>Math.hypot(v.x-p.x,v.z-p.z)<.056));
+   if(group)group.push(p);else groups.push([p]);
+  }
+  assert.equal(groups.length,44); // 39 leaf stalks and five flower stalks
+  let attached=0;
+  for(const points of groups){
+   const high=Math.max(...points.map(p=>p.y)),tip=points.filter(p=>p.y>=high-.002);
+   const hub=tip.reduce((s,v)=>s.add(v),new Vector3()).divideScalar(tip.length);
+   const ray=new Raycaster(new Vector3(hub.x,1,hub.z),new Vector3(0,-1,0));
+   if(ray.intersectObject(leaf).some(h=>Math.abs(h.point.y-hub.y)<.002))attached++;
+  }
+  assert.equal(attached,39);
+ }
+});
+
+test('3D plant meshes have opaque surfaces and all original sprays are addressable',async()=>{
+ const data=await readFile(new URL('../lib/botany.glb',import.meta.url));
+ const {scene}=await loader.parseAsync(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),'');
+ const count=name=>scene.getObjectByName(name).geometry.index.count/3;
+ for(const name of ['bed','bush','treeFar','tree0','tree1','shrub0','shrub1']){
+  const m=scene.getObjectByName(name).material;
+  assert(!m.map&&!m.alphaMap&&!m.transparent&&m.alphaTest===0);
+ }
+ assert(count('tree1')>180000&&count('tree0')<40000&&count('shrub1')>count('shrub0'));
+ for(const asset of ['shared-01','shared-02','shared-south-avenues','shared-south-landscape',
+  'shared-landscape-front-xianghui','shared-landscape-front-science','buildings-5','buildings-56']){
+  for await(const group of models(asset)){
+   const plants=group.userData.plantings,seen=new Set();
+   assert(plants.length>0,asset);
+   if(asset==='shared-south-avenues')assert.equal(plants.filter(p=>p[3]<0).length,266);
+   group.traverse(o=>{
+    const ids=o.geometry?.attributes._plant;
+    if(!ids)return;
+    const ix=o.geometry.index;
+    for(let i=0;i<ix.count;i+=3){
+     const id=ids.getX(ix.getX(i));
+     assert.equal(id,ids.getX(ix.getX(i+1)));
+     assert.equal(id,ids.getX(ix.getX(i+2)));
+     if(!id)continue;
+     assert(id<=plants.length);
+     seen.add(id);
+    }
+   });
+   assert.equal(seen.size,plants.length,asset);
+  }
+ }
+});
+
+test('streamed crown IDs resolve to the same trunk across tile boundaries and LOD changes',async()=>{
+ const [trunks]=await Array.fromAsync(models('shared-05'));
+ const plants=trunks.userData.plantings;
+ assert(plants.length>300);
+ for(const tile of assets.filter(a=>a.id.startsWith('campus-tree-'))){
+  let expected;
+  for await(const scene of models(tile.id)){
+   const ids=new Set(scene.userData.crownIDs);
+   if(expected)assert.deepEqual(ids,expected);
+   expected=ids;
+   scene.traverse(o=>{
+    if(!o.isMesh)return;
+    const tags=o.geometry.attributes._plant;
+    assert(tags);
+    for(let j=0;j<tags.count;j++)assert(ids.has(tags.getX(j)));
+   });
+   for(const id of ids)assert(id===0||plants[id-1]?.[4]>0);
+  }
  }
 });

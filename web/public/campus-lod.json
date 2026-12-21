@@ -83,21 +83,21 @@
       "tiers": [
         {
           "url": "models/handan/district-01-far.glb",
-          "revision": "855470ed57ee",
-          "bytes": 944336,
-          "triangles": 65749
+          "revision": "b74c6d4dfa1f",
+          "bytes": 1084084,
+          "triangles": 76668
         },
         {
           "url": "models/handan/district-01-medium.glb",
-          "revision": "1c59c7839201",
-          "bytes": 1974852,
-          "triangles": 142062
+          "revision": "22b8c444cd0f",
+          "bytes": 2083184,
+          "triangles": 149420
         },
         {
           "url": "models/handan/district-01-near.glb",
-          "revision": "f1a9a6dc2d34",
-          "bytes": 4065456,
-          "triangles": 306457
+          "revision": "4dd5f5f75bd4",
+          "bytes": 4118148,
+          "triangles": 306665
         }
       ]
     },
@@ -183,20 +183,20 @@
       "tiers": [
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 47376,
-          "revision": "e4770ed2c28c",
+          "bytes": 72952,
+          "revision": "e4d404717464",
           "triangles": 4354
         },
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 47376,
-          "revision": "e4770ed2c28c",
+          "bytes": 72952,
+          "revision": "e4d404717464",
           "triangles": 4354
         },
         {
           "url": "models/lod/shared-05-trunks.glb",
-          "bytes": 47376,
-          "revision": "e4770ed2c28c",
+          "bytes": 72952,
+          "revision": "e4d404717464",
           "triangles": 4354
         }
       ]
@@ -341,20 +341,20 @@
       "tiers": [
         {
           "url": "models/handan/canteen-near.glb",
-          "revision": "4ceccf7b245c",
-          "bytes": 116396,
+          "revision": "73e5b4abb632",
+          "bytes": 118604,
           "triangles": 6464
         },
         {
           "url": "models/handan/canteen-near.glb",
-          "revision": "4ceccf7b245c",
-          "bytes": 116396,
+          "revision": "73e5b4abb632",
+          "bytes": 118604,
           "triangles": 6464
         },
         {
           "url": "models/handan/canteen-near.glb",
-          "revision": "4ceccf7b245c",
-          "bytes": 116396,
+          "revision": "73e5b4abb632",
+          "bytes": 118604,
           "triangles": 6464
         }
       ]
@@ -773,20 +773,20 @@
       "tiers": [
         {
           "url": "models/handan/science-library-near.glb",
-          "revision": "c57dded8673e",
-          "bytes": 227604,
+          "revision": "35cc62691b1d",
+          "bytes": 229080,
           "triangles": 14498
         },
         {
           "url": "models/handan/science-library-near.glb",
-          "revision": "c57dded8673e",
-          "bytes": 227604,
+          "revision": "35cc62691b1d",
+          "bytes": 229080,
           "triangles": 14498
         },
         {
           "url": "models/handan/science-library-near.glb",
-          "revision": "c57dded8673e",
-          "bytes": 227604,
+          "revision": "35cc62691b1d",
+          "bytes": 229080,
           "triangles": 14498
         }
       ]
@@ -813,35 +813,35 @@
       "bounds": {
         "min": [
           -59.025001525878906,
-          0,
-          -9.390000247955323
+          -0.00003332885201479119,
+          -9.3899565361168
         ],
         "max": [
           -20.975000381469727,
-          8.369999885559082,
-          -1.599999809265137
+          8.370212279095165,
+          -1.5997919607035875
         ]
       },
       "nearDistance": 100,
       "mediumDistance": 340,
       "tiers": [
         {
-          "url": "models/lod/buildings-65-far.glb",
-          "revision": "6ebda68631da",
-          "bytes": 527072,
-          "triangles": 42748
+          "url": "models/handan/main-gate-near.glb",
+          "revision": "094dd2d0ada6",
+          "bytes": 127072,
+          "triangles": 9188
         },
         {
-          "url": "models/lod/buildings-65-medium.glb",
-          "revision": "46335efa6507",
-          "bytes": 527212,
-          "triangles": 42766
+          "url": "models/handan/main-gate-near.glb",
+          "revision": "094dd2d0ada6",
+          "bytes": 127072,
+          "triangles": 9188
         },
         {
-          "url": "models/buildings/65.glb",
-          "revision": "36581b572da4",
-          "bytes": 2467960,
-          "triangles": 42768
+          "url": "models/handan/main-gate-near.glb",
+          "revision": "094dd2d0ada6",
+          "bytes": 127072,
+          "triangles": 9188
         }
       ]
     },
@@ -4126,20 +4126,20 @@
       "tiers": [
         {
           "url": "models/handan/district-02-far.glb",
-          "revision": "b0e268679ed7",
-          "bytes": 586584,
+          "revision": "011f89088911",
+          "bytes": 589824,
           "triangles": 41764
         },
         {
           "url": "models/handan/district-02-medium.glb",
-          "revision": "731f9f3ecbdd",
-          "bytes": 921188,
+          "revision": "950b30dbeabb",
+          "bytes": 925472,
           "triangles": 77072
         },
         {
           "url": "models/handan/district-02-near.glb",
-          "revision": "c2276af14fbb",
-          "bytes": 1701096,
+          "revision": "beb2aa8b95ba",
+          "bytes": 1705448,
           "triangles": 150362
         }
       ]
@@ -7946,21 +7946,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--5_-4-far.glb",
-          "bytes": 66124,
+          "bytes": 67044,
           "triangles": 2816,
-          "revision": "50bafc8c51a2"
+          "revision": "8be9dee022d0"
         },
         {
           "url": "models/lod/campus-tree--5_-4-middle.glb",
-          "bytes": 140568,
+          "bytes": 141932,
           "triangles": 6336,
-          "revision": "8b95449919be"
+          "revision": "00862e22cb98"
         },
         {
           "url": "models/lod/campus-tree--5_-4-near.glb",
-          "bytes": 244884,
+          "bytes": 246868,
           "triangles": 11264,
-          "revision": "b92bae837a65"
+          "revision": "1f60d6428095"
         }
       ]
     },
@@ -7996,21 +7996,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--4_-4-far.glb",
-          "bytes": 102388,
+          "bytes": 103672,
           "triangles": 4544,
-          "revision": "0917f7e4ccbd"
+          "revision": "5ca33fbcd634"
         },
         {
           "url": "models/lod/campus-tree--4_-4-middle.glb",
-          "bytes": 222468,
+          "bytes": 224468,
           "triangles": 10224,
-          "revision": "5ce5ea3ce958"
+          "revision": "49ef4ead2ab3"
         },
         {
           "url": "models/lod/campus-tree--4_-4-near.glb",
-          "bytes": 390088,
+          "bytes": 393080,
           "triangles": 18176,
-          "revision": "9e90e0f80c20"
+          "revision": "d32f9663d4dc"
         }
       ]
     },
@@ -8046,21 +8046,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--3_-4-far.glb",
-          "bytes": 74296,
+          "bytes": 75260,
           "triangles": 3200,
-          "revision": "2e7e95a9206d"
+          "revision": "3548a203628f"
         },
         {
           "url": "models/lod/campus-tree--3_-4-middle.glb",
-          "bytes": 158888,
+          "bytes": 160356,
           "triangles": 7200,
-          "revision": "9933bc0d2ae8"
+          "revision": "ed5cd84b45fc"
         },
         {
           "url": "models/lod/campus-tree--3_-4-near.glb",
-          "bytes": 277312,
+          "bytes": 279480,
           "triangles": 12800,
-          "revision": "d2779ede91af"
+          "revision": "6f67ee08ed53"
         }
       ]
     },
@@ -8096,21 +8096,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--2_-4-far.glb",
-          "bytes": 67548,
+          "bytes": 68464,
           "triangles": 2880,
-          "revision": "f6e14900f10a"
+          "revision": "0a00e68b6815"
         },
         {
           "url": "models/lod/campus-tree--2_-4-middle.glb",
-          "bytes": 143872,
+          "bytes": 145244,
           "triangles": 6480,
-          "revision": "0d36d460765b"
+          "revision": "c9e457a33704"
         },
         {
           "url": "models/lod/campus-tree--2_-4-near.glb",
-          "bytes": 250456,
+          "bytes": 252460,
           "triangles": 11520,
-          "revision": "a8f3d4e2dcb3"
+          "revision": "56ecf7c765d5"
         }
       ]
     },
@@ -8146,21 +8146,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--1_-4-far.glb",
-          "bytes": 59020,
+          "bytes": 59880,
           "triangles": 2496,
-          "revision": "3c0063111536"
+          "revision": "404ebdb2ddc1"
         },
         {
           "url": "models/lod/campus-tree--1_-4-middle.glb",
-          "bytes": 125108,
+          "bytes": 126360,
           "triangles": 5616,
-          "revision": "9b1a0875a50f"
+          "revision": "ca5f7fc23365"
         },
         {
           "url": "models/lod/campus-tree--1_-4-near.glb",
-          "bytes": 217516,
+          "bytes": 219316,
           "triangles": 9984,
-          "revision": "808be88401ea"
+          "revision": "8cde3771f18d"
         }
       ]
     },
@@ -8196,21 +8196,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-0_-4-far.glb",
-          "bytes": 87972,
+          "bytes": 89068,
           "triangles": 3840,
-          "revision": "013cdc4798f7"
+          "revision": "b5acb19783f0"
         },
         {
           "url": "models/lod/campus-tree-0_-4-middle.glb",
-          "bytes": 189580,
+          "bytes": 191280,
           "triangles": 8640,
-          "revision": "70540ab23964"
+          "revision": "0404c24f536a"
         },
         {
           "url": "models/lod/campus-tree-0_-4-near.glb",
-          "bytes": 331800,
+          "bytes": 334340,
           "triangles": 15360,
-          "revision": "8b02dd19e5b9"
+          "revision": "17c48f092405"
         }
       ]
     },
@@ -8246,21 +8246,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-1_-4-far.glb",
-          "bytes": 67404,
+          "bytes": 68352,
           "triangles": 2880,
-          "revision": "6f6d568fef38"
+          "revision": "a290b15ab4eb"
         },
         {
           "url": "models/lod/campus-tree-1_-4-middle.glb",
-          "bytes": 143628,
+          "bytes": 145032,
           "triangles": 6480,
-          "revision": "d9f6a999cb8c"
+          "revision": "55c549438ea7"
         },
         {
           "url": "models/lod/campus-tree-1_-4-near.glb",
-          "bytes": 250324,
+          "bytes": 252356,
           "triangles": 11520,
-          "revision": "f919dfc0d8a9"
+          "revision": "f873df879259"
         }
       ]
     },
@@ -8296,21 +8296,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-4-far.glb",
-          "bytes": 118772,
+          "bytes": 120172,
           "triangles": 5312,
-          "revision": "ad6bdcd3adb0"
+          "revision": "be66edc5bfa6"
         },
         {
           "url": "models/lod/campus-tree-2_-4-middle.glb",
-          "bytes": 259164,
+          "bytes": 261400,
           "triangles": 11952,
-          "revision": "f3b090af6ad8"
+          "revision": "b14dd5bbebc3"
         },
         {
           "url": "models/lod/campus-tree-2_-4-near.glb",
-          "bytes": 455256,
+          "bytes": 458652,
           "triangles": 21248,
-          "revision": "3fb800a37b68"
+          "revision": "bad688f39f66"
         }
       ]
     },
@@ -8346,21 +8346,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-4-far.glb",
-          "bytes": 137916,
+          "bytes": 139500,
           "triangles": 6208,
-          "revision": "c0741e3048bb"
+          "revision": "2d38c3ae7391"
         },
         {
           "url": "models/lod/campus-tree-3_-4-middle.glb",
-          "bytes": 301960,
+          "bytes": 304516,
           "triangles": 13968,
-          "revision": "f9a990fdb527"
+          "revision": "b122266c6ad5"
         },
         {
           "url": "models/lod/campus-tree-3_-4-near.glb",
-          "bytes": 531240,
+          "bytes": 535156,
           "triangles": 24832,
-          "revision": "7b5b231ca03d"
+          "revision": "c0a36f526fe9"
         }
       ]
     },
@@ -8396,21 +8396,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--5_-3-far.glb",
-          "bytes": 75232,
+          "bytes": 76240,
           "triangles": 3200,
-          "revision": "7f6eb783ac7d"
+          "revision": "21109ad1a30b"
         },
         {
           "url": "models/lod/campus-tree--5_-3-middle.glb",
-          "bytes": 159364,
+          "bytes": 160876,
           "triangles": 7200,
-          "revision": "42f5af0d7114"
+          "revision": "110e6e045bb0"
         },
         {
           "url": "models/lod/campus-tree--5_-3-near.glb",
-          "bytes": 278200,
+          "bytes": 280412,
           "triangles": 12800,
-          "revision": "e490b93a2b87"
+          "revision": "32c4e78f8bd3"
         }
       ]
     },
@@ -8446,21 +8446,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--4_-3-far.glb",
-          "bytes": 73952,
+          "bytes": 74968,
           "triangles": 3200,
-          "revision": "2295ba452e5b"
+          "revision": "6b8bcec9034d"
         },
         {
           "url": "models/lod/campus-tree--4_-3-middle.glb",
-          "bytes": 158492,
+          "bytes": 160012,
           "triangles": 7200,
-          "revision": "b40eeb68f09a"
+          "revision": "7ebdd49c6ff2"
         },
         {
           "url": "models/lod/campus-tree--4_-3-near.glb",
-          "bytes": 276724,
+          "bytes": 278948,
           "triangles": 12800,
-          "revision": "a6140dc5b6c7"
+          "revision": "25064944df89"
         }
       ]
     },
@@ -8496,21 +8496,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--2_-3-far.glb",
-          "bytes": 86056,
+          "bytes": 87212,
           "triangles": 3776,
-          "revision": "ba6f8136589d"
+          "revision": "00e882cb5cc3"
         },
         {
           "url": "models/lod/campus-tree--2_-3-middle.glb",
-          "bytes": 185716,
+          "bytes": 187468,
           "triangles": 8496,
-          "revision": "f9164f7ead0d"
+          "revision": "56d06c0b95ca"
         },
         {
           "url": "models/lod/campus-tree--2_-3-near.glb",
-          "bytes": 325012,
+          "bytes": 327588,
           "triangles": 15104,
-          "revision": "20b150ded26a"
+          "revision": "a6ad538e9b3d"
         }
       ]
     },
@@ -8546,21 +8546,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-3-far.glb",
-          "bytes": 23920,
+          "bytes": 24476,
           "triangles": 768,
-          "revision": "53f69d6e52ca"
+          "revision": "af23103551b6"
         },
         {
           "url": "models/lod/campus-tree-2_-3-middle.glb",
-          "bytes": 46248,
+          "bytes": 46928,
           "triangles": 1728,
-          "revision": "1d9b411a8bd1"
+          "revision": "16fdadfa2238"
         },
         {
           "url": "models/lod/campus-tree-2_-3-near.glb",
-          "bytes": 77144,
+          "bytes": 77992,
           "triangles": 3072,
-          "revision": "48422407773e"
+          "revision": "7a817c231c8b"
         }
       ]
     },
@@ -8596,21 +8596,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-3-far.glb",
-          "bytes": 117440,
+          "bytes": 118872,
           "triangles": 5248,
-          "revision": "6ca224bc9257"
+          "revision": "fd023a6bce47"
         },
         {
           "url": "models/lod/campus-tree-3_-3-middle.glb",
-          "bytes": 256016,
+          "bytes": 258272,
           "triangles": 11808,
-          "revision": "623f47f34ea4"
+          "revision": "b0e8d149985b"
         },
         {
           "url": "models/lod/campus-tree-3_-3-near.glb",
-          "bytes": 449748,
+          "bytes": 453156,
           "triangles": 20992,
-          "revision": "0689d44f00b5"
+          "revision": "39c981313301"
         }
       ]
     },
@@ -8646,21 +8646,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--5_-1-far.glb",
-          "bytes": 139884,
+          "bytes": 141480,
           "triangles": 6272,
-          "revision": "5814d295af1f"
+          "revision": "c4df9b6d24dc"
         },
         {
           "url": "models/lod/campus-tree--5_-1-middle.glb",
-          "bytes": 305608,
+          "bytes": 308184,
           "triangles": 14112,
-          "revision": "d13d11fc1f77"
+          "revision": "8b494a42af5a"
         },
         {
           "url": "models/lod/campus-tree--5_-1-near.glb",
-          "bytes": 537784,
+          "bytes": 541736,
           "triangles": 25088,
-          "revision": "88babeeaff6f"
+          "revision": "670e9dfc7a0f"
         }
       ]
     },
@@ -8696,21 +8696,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--4_-1-far.glb",
-          "bytes": 79700,
+          "bytes": 80740,
           "triangles": 3328,
-          "revision": "acd91a0d7170"
+          "revision": "5846c836b42a"
         },
         {
           "url": "models/lod/campus-tree--4_-1-middle.glb",
-          "bytes": 166752,
+          "bytes": 168316,
           "triangles": 7488,
-          "revision": "5766fcca4ea4"
+          "revision": "c4a67e289ef0"
         },
         {
           "url": "models/lod/campus-tree--4_-1-near.glb",
-          "bytes": 290340,
+          "bytes": 292632,
           "triangles": 13312,
-          "revision": "e9f713802ebe"
+          "revision": "f78f5ec05b5e"
         }
       ]
     },
@@ -8746,21 +8746,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--3_-1-far.glb",
-          "bytes": 70156,
+          "bytes": 71080,
           "triangles": 2880,
-          "revision": "787decbcde79"
+          "revision": "9e7626719f99"
         },
         {
           "url": "models/lod/campus-tree--3_-1-middle.glb",
-          "bytes": 145844,
+          "bytes": 147224,
           "triangles": 6480,
-          "revision": "023eface10ac"
+          "revision": "f8bceb21f85f"
         },
         {
           "url": "models/lod/campus-tree--3_-1-near.glb",
-          "bytes": 252268,
+          "bytes": 254276,
           "triangles": 11520,
-          "revision": "5f349b60a74f"
+          "revision": "1be1497da9fd"
         }
       ]
     },
@@ -8796,21 +8796,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--2_-1-far.glb",
-          "bytes": 49908,
+          "bytes": 50672,
           "triangles": 1920,
-          "revision": "548c189ffbdc"
+          "revision": "7c352402dbef"
         },
         {
           "url": "models/lod/campus-tree--2_-1-middle.glb",
-          "bytes": 103372,
+          "bytes": 104436,
           "triangles": 4320,
-          "revision": "4609d58c7493"
+          "revision": "8e0a505d72de"
         },
         {
           "url": "models/lod/campus-tree--2_-1-near.glb",
-          "bytes": 174948,
+          "bytes": 176440,
           "triangles": 7680,
-          "revision": "a8d62e918a00"
+          "revision": "47d1c3c4d4ec"
         }
       ]
     },
@@ -8846,21 +8846,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--1_-1-far.glb",
-          "bytes": 41780,
+          "bytes": 42504,
           "triangles": 1664,
-          "revision": "dab1add0e146"
+          "revision": "7bc3a8860089"
         },
         {
           "url": "models/lod/campus-tree--1_-1-middle.glb",
-          "bytes": 85664,
+          "bytes": 86644,
           "triangles": 3744,
-          "revision": "0a79f29239c9"
+          "revision": "9cd627fae19d"
         },
         {
           "url": "models/lod/campus-tree--1_-1-near.glb",
-          "bytes": 147364,
+          "bytes": 148716,
           "triangles": 6656,
-          "revision": "fbdacb647f3c"
+          "revision": "9d316395f469"
         }
       ]
     },
@@ -8896,21 +8896,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-0_-1-far.glb",
-          "bytes": 70636,
+          "bytes": 71548,
           "triangles": 2880,
-          "revision": "5185c240bbcc"
+          "revision": "496e01d82cac"
         },
         {
           "url": "models/lod/campus-tree-0_-1-middle.glb",
-          "bytes": 147284,
+          "bytes": 148652,
           "triangles": 6480,
-          "revision": "1eadfe5fa613"
+          "revision": "b51146cc8495"
         },
         {
           "url": "models/lod/campus-tree-0_-1-near.glb",
-          "bytes": 253292,
+          "bytes": 255292,
           "triangles": 11520,
-          "revision": "565e6477a377"
+          "revision": "c67790e9a4a0"
         }
       ]
     },
@@ -8946,21 +8946,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-1_-1-far.glb",
-          "bytes": 54916,
+          "bytes": 55700,
           "triangles": 2240,
-          "revision": "14b3d82bf2a3"
+          "revision": "ea6bc8aa0c33"
         },
         {
           "url": "models/lod/campus-tree-1_-1-middle.glb",
-          "bytes": 113760,
+          "bytes": 114896,
           "triangles": 5040,
-          "revision": "655880f6876c"
+          "revision": "4e3620351d47"
         },
         {
           "url": "models/lod/campus-tree-1_-1-near.glb",
-          "bytes": 197232,
+          "bytes": 198856,
           "triangles": 8960,
-          "revision": "990e2caaf487"
+          "revision": "d06b5a70556c"
         }
       ]
     },
@@ -8996,21 +8996,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-1-far.glb",
-          "bytes": 50760,
+          "bytes": 51528,
           "triangles": 2112,
-          "revision": "7799c06dca75"
+          "revision": "d29d3dfcb930"
         },
         {
           "url": "models/lod/campus-tree-2_-1-middle.glb",
-          "bytes": 106588,
+          "bytes": 107692,
           "triangles": 4752,
-          "revision": "aaaab2171390"
+          "revision": "7ac81b138aeb"
         },
         {
           "url": "models/lod/campus-tree-2_-1-near.glb",
-          "bytes": 184624,
+          "bytes": 186192,
           "triangles": 8448,
-          "revision": "5414052674ed"
+          "revision": "d231aa1b5960"
         }
       ]
     },
@@ -9046,21 +9046,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-0_-3-far.glb",
-          "bytes": 28216,
+          "bytes": 28788,
           "triangles": 960,
-          "revision": "d36f5e32effd"
+          "revision": "779af39f29c7"
         },
         {
           "url": "models/lod/campus-tree-0_-3-middle.glb",
-          "bytes": 55740,
+          "bytes": 56468,
           "triangles": 2160,
-          "revision": "699cfaccd85c"
+          "revision": "c767cd2e7f0e"
         },
         {
           "url": "models/lod/campus-tree-0_-3-near.glb",
-          "bytes": 93760,
+          "bytes": 94692,
           "triangles": 3840,
-          "revision": "8fea2ccfaf74"
+          "revision": "8292e8e5fa39"
         }
       ]
     },
@@ -9096,21 +9096,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-0_-2-far.glb",
-          "bytes": 53156,
+          "bytes": 53976,
           "triangles": 2112,
-          "revision": "33b304ebf85c"
+          "revision": "0cbbda92611a"
         },
         {
           "url": "models/lod/campus-tree-0_-2-middle.glb",
-          "bytes": 108900,
+          "bytes": 110052,
           "triangles": 4752,
-          "revision": "6ca5e89fd82a"
+          "revision": "8a6de9add018"
         },
         {
           "url": "models/lod/campus-tree-0_-2-near.glb",
-          "bytes": 186556,
+          "bytes": 188172,
           "triangles": 8448,
-          "revision": "cefd5644b788"
+          "revision": "3a837bf41c3a"
         }
       ]
     },
@@ -9146,21 +9146,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-2-far.glb",
-          "bytes": 118508,
+          "bytes": 119924,
           "triangles": 5312,
-          "revision": "e2bc802ee974"
+          "revision": "7b4cfb42fa26"
         },
         {
           "url": "models/lod/campus-tree-3_-2-middle.glb",
-          "bytes": 258740,
+          "bytes": 260992,
           "triangles": 11952,
-          "revision": "5de1c69e73ae"
+          "revision": "d95d26065e84"
         },
         {
           "url": "models/lod/campus-tree-3_-2-near.glb",
-          "bytes": 454524,
+          "bytes": 457936,
           "triangles": 21248,
-          "revision": "cef9a0476fae"
+          "revision": "fdc4cfb22c15"
         }
       ]
     },
@@ -9196,21 +9196,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-3_-1-far.glb",
-          "bytes": 87308,
+          "bytes": 88452,
           "triangles": 3840,
-          "revision": "bf5fc8eab294"
+          "revision": "18e1a346caf4"
         },
         {
           "url": "models/lod/campus-tree-3_-1-middle.glb",
-          "bytes": 188556,
+          "bytes": 190308,
           "triangles": 8640,
-          "revision": "aec5eea81ed9"
+          "revision": "ac334438bb0b"
         },
         {
           "url": "models/lod/campus-tree-3_-1-near.glb",
-          "bytes": 330060,
+          "bytes": 332652,
           "triangles": 15360,
-          "revision": "3bf97868e902"
+          "revision": "1d5360261a14"
         }
       ]
     },
@@ -9246,21 +9246,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--1_-2-far.glb",
-          "bytes": 80732,
+          "bytes": 81824,
           "triangles": 3520,
-          "revision": "b162a889b42e"
+          "revision": "90afea7d51d4"
         },
         {
           "url": "models/lod/campus-tree--1_-2-middle.glb",
-          "bytes": 173640,
+          "bytes": 175288,
           "triangles": 7920,
-          "revision": "cae40cc299d9"
+          "revision": "33638fe545b8"
         },
         {
           "url": "models/lod/campus-tree--1_-2-near.glb",
-          "bytes": 303612,
+          "bytes": 306028,
           "triangles": 14080,
-          "revision": "7928d4017504"
+          "revision": "f264e510af5f"
         }
       ]
     },
@@ -9296,21 +9296,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-5_-3-far.glb",
-          "bytes": 114600,
+          "bytes": 116004,
           "triangles": 5120,
-          "revision": "191200ad33bc"
+          "revision": "4ea59b45b6ea"
         },
         {
           "url": "models/lod/campus-tree-5_-3-middle.glb",
-          "bytes": 249712,
+          "bytes": 251920,
           "triangles": 11520,
-          "revision": "83c390a0ddef"
+          "revision": "c46ad3abac28"
         },
         {
           "url": "models/lod/campus-tree-5_-3-near.glb",
-          "bytes": 438492,
+          "bytes": 441820,
           "triangles": 20480,
-          "revision": "8d23dc7a4426"
+          "revision": "ee5db5aad6ce"
         }
       ]
     },
@@ -9346,21 +9346,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-2_-2-far.glb",
-          "bytes": 39940,
+          "bytes": 40668,
           "triangles": 1600,
-          "revision": "2432dea6c7c2"
+          "revision": "c4ff9c79f2f4"
         },
         {
           "url": "models/lod/campus-tree-2_-2-middle.glb",
-          "bytes": 82232,
+          "bytes": 83208,
           "triangles": 3600,
-          "revision": "b0cbe39d2227"
+          "revision": "496eec0c0c5a"
         },
         {
           "url": "models/lod/campus-tree-2_-2-near.glb",
-          "bytes": 141236,
+          "bytes": 142568,
           "triangles": 6400,
-          "revision": "b2fc8ed87a24"
+          "revision": "4390e53352b4"
         }
       ]
     },
@@ -9396,21 +9396,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--2_-2-far.glb",
-          "bytes": 49236,
+          "bytes": 49896,
           "triangles": 1920,
-          "revision": "253ec452ac7f"
+          "revision": "ba1288acc43b"
         },
         {
           "url": "models/lod/campus-tree--2_-2-middle.glb",
-          "bytes": 100684,
+          "bytes": 101644,
           "triangles": 4320,
-          "revision": "899848f3e5ec"
+          "revision": "1c512ab4729f"
         },
         {
           "url": "models/lod/campus-tree--2_-2-near.glb",
-          "bytes": 170756,
+          "bytes": 172140,
           "triangles": 7680,
-          "revision": "25aa9a1c8f9d"
+          "revision": "05bbbd0fe59a"
         }
       ]
     },
@@ -9446,21 +9446,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-4_-3-far.glb",
-          "bytes": 13432,
+          "bytes": 13860,
           "triangles": 320,
-          "revision": "d239d7e8f097"
+          "revision": "83c01813e410"
         },
         {
           "url": "models/lod/campus-tree-4_-3-middle.glb",
-          "bytes": 22868,
+          "bytes": 23352,
           "triangles": 720,
-          "revision": "0cb345c13c50"
+          "revision": "a9623f49ba0d"
         },
         {
           "url": "models/lod/campus-tree-4_-3-near.glb",
-          "bytes": 36024,
+          "bytes": 36580,
           "triangles": 1280,
-          "revision": "2a323c178f71"
+          "revision": "a0be88b52ed4"
         }
       ]
     },
@@ -9496,21 +9496,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-5_-2-far.glb",
-          "bytes": 90548,
+          "bytes": 91732,
           "triangles": 3968,
-          "revision": "bc0919cc2e48"
+          "revision": "cb77d3a1f1f0"
         },
         {
           "url": "models/lod/campus-tree-5_-2-middle.glb",
-          "bytes": 195100,
+          "bytes": 196908,
           "triangles": 8928,
-          "revision": "44caa91d2132"
+          "revision": "9c73b43bc4ba"
         },
         {
           "url": "models/lod/campus-tree-5_-2-near.glb",
-          "bytes": 341536,
+          "bytes": 344212,
           "triangles": 15872,
-          "revision": "159d3910645e"
+          "revision": "3b0561f9c11a"
         }
       ]
     },
@@ -9546,21 +9546,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-5_-1-far.glb",
-          "bytes": 70012,
+          "bytes": 71000,
           "triangles": 3008,
-          "revision": "92009c30230a"
+          "revision": "3eddeb1a8e68"
         },
         {
           "url": "models/lod/campus-tree-5_-1-middle.glb",
-          "bytes": 149608,
+          "bytes": 151076,
           "triangles": 6768,
-          "revision": "232af0b52093"
+          "revision": "98928dc51bc9"
         },
         {
           "url": "models/lod/campus-tree-5_-1-near.glb",
-          "bytes": 260924,
+          "bytes": 263048,
           "triangles": 12032,
-          "revision": "ba28211fcef2"
+          "revision": "f52c7d4bbba7"
         }
       ]
     },
@@ -9596,21 +9596,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--1_-3-far.glb",
-          "bytes": 41324,
+          "bytes": 42056,
           "triangles": 1664,
-          "revision": "71a12f98e5a1"
+          "revision": "713796925675"
         },
         {
           "url": "models/lod/campus-tree--1_-3-middle.glb",
-          "bytes": 85156,
+          "bytes": 86144,
           "triangles": 3744,
-          "revision": "4b0b8c8c880c"
+          "revision": "2a1469bc4860"
         },
         {
           "url": "models/lod/campus-tree--1_-3-near.glb",
-          "bytes": 146500,
+          "bytes": 147856,
           "triangles": 6656,
-          "revision": "002793b54230"
+          "revision": "f706fcb5fae0"
         }
       ]
     },
@@ -9646,21 +9646,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-4_-2-far.glb",
-          "bytes": 71108,
+          "bytes": 72088,
           "triangles": 3072,
-          "revision": "d06f89be79c6"
+          "revision": "a18af697a292"
         },
         {
           "url": "models/lod/campus-tree-4_-2-middle.glb",
-          "bytes": 152248,
+          "bytes": 153716,
           "triangles": 6912,
-          "revision": "c86cefec6d88"
+          "revision": "ee4eaeef02d6"
         },
         {
           "url": "models/lod/campus-tree-4_-2-near.glb",
-          "bytes": 265476,
+          "bytes": 267616,
           "triangles": 12288,
-          "revision": "b2f40c7089ff"
+          "revision": "7499b7eb90d7"
         }
       ]
     },
@@ -9696,21 +9696,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--3_-3-far.glb",
-          "bytes": 48096,
+          "bytes": 48908,
           "triangles": 1984,
-          "revision": "83fc9feb4051"
+          "revision": "f5f5971f0bad"
         },
         {
           "url": "models/lod/campus-tree--3_-3-middle.glb",
-          "bytes": 100412,
+          "bytes": 101540,
           "triangles": 4464,
-          "revision": "cd4704a02ae5"
+          "revision": "d0925c8d21b3"
         },
         {
           "url": "models/lod/campus-tree--3_-3-near.glb",
-          "bytes": 173688,
+          "bytes": 175252,
           "triangles": 7936,
-          "revision": "865c94f8e7dd"
+          "revision": "fff1121d4de0"
         }
       ]
     },
@@ -9746,21 +9746,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--5_-2-far.glb",
-          "bytes": 20916,
+          "bytes": 21420,
           "triangles": 640,
-          "revision": "204c2803b4ff"
+          "revision": "1d6e1bacedaa"
         },
         {
           "url": "models/lod/campus-tree--5_-2-middle.glb",
-          "bytes": 39420,
+          "bytes": 40028,
           "triangles": 1440,
-          "revision": "0559aa2465ea"
+          "revision": "68b47880809e"
         },
         {
           "url": "models/lod/campus-tree--5_-2-near.glb",
-          "bytes": 64944,
+          "bytes": 65688,
           "triangles": 2560,
-          "revision": "c57c6e0934e7"
+          "revision": "6cfe069f1858"
         }
       ]
     },
@@ -9796,21 +9796,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-4_-4-far.glb",
-          "bytes": 35316,
+          "bytes": 35968,
           "triangles": 1280,
-          "revision": "b003f223d93f"
+          "revision": "781ea49a5c8f"
         },
         {
           "url": "models/lod/campus-tree-4_-4-middle.glb",
-          "bytes": 71184,
+          "bytes": 72032,
           "triangles": 2880,
-          "revision": "e4202e4c4a11"
+          "revision": "e74c457d26ae"
         },
         {
           "url": "models/lod/campus-tree-4_-4-near.glb",
-          "bytes": 119620,
+          "bytes": 120752,
           "triangles": 5120,
-          "revision": "2d210e65dcf0"
+          "revision": "8565934e337c"
         }
       ]
     },
@@ -9846,21 +9846,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-5_-4-far.glb",
-          "bytes": 13408,
+          "bytes": 13840,
           "triangles": 320,
-          "revision": "004ea07125de"
+          "revision": "6ec21d987daa"
         },
         {
           "url": "models/lod/campus-tree-5_-4-middle.glb",
-          "bytes": 22836,
+          "bytes": 23324,
           "triangles": 720,
-          "revision": "2f518100b5b2"
+          "revision": "8a1157daa298"
         },
         {
           "url": "models/lod/campus-tree-5_-4-near.glb",
-          "bytes": 36028,
+          "bytes": 36580,
           "triangles": 1280,
-          "revision": "719cc0f3a910"
+          "revision": "f7e7d52c7654"
         }
       ]
     },
@@ -9896,21 +9896,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-4_-1-far.glb",
-          "bytes": 27484,
+          "bytes": 28036,
           "triangles": 960,
-          "revision": "08a23e01cd35"
+          "revision": "f529dfbfa1c3"
         },
         {
           "url": "models/lod/campus-tree-4_-1-middle.glb",
-          "bytes": 53052,
+          "bytes": 53760,
           "triangles": 2160,
-          "revision": "d48f4461dc49"
+          "revision": "50475f3c75e5"
         },
         {
           "url": "models/lod/campus-tree-4_-1-near.glb",
-          "bytes": 88108,
+          "bytes": 89020,
           "triangles": 3840,
-          "revision": "45985b4a6c4f"
+          "revision": "5b3a56b57fee"
         }
       ]
     },
@@ -9946,21 +9946,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree--3_-2-far.glb",
-          "bytes": 20656,
+          "bytes": 21128,
           "triangles": 640,
-          "revision": "1d30382a4a0c"
+          "revision": "9a3f30d88b9c"
         },
         {
           "url": "models/lod/campus-tree--3_-2-middle.glb",
-          "bytes": 38796,
+          "bytes": 39364,
           "triangles": 1440,
-          "revision": "045c1808a38c"
+          "revision": "add9ee1ed32b"
         },
         {
           "url": "models/lod/campus-tree--3_-2-near.glb",
-          "bytes": 63304,
+          "bytes": 64016,
           "triangles": 2560,
-          "revision": "981765082800"
+          "revision": "874e6fc778a1"
         }
       ]
     },
@@ -9996,21 +9996,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-6_-1-far.glb",
-          "bytes": 10432,
+          "bytes": 10844,
           "triangles": 192,
-          "revision": "a0d201749d71"
+          "revision": "d95117e444e4"
         },
         {
           "url": "models/lod/campus-tree-6_-1-middle.glb",
-          "bytes": 16100,
+          "bytes": 16544,
           "triangles": 432,
-          "revision": "faef1d7822e8"
+          "revision": "3baa630a9711"
         },
         {
           "url": "models/lod/campus-tree-6_-1-near.glb",
-          "bytes": 23992,
+          "bytes": 24480,
           "triangles": 768,
-          "revision": "0336ab595edf"
+          "revision": "1b60810ab408"
         }
       ]
     },
@@ -10046,21 +10046,21 @@
       "tiers": [
         {
           "url": "models/lod/campus-tree-1_-2-far.glb",
-          "bytes": 13440,
+          "bytes": 13872,
           "triangles": 320,
-          "revision": "3571a5218d04"
+          "revision": "b61b3c5915bf"
         },
         {
           "url": "models/lod/campus-tree-1_-2-middle.glb",
-          "bytes": 22908,
+          "bytes": 23392,
           "triangles": 720,
-          "revision": "db5c36ebcab8"
+          "revision": "5b62e6538462"
         },
         {
           "url": "models/lod/campus-tree-1_-2-near.glb",
-          "bytes": 36084,
+          "bytes": 36636,
           "triangles": 1280,
-          "revision": "7b5d1c86e1b5"
+          "revision": "3db66869ccea"
         }
       ]
     },
@@ -10319,7 +10319,7 @@
     },
     {
       "id": "shared-south-avenues",
-      "sourceRevision": "eaf97ebad533",
+      "sourceRevision": "7a28584a700e",
       "name": "光华大道与日月路等校园道路",
       "labelPosition": null,
       "position": [
@@ -10349,20 +10349,20 @@
       "tiers": [
         {
           "url": "models/handan/avenues-far.glb",
-          "revision": "4be70a110892",
-          "bytes": 632964,
+          "revision": "a79978dac51a",
+          "bytes": 675032,
           "triangles": 51694
         },
         {
           "url": "models/handan/avenues-medium.glb",
-          "revision": "23ab3f3914c5",
-          "bytes": 1362780,
+          "revision": "59cb7e6f5f58",
+          "bytes": 1411036,
           "triangles": 114186
         },
         {
           "url": "models/handan/avenues-near.glb",
-          "revision": "eaf97ebad533",
-          "bytes": 1841348,
+          "revision": "7a28584a700e",
+          "bytes": 1894524,
           "triangles": 153516
         }
       ]
@@ -10519,7 +10519,7 @@
     },
     {
       "id": "shared-south-landscape",
-      "sourceRevision": "808db3643817",
+      "sourceRevision": "0e2b067bd159",
       "name": "南区道路与绿化",
       "labelPosition": null,
       "position": [
@@ -10549,27 +10549,27 @@
       "tiers": [
         {
           "url": "models/handan/landscape-far.glb",
-          "revision": "aff038d1f0b7",
-          "bytes": 402272,
+          "revision": "502eba6aaa1e",
+          "bytes": 436988,
           "triangles": 34822
         },
         {
           "url": "models/handan/landscape-medium.glb",
-          "revision": "2303bf81dc7d",
-          "bytes": 953872,
+          "revision": "b98bfff97beb",
+          "bytes": 995552,
           "triangles": 80586
         },
         {
           "url": "models/handan/landscape-near.glb",
-          "revision": "808db3643817",
-          "bytes": 1178688,
+          "revision": "0e2b067bd159",
+          "bytes": 1223008,
           "triangles": 101752
         }
       ]
     },
     {
       "id": "shared-landscape-front-xianghui",
-      "sourceRevision": "ea68ad4f58ef",
+      "sourceRevision": "c9450a35586d",
       "name": "相辉堂南立面与花境",
       "labelPosition": null,
       "position": [
@@ -10599,27 +10599,27 @@
       "tiers": [
         {
           "url": "models/handan/xianghui-far.glb",
-          "revision": "6d40363653bc",
-          "bytes": 57100,
+          "revision": "706d9cf1baee",
+          "bytes": 60664,
           "triangles": 1608
         },
         {
           "url": "models/handan/xianghui-medium.glb",
-          "revision": "b6985ee0adab",
-          "bytes": 82856,
+          "revision": "567fff611320",
+          "bytes": 86924,
           "triangles": 3496
         },
         {
           "url": "models/handan/xianghui-near.glb",
-          "revision": "ea68ad4f58ef",
-          "bytes": 85264,
+          "revision": "c9450a35586d",
+          "bytes": 89332,
           "triangles": 3664
         }
       ]
     },
     {
       "id": "shared-landscape-front-science",
-      "sourceRevision": "ef9c5878b4b1",
+      "sourceRevision": "fa4e37c08e10",
       "name": "理科图书馆与化学楼入口",
       "labelPosition": null,
       "position": [
@@ -10649,20 +10649,20 @@
       "tiers": [
         {
           "url": "models/handan/science-far.glb",
-          "revision": "5c9ec5685c24",
-          "bytes": 66896,
+          "revision": "086a885997fd",
+          "bytes": 71940,
           "triangles": 1972
         },
         {
           "url": "models/handan/science-medium.glb",
-          "revision": "bffd2cf0a9ab",
-          "bytes": 89476,
+          "revision": "dfe5fea3b19c",
+          "bytes": 94736,
           "triangles": 3596
         },
         {
           "url": "models/handan/science-near.glb",
-          "revision": "ef9c5878b4b1",
-          "bytes": 104700,
+          "revision": "fa4e37c08e10",
+          "bytes": 110084,
           "triangles": 4572
         }
       ]

@@ -39,6 +39,28 @@ float joint(vec2 p,vec2 width){
 }
 `;
 
+// Both red-brick landmarks use a 250 × 72 mm module with 7 mm joints.
+const masonry=(red:boolean)=>`
+  vec2 uv=abs(n.y)>.7?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x))),p.y);
+  vec2 course=uv/vec2(.25,${red?.072:.088});
+  // Differentiate before staggering brick rows. A half-brick jump at
+  // every other course must not be interpreted as a large pixel footprint.
+  vec2 footprint=max(fwidth(course),vec2(.002));
+  course.x+=mod(floor(course.y),2.)*.5;
+  float clay=step(diffuseColor.g*1.8,diffuseColor.r);
+  vec2 dist=.5-abs(fract(course)-.5);
+  vec2 halfJoint=vec2(.014,${red?.049:.035});
+  vec2 coverage=clamp((halfJoint+.5*footprint-dist)/footprint,0.,1.);
+  coverage=min(coverage,2.*halfJoint/footprint);
+  coverage=mix(coverage,2.*halfJoint,smoothstep(vec2(.4),vec2(.95),footprint));
+  float mortar=1.-(1.-coverage.x)*(1.-coverage.y);
+  float masonry=sampleGrain(floor(course));
+  diffuseColor.rgb*=.9+.12*broadGrain(uv*.81)+.08*fine;
+  diffuseColor.rgb*=1.+clay*(masonry-.5)*${red?.44:.27}*(1.-smoothstep(.15,.5,length(footprint)));
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.44,.35,.27),mortar*${red?.63:.48}*clay);
+  diffuseColor.rgb*=.79+.21*smoothstep(0.,1.,p.y);
+ `;
+
 const finishes = {
  ceramic:`
   vec2 d=p.xz-vec2(69.6,-42.4);
@@ -78,10 +100,46 @@ const finishes = {
   diffuseColor.rgb=mix(diffuseColor.rgb,tint,.72);
  `,
  weatheredWood:`
-  bool post=abs(p.x+214.)>3.8 || abs(fract((p.x+214.)/1.29+.5)-.5)<.054;
-  vec2 uv=abs(n.y)>.75?p.xz:post?vec2(p.x+p.z,p.y):p.yx;
-  float grain=broadGrain(uv*vec2(56.,2.)+broadGrain(uv*4.));
-  diffuseColor.rgb*=.65+.52*grain+.22*fine;
+  float segment=(p.x+214.)/1.289;
+  bool post=abs(fract(segment+.5)-.5)<.066;
+  float archY=.89-.022*(p.x+214.)*(p.x+214.);
+  vec2 uv=post?vec2(p.x+p.z,p.y):vec2(p.y-archY+.37*p.z,p.x);
+  float warp=broadGrain(uv*vec2(9.,1.7));
+  float streak=broadGrain(uv*vec2(87.,3.7)+warp*3.);
+  float weather=smoothstep(.39,.86,streak)*(.54+.46*broadGrain(uv*3.));
+  diffuseColor.rgb*=.71+.34*warp+.28*streak+.14*fine;
+  diffuseColor.rgb+=vec3(.036,.034,.031)*(weather+.44*max(0.,n.y));
+  diffuseColor.rgb*=.7+.3*smoothstep(-.06,.15,p.y-archY);
+ `,
+ planks:`
+  vec2 uv=p.xz;
+  float drift=broadGrain(uv*vec2(12.,2.));
+  float fiber=broadGrain(uv*vec2(83.,3.2)+drift*2.4);
+  float knots=broadGrain(uv*vec2(24.,5.));
+  float seam=joint(vec2((p.x+214.)/.31,.5),vec2(.035,0.));
+  diffuseColor.rgb*=(.53+.51*fiber+.35*knots+.18*fine)*(1.-.31*seam);
+  diffuseColor.rgb*=.73+.27*smoothstep(0.,.24,abs(abs(p.z+29.)-.868));
+ `,
+ limestone:`
+  vec2 uv=vec2(p.x+.48*p.z,p.y+.27*p.z);
+  uv+=.13*vec2(broadGrain(p.xy*5.),broadGrain(p.zy*7.));
+  float layer=broadGrain(uv*vec2(3.7,6.3));
+  float pores=broadGrain(uv*vec2(26.,35.)+2.*layer);
+  float moisture=1.-smoothstep(.025,.34,p.y+.08*layer);
+  float moss=smoothstep(.43,.83,layer+.25*pores)*(.23*moisture+.23*max(n.y,0.));
+  diffuseColor.rgb*=(.55+.39*layer+.37*pores+.17*fine)*(1.-.32*moisture);
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.055,.088,.029),moss);
+ `,
+ lotus:`
+  vec2 d=bladeUV-.5;
+  float r=length(d);
+  float theta=atan(d.y,d.x+.000001);
+  float scale=max(.0003,length(fwidth(d)));
+  float vein=abs(sin(theta*9.+r*1.6))*r*.111;
+  float lines=(1.-smoothstep(.0004,.0014+scale,vein))*(1.-smoothstep(.001,.014,scale));
+  float hub=1.-smoothstep(.002,.012+scale,r);
+  diffuseColor.rgb*=.88+.16*broadGrain(d*42.)+.12*fine;
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.34,.48,.12),.33*lines+.56*hub);
  `,
  oak:`
   vec2 uv=vec2((p.x+p.z*.48)*1.3,p.y);
@@ -126,26 +184,15 @@ const finishes = {
   diffuseColor.rgb=mix(diffuseColor.rgb,reflection,.12+.43*pow(1.-abs(ray.y),2.));
   diffuseColor.rgb+=.018*ripple;
  `,
- wall:`
-  vec2 uv=abs(n.y)>.7?p.xz:vec2(dot(p.xz,normalize(vec2(n.z,-n.x))),p.y);
-  vec2 course=uv/vec2(.25,.088);
-  // Differentiate before staggering brick rows. A half-brick jump at
-  // every other course must not be interpreted as a large pixel footprint.
-  vec2 footprint=max(fwidth(course),vec2(.002));
-  course.x+=mod(floor(course.y),2.)*.5;
-  float clay=step(diffuseColor.g*1.8,diffuseColor.r);
-  vec2 dist=.5-abs(fract(course)-.5);
-  vec2 halfJoint=vec2(.014,.035);
-  vec2 coverage=clamp((halfJoint+.5*footprint-dist)/footprint,0.,1.);
-  coverage=min(coverage,2.*halfJoint/footprint);
-  coverage=mix(coverage,2.*halfJoint,smoothstep(vec2(.4),vec2(.95),footprint));
-  float mortar=1.-(1.-coverage.x)*(1.-coverage.y);
-  float masonry=sampleGrain(floor(course));
-  diffuseColor.rgb*=.9+.12*broadGrain(uv*.81)+.08*fine;
-  diffuseColor.rgb*=1.+clay*(masonry-.5)*.27*(1.-smoothstep(.15,.5,length(footprint)));
-  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.44,.35,.27),mortar*.48*clay);
-  diffuseColor.rgb*=.79+.21*smoothstep(0.,1.,p.y);
+ gardenPond:`
+  float depth=broadGrain(p.xz*.65);
+  float ripple=broadGrain(p.xz*vec2(4.,19.)+depth);
+  float shade=1.-smoothstep(.8,1.8,abs(p.z+29.));
+  diffuseColor.rgb=mix(vec3(.019,.062,.045),vec3(.074,.157,.119),depth);
+  diffuseColor.rgb*=(.81+.39*ripple)*(1.-.46*shade);
  `,
+ wall:masonry(false),
+ redBrick:masonry(true),
  bark:`
   vec2 uv=vec2(p.x+p.z,p.y);
   float streak=broadGrain(uv*vec2(15.,2.)+broadGrain(uv*4.));
@@ -188,15 +235,14 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
  const extension=/^shared-(south-|03|landscape-front-)/.test(asset);
  const simple=/^shared-0[0124]$/.test(asset)||/^buildings-[357]$/.test(asset)||asset.startsWith('photo-yeyaozhen-');
  const science=asset==='buildings-55'||asset==='buildings-56';
- if(!extension&&!simple&&!science)return false;
+ if(!extension&&!simple&&!science&&asset!=='buildings-65')return false;
  const name=m.name;
- if(asset==='buildings-56'&&name==='Library gold signage'){
-  // The three raised characters catch the light against the red brick.
-  m.color.setHex(0xffe4a7);
-  return true;
- }
- const kind=name==='yan_rail'||name==='yan_deck'?'weatheredWood'
-  :name==='yan_arch'||name==='yan_taihu'||name==='yan_shore'||name==='yan_trim'?'granite'
+ const kind=name==='yan_rail'?'weatheredWood':name==='yan_deck'?'planks'
+  :name==='yan_pads'?'lotus'
+  :name==='yan_taihu'||name==='yan_shore'?'limestone'
+  :name==='still water'&&asset==='shared-01'?'gardenPond'
+  :name==='Gate warm red brick'||(asset==='buildings-56'&&name==='56')?'redBrick'
+  :name==='yan_arch'||name==='yan_trim'?'granite'
   :name==='yan_studyGlass'?'panes'
   :name==='ceramic'||name==='74'?'ceramic'
   :name==='7'||name==='metal panels'?'panel':name==='shutters'?'roller'
@@ -206,7 +252,8 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
   :/^(?:[NSAH]?\d+[A-Z]?|bridge)$|Warm ivory plaster/.test(name)?'wall'
   :/^tiles$|Charcoal grey roof tiles/.test(name)?'tiles'
   :/^(paving|lawn)$|Walkway stone|asphalt|Dry olive lawn|Courtyard lawn/i.test(name)?'ground':null;
- if(!kind)return false;
+ if(!kind)return asset==='buildings-65'||name==='Library gold signage';
+ if(kind==='gardenPond'){m.roughness=.36;m.metalness=0;}
  if(kind==='panes'||kind==='museumGlass'){m.roughness=.25;m.metalness=.26;}
  m.customProgramCacheKey=()=>`handan-${kind}`;
  m.onBeforeCompile=shader=>{
@@ -222,6 +269,10 @@ export function finishSurface(m:MeshStandardMaterial,asset:string){
     ${finishes[kind]}
    }
   `);
+  if(kind==='lotus'){
+   shader.vertexShader='varying vec2 bladeUV;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nbladeUV=uv;');
+   shader.fragmentShader='varying vec2 bladeUV;\n'+shader.fragmentShader;
+  }
  };
  return true;
 }

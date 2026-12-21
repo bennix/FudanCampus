@@ -7,6 +7,8 @@ import CampusMap,{mapNumber,markVisit,visitedPlaces,type Location} from './Campu
 import {TeachingSphere,bindSphereDrag} from '../lib/teaching-sphere';
 import {prepareLandmarkGeometry} from '../lib/landmark-geometry';
 import {finishSurface,preparePackedMaterial} from '../lib/campus-surfaces';
+import {campusGrove} from '../lib/campus-grove';
+import {yanReflection} from '../lib/yan-reflection';
 import FieldPhotos from './FieldPhotos';
 import {createCampusXR} from './CampusXR';
 import {patchIds,patchPose,pruneLegacyPatch} from './CampusPatch';
@@ -207,6 +209,8 @@ export default function CampusScene(){
  const abort=new AbortController();
  let walker:Walker|undefined,walkWorld:WalkWorld|undefined,walkRequested=false,yaw=0,pitch=0,drag:number|undefined;
  const keys=new Set<string>(),previousPosition=camera.position.clone(),previousTarget=controls.target.clone();
+ const grove=campusGrove(scene,mobile,()=>{needsRender=true;renderer.shadowMap.needsUpdate=true;});
+ const pond=mobile?null:yanReflection(sun,ambient);
  const gate=createGateArms();scene.add(gate.group);
  const sculpture=new TeachingSphere();
  const campusSunOffset=sun.position.clone().sub(sun.target.position),localSunOffset=new THREE.Vector3(-40,100,45),sunOffset=campusSunOffset.clone();
@@ -243,8 +247,18 @@ export default function CampusScene(){
   if(local!==localLighting){localLighting=local;ambient.intensity=local?2.3:2.0;sun.intensity=local?2:3;renderer.toneMappingExposure=local?.95:1.15;scene.environmentIntensity=local?0:.55;sunOffset.copy(local?localSunOffset:campusSunOffset);sun.position.copy(sun.target.position).add(sunOffset);sun.shadow.camera.far=local?350:1800;sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=local?.12:0;needsRender=true;renderer.shadowMap.needsUpdate=true;}
   if(!walkingOrXR&&!mobile){
    const street=(activeViewKey==='riyue'||activeViewKey==='avenue')&&camera.position.y<18;
-   const radius=street?85:local?110:800;
-   if(sun.shadow.camera.right!==radius)shadowArea(radius,street?camera.position.x:local?-167.2:0,street?camera.position.z:local?-101:-280);
+   const close=/^(gate|statue|oldgate|library|library-entry|japan|yanyuan(?:-.+)?)$/.test(activeViewKey)
+    &&camera.position.distanceTo(controls.target)<65;
+   const radius=close?32:street?52:local?110:800;
+   sun.shadow.normalBias=close||street?.018:local?.12:0;
+   sun.shadow.bias=close||street?(local?-.000025:-.000005):-.0003;
+   if(close||street){
+    const {x,z}=street?camera.position:controls.target;
+    if(sun.shadow.camera.right!==radius||Math.hypot(x-sun.target.position.x,z-sun.target.position.z)>4)
+     shadowArea(radius,x,z);
+    return;
+   }
+   if(sun.shadow.camera.right!==radius)shadowArea(radius,local?-167.2:0,local?-101:-280);
   }
  };
  const updateLook=()=>{if(!walker)return;camera.position.copy(walker.eye());if(!mobile&&(sun.shadow.camera.right!==70||Math.hypot(camera.position.x-sun.target.position.x,camera.position.z-sun.target.position.z)>16))shadowArea(70,camera.position.x,camera.position.z);camera.rotation.set(pitch,yaw,0,'YXZ');needsRender=true;};
@@ -390,7 +404,7 @@ export default function CampusScene(){
  renderer.domElement.tabIndex=0;refreshLabels();renderer.domElement.style.touchAction='none';
  window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);window.addEventListener('blur',clearKeys);window.addEventListener('pointerup',clearKeys);document.addEventListener('visibilitychange',clearKeys);renderer.domElement.addEventListener('pointerdown',lookDown);renderer.domElement.addEventListener('pointermove',lookMove);renderer.domElement.addEventListener('pointerup',lookUp);renderer.domElement.addEventListener('contextmenu',preventContext);
 
- const manifestUrl='/campus-lod.json?v=yan-garden';
+ const manifestUrl='/campus-lod.json?v=measured-landmarks';
  const prepare=(group:THREE.Group)=>{
   const assetId=String(group.userData.lodAssetId??'');
   const claimed=['buildings-46','buildings-51','shared-claimed-46-51-landscape'].includes(assetId);
@@ -413,9 +427,12 @@ export default function CampusScene(){
      if(material instanceof THREE.MeshStandardMaterial){
       // Retain high-res baked normal maps on refined 27/29/43 landmarks; apply micro-detail bump to legacy shells.
       if(!claimed&&!refined&&!finishSurface(material,assetId))detailSurface(material);
+      if(['Library gold signage','Gate brass plaques','yan_brass','yan_inscription'].includes(material.name))
+       material.envMap=skyEnvironment.texture;
       material.envMapIntensity=(material.metalness>.35||material.roughness<.35)?1.25:material.roughness>=.7?.35:.65;
      }
     }
+    if(assetId==='shared-01')pond?.attach(o);
     if(['shared-02','shared-03'].includes(assetId)&&['3','5','7'].includes(String(o.userData.building_id??'')))o.visible=false;
     const road=assetId==='shared-00'&&/road|path/i.test(o.name);
     const terrain=assetId==='shared-guanghua-landscape'&&o.userData.feature_id==='GROUND';
@@ -432,7 +449,7 @@ export default function CampusScene(){
  Promise.all([fetch(manifestUrl,{signal:abort.signal}).then(r=>{if(!r.ok)throw Error('模型清单不可用');return r.json() as Promise<LodManifest>;}),fetch('/buildings.json',{signal:abort.signal}).then(r=>{if(!r.ok)throw Error('标签文件不可用');return r.json() as Promise<{buildings:Building[]}>;})]).then(async([manifest,data])=>{
   if(canceled)return;model=new THREE.Group();scene.add(model);
   setLoadProgress(null);
-  lod=new CampusLod(model,new URL(manifestUrl,location.href).href,mobile,prepare,()=>{sculpture.sync(model!);renderer.shadowMap.needsUpdate=true;needsRender=true;},p=>{if(!canceled)setLoadProgress(p);});
+  lod=new CampusLod(model,new URL(manifestUrl,location.href).href,mobile,prepare,()=>{grove.invalidate();sculpture.sync(model!);renderer.shadowMap.needsUpdate=true;needsRender=true;},p=>{if(!canceled)setLoadProgress(p);});
   lod.initialize(manifest);
   if(canceled)return;lodReady=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
   const params=new URLSearchParams(location.search);
@@ -523,7 +540,7 @@ export default function CampusScene(){
    }
    else{camera.fov=Math.min(88,camera.fov*1.65);camera.updateProjectionMatrix();}
   }},
-  trees(v){needsRender=true;showTrees=v;model?.traverse(o=>{if(/Canop|Trunk|Tree bark/i.test(o.name)||o.userData.campusVegetation===true)o.visible=v;});renderer.shadowMap.needsUpdate=true;},
+  trees(v){grove.invalidate();needsRender=true;showTrees=v;model?.traverse(o=>{if(/Canop|Trunk|Tree bark/i.test(o.name)||o.userData.campusVegetation===true)o.visible=v;});renderer.shadowMap.needsUpdate=true;},
   rotate(v){needsRender=true;controls.autoRotate=v;},
   labels(v){mode=v;needsRender=true;},
   vrEnter(forceMode,landmarkId){void enterVR(forceMode,landmarkId);},
@@ -594,6 +611,7 @@ export default function CampusScene(){
   }
   if(sculpture.update(camera,now,spinEnabled.current&&!draggingSphere()&&!mapOpen.current))needsRender=true;
   if(!needsRender&&!simActive)return;needsRender=false;
+  if(model&&grove.update(model,camera,showTrees&&!simActive&&!nativePresenting))renderer.shadowMap.needsUpdate=true;
   const tRender0=performance.now();
   if(vrMode==='stereo'){
    const st=vrSim.renderStereo(el.clientWidth,el.clientHeight);lastDrawCalls=st.calls;lastTriangles=st.triangles;
@@ -674,7 +692,7 @@ export default function CampusScene(){
    button.style.zIndex=String(3000-occupied.length);
   }
  });
- return()=>{stopLanguage();canceled=true;window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',clearKeys);window.removeEventListener('pointerup',clearKeys);document.removeEventListener('visibilitychange',clearKeys);renderer.domElement.removeEventListener('pointerdown',lookDown);renderer.domElement.removeEventListener('pointermove',lookMove);renderer.domElement.removeEventListener('pointerup',lookUp);renderer.domElement.removeEventListener('contextmenu',preventContext);abort.abort();api.current=null;observer.disconnect();renderer.setAnimationLoop(null);vrSim.dispose();controls.dispose();xr.dispose();delete qa.__claimedReview;delete qa.__campusMetrics;lod?.dispose();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});sky.dispose();metalEnvironment.dispose();skyEnvironment.dispose();renderer.dispose();el.removeChild(renderer.domElement);el.removeChild(layer);};
+ return()=>{stopLanguage();canceled=true;window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('blur',clearKeys);window.removeEventListener('pointerup',clearKeys);document.removeEventListener('visibilitychange',clearKeys);renderer.domElement.removeEventListener('pointerdown',lookDown);renderer.domElement.removeEventListener('pointermove',lookMove);renderer.domElement.removeEventListener('pointerup',lookUp);renderer.domElement.removeEventListener('contextmenu',preventContext);abort.abort();api.current=null;observer.disconnect();renderer.setAnimationLoop(null);vrSim.dispose();controls.dispose();xr.dispose();delete qa.__claimedReview;delete qa.__campusMetrics;lod?.dispose();scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});sky.dispose();grove.dispose();pond?.dispose();metalEnvironment.dispose();skyEnvironment.dispose();renderer.dispose();el.removeChild(renderer.domElement);el.removeChild(layer);};
  },[quality]);
  const vrActive=xrState.mode!=='off';
  useEffect(()=>{

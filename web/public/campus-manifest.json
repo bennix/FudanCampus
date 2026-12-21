@@ -157,8 +157,8 @@
       "id": "south-avenues",
       "name": "光华大道与日月路等校园道路",
       "url": "models/handan/avenues-near.glb",
-      "revision": "eaf97ebad533",
-      "bytes": 1841348
+      "revision": "7a28584a700e",
+      "bytes": 1894524
     },
     {
       "id": "south-academic",
@@ -185,22 +185,22 @@
       "id": "south-landscape",
       "name": "南区道路与绿化",
       "url": "models/handan/landscape-near.glb",
-      "revision": "808db3643817",
-      "bytes": 1178688
+      "revision": "0e2b067bd159",
+      "bytes": 1223008
     },
     {
       "id": "landscape-front-xianghui",
       "name": "相辉堂南立面与花境",
       "url": "models/handan/xianghui-near.glb",
-      "revision": "ea68ad4f58ef",
-      "bytes": 85264
+      "revision": "c9450a35586d",
+      "bytes": 89332
     },
     {
       "id": "landscape-front-science",
       "name": "理科图书馆与化学楼入口",
       "url": "models/handan/science-near.glb",
-      "revision": "ef9c5878b4b1",
-      "bytes": 104700
+      "revision": "fa4e37c08e10",
+      "bytes": 110084
     }
   ],
   "buildings": [

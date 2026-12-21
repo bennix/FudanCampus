@@ -7,7 +7,7 @@ export function libraryFront(doc,{box,face,frame,tuft},entry,origin){
  const local=frame([0,0]),f=(x,y,z)=>local(x,y+lift,z);
  const brick=0x904936,cream=0xd9d6c5,bronze=0x6a4b30,steel=0x383e3c;
  const colors={'Library ivory panels':cream,'Library dark steel':steel,'Library green grey glazing':0x48605d,
-  'Library entry steps':0xa29d93,'Library gold signage':0xb78a49,'Library muted red brick':brick};
+  'Library entry steps':0xa29d93,'Library gold signage':0xeac27c,'Library muted red brick':brick};
  for(const n of doc.getRoot().listNodes()){
   const matrix=new Matrix4().fromArray(n.getWorldMatrix());
   for(const p of n.getMesh()?.listPrimitives()??[]){
@@ -24,7 +24,7 @@ export function libraryFront(doc,{box,face,frame,tuft},entry,origin){
    for(const point of points)if(point.y>.01)point.y+=lift;
    if(mat==='Library gold signage')for(const point of points){
     point.x+=3.06;
-    point.z+=.094;
+    point.z-=.042; // 40 mm relief, back seated 2 mm into the brick
    }
    for(let i=0;i<ix.getCount();i+=3){
     const tri=[0,1,2].map(j=>points[ix.getScalar(i+j)]);

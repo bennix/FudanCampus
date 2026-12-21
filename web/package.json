@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
+    "build:landmarks": "node build-botany.mjs && node build-campus-tree-lods.mjs && node build-fudan-world.mjs --landmarks-only && node build-walk-collision.mjs",
     "build:pages": "vite build --config vite.pages.config.ts",
     "prebuild:pages": "node validate-models.mjs && python3 ../scripts/validate_lods.py && node validate-walk.mjs",
     "integrate:hanbing": "node integrate-hanbing.mjs",

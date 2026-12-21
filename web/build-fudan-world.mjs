@@ -1,3 +1,4 @@
+import {mainGate} from './build-main-gate.mjs';
 import {addGarden,gardenMaterial} from './build-yan-garden.mjs';
 import {fifthStairs} from './lib/fifth-stairs.mjs';
 import {fifthFlights} from './build-fifth-stairs.mjs';
@@ -29,6 +30,10 @@ const v=(x,y,z)=>new Vector3(x,y,z);
 const at=([x,z],y)=>v(x,y,z);
 const mean=ring=>ring.reduce(([x,z],[a,b])=>[x+a/ring.length,z+b/ring.length],[0,0]);
 let tier,doc,scene,buffer,batches;
+let plantings=[],plantID=0;
+function plant(x,y,z,r,h,color){
+ return plantings.push([x,y,z,r,h,color].map(n=>Math.round(n*1000)/1000));
+}
 
 // Batch by collision role, not by individual window or trim.
 function face(group,color,...pts){
@@ -38,6 +43,7 @@ function face(group,color,...pts){
  if(!n.lengthSq())return;
  if(!colorCache.has(color))colorCache.set(color,new Color(color).toArray().map(x=>Math.round(x*255)));
  for(const p of pts){
+  if(['Canopy','Trunk','Tree bark','flower'].includes(group))(b.plants??=[]).push(plantID);
   b.position.push(p.x,p.y,p.z);b.normal.push(n.x,n.y,n.z);b.color.push(...colorCache.get(color));
  }
  b.indices.push(i,i+1,i+2);
@@ -285,16 +291,20 @@ for(let i=0;i<46;i++){
 }
 const leafTexture=await sharp(Buffer.from('<svg width="256" height="256" xmlns="http://www.w3.org/2000/svg">'+leaves+'</svg>')).png({palette:true}).toBuffer();
 function tuft(p,r,h,color,count){
+ const parent=plantID;
+ if(!parent)plantID=plant(p.x,p.y-h*.87,p.z,r,h,color);
  for(let j=0;j<count;j++){
   const a=j*2.4+p.x,dx=v(Math.cos(a),0,Math.sin(a)).multiplyScalar(r);
   const dy=v(-Math.sin(a)*.47,j%3===0?.38:1,Math.cos(a)*.47).multiplyScalar(h);
   const corners=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,y])=>p.clone().addScaledVector(dx,x).addScaledVector(dy,y));
   face('Canopy',color,...corners);
  }
+ plantID=parent;
 }
 function tree([x,z,h],i){
  const f=frame([x,z]),c=i%8;
  const tint=[0x426b3f,0x709143,0x547c34,0x68854b,0x759537,0x365f38,0x568245,0x896439][c];
+ plantID=plant(x,-.045,z,0,h,tint);
  box('Trunk',0x69533b,f,0,h*.25-.06,0,h*.048,h*.53,h*.048);
  const slim=c===6;
  for(let j=0;j<(tier===2?10:tier?7:5);j++){
@@ -303,6 +313,7 @@ function tree([x,z,h],i){
   if(tier&&j<5)beam('Tree bark',0x5f4937,f(0,h*.33),p,h*.029);
   tuft(p,h*(slim?.17:.268),h*.237,tint,tier===2?4:3);
  }
+ plantID=0;
 }
 // Plane trees have a high fork and a spreading crown over both lanes.
 function planeTree([x,z,h],i,avenue=true){
@@ -318,6 +329,7 @@ function planeTree([x,z,h],i,avenue=true){
   for(let j=0;j<sides;j++)face('Trunk',color,point(a,r,j),point(a,r,j+1),point(b,s,j+1),point(b,s,j));
  };
  if(avenue)box('paving',0x564937,f,0,.402,0,1.24,.02,1.24);
+ plantID=plant(x,avenue?.31:0,z,0,h,0x577e38);
  const fork=f(.14*Math.sin(i),h*.31,.12*Math.cos(i));
  wood(f(0,.33),f(0,1.61),.34,.245,avenue?0xd9d4c1:bark);
  wood(f(0,1.608),fork,.25,.228);
@@ -334,6 +346,7 @@ function planeTree([x,z,h],i,avenue=true){
   tuft(tip,h*.254,h*.216,tint,tier?6:4);
   if(tier)tuft(tip.clone().add(v(0,1.12,0)),h*.205,h*.178,0x72963e,4);
  }
+ plantID=0;
 }
 function hedge(x,z,length,h=.72,flowers=false){
  for(let j=0;j<length/.42;j++){
@@ -373,12 +386,14 @@ function gateGarden(){
  }
  for(let i=0;i<38;i++)for(let j=0;j<7;j++){
   const p=bank(-4.98+i*.269+.04*Math.sin(j+i),-.49-j*.32+.05*Math.cos(i));
+  plantID=plant(p.x,p.y-.04,p.z,-.3,.32,0x72973d);
   tuft(p,.3,.32,(i+j)%2?0x547433:0x476429,2);
   const c=[0xd5362a,0xec5334,0xd86e24,0xad2c25][(i*3+j*5)%4];
   for(let k=0;k<=(tier?2:0);k++){
    const q=p.clone().add(v(.105*Math.cos(k*2.4+i),.22+.04*Math.sin(i+k),.09*Math.sin(k*2.4+i)));
    face('flower',c,q.clone().add(v(-.09,0,.01)),q.clone().add(v(0,.086,-.07)),q.clone().add(v(.09,0,.01)),q.clone().add(v(0,-.068,.064)));
   }
+  plantID=0;
  }
 }
 function lamp(x,z){
@@ -593,6 +608,8 @@ function district({id,ring,floors,hip}){
  return pitched?hipRoof(ring,height):height;
 }
 async function writeTier(key){
+ if(plantings.length)scene.setExtras({plantings});
+ plantings=[];
  if(key==='district-01')addGarden(tier,face,batches);
  for(const [group,b] of batches){
   const node=doc.createNode(group);
@@ -606,6 +623,10 @@ async function writeTier(key){
     .setAttribute('NORMAL',acc('VEC3',new Float32Array(b.normal)))
     .setAttribute('COLOR_0',acc('VEC3',new Uint8Array(b.color)).setNormalized(true))
     .setIndices(acc('SCALAR',new Uint32Array(b.indices)));
+  if(group==='Library gold signage'||group==='Gate brass plaques')material.setMetallicFactor(.84).setRoughnessFactor(.31);
+  if(group==='Gate university name')material.setRoughnessFactor(.44);
+  if(b.plants)p.setAttribute('_PLANT',acc('SCALAR',new Uint16Array(b.plants)));
+  if(b.uv)p.setAttribute('TEXCOORD_0',acc('VEC2',new Float32Array(b.uv)));
   if(group.startsWith('yan_'))gardenMaterial(group,material);
   if(group==='still water')material.setRoughnessFactor(.23).setMetallicFactor(.22);
   if(group==='lantern')material.setEmissiveFactor([.92,.76,.46]);
@@ -685,8 +706,24 @@ function region(b){
  const [x,z]=mean(b.ring);
  return x>280?'shared-04':x< -130&&z> -184?'shared-01':'shared-02';
 }
+// Only delivery meshes change. Keep photo sources and their coordinate frames.
+async function buildLandmarks(){
+ for(const [id,key] of [['56','science-library'],['65','main-gate']]){
+  const model=manifest.buildings.find(b=>b.id===id),asset=lod.assets.find(a=>a.id==='buildings-'+id);
+  const original=await io.read(new URL(model.url,pub).pathname);
+  tier=2;doc=new Document();scene=doc.createScene(asset.name);buffer=doc.createBuffer();batches=new Map();
+  if(id==='56')libraryFront(original,{box,face,frame,tuft},plan.libraryEntry,asset.position);
+  else mainGate(original,{box,face,frame});
+  const entry=await writeTier(key);
+  asset.tiers=Array(3).fill(entry);
+  asset.bounds=getBounds(scene);
+  for(const end of ['min','max'])asset.bounds[end]=asset.bounds[end].map((n,i)=>n+asset.position[i]);
+  console.log(key,entry.triangles,entry.bytes);
+ }
+}
+const landmarksOnly=process.argv.includes('--landmarks-only');
 const gardenOnly=process.argv.includes('--garden-only');
-for(const id of gardenOnly?['shared-01']:['buildings-3','shared-01','shared-02','shared-04']){
+for(const id of landmarksOnly?['shared-01','shared-02']:gardenOnly?['shared-01']:['buildings-3','shared-01','shared-02','shared-04']){
  const asset=lod.assets.find(a=>a.id===id),key=id==='buildings-3'?'gym':'district-'+id.slice(-2);
  const tiers=[];
  const group=plots.filter(b=>b.id!=='74'&&region(b)===id);
@@ -725,19 +762,23 @@ for(const id of gardenOnly?['shared-01']:['buildings-3','shared-01','shared-02',
 }
 if(gardenOnly){
  const original=read('campus-lod.json');
- original.assets.find(a=>a.id==='shared-01').tiers=lod.assets.find(a=>a.id==='shared-01').tiers;
+ for(const id of ['shared-01']){
+  const {tiers,bounds}=lod.assets.find(a=>a.id===id);
+  Object.assign(original.assets.find(a=>a.id===id),{tiers,bounds});
+ }
  fs.writeFileSync(new URL('campus-lod.json',pub),JSON.stringify(original,null,2)+'\n');
  process.exit(0);
 }
 // Supersede all three versions together so a quality change cannot bring
 // back a missing wall or the former second copy of the round building.
-const study=await io.read(new URL(manifest.shared.find(b=>b.id==='photo-yeyaozhen').url,pub).pathname);
+const study=landmarksOnly?null:await io.read(new URL(manifest.shared.find(b=>b.id==='photo-yeyaozhen').url,pub).pathname);
 for(const [assetId,key,build,label,height] of [
  ['buildings-5','canteen',canteen,'5'],
  ['buildings-7','warehouse',warehouse,'7'],
  ['photo-yeyaozhen-structure','district-74',kit=>activityCentre(study,kit),'74',13.68],
  ['photo-yeyaozhen-south','district-75',southWing,'75',17.7],
 ]){
+ if(landmarksOnly&&key!=='canteen'&&key!=='warehouse')continue;
  const asset=lod.assets.find(a=>a.id===assetId||
    (label==='75'&&a.id==='photo-yeyaozhen-surface'));
  if(!asset)throw Error('Missing source asset for '+key);
@@ -754,18 +795,7 @@ for(const [assetId,key,build,label,height] of [
  for(const end of ['min','max'])asset.bounds[end]=asset.bounds[end].map((n,i)=>n+asset.position[i]);
  console.log(key,entry.triangles,entry.bytes);
 }
-// Replace the delivery mesh without changing the accepted photo reference.
-{
- const model=manifest.buildings.find(b=>b.id==='56');
- const original=await io.read(new URL(model.url,pub).pathname);
- tier=2;doc=new Document();scene=doc.createScene('理科图书馆');buffer=doc.createBuffer();batches=new Map();
- const asset=lod.assets.find(a=>a.id==='buildings-56');
- libraryFront(original,{box,face,frame,tuft},plan.libraryEntry,asset.position);
- const entry=await writeTier('science-library');
- asset.tiers=Array(3).fill(entry);
- asset.bounds=getBounds(scene);
- for(const end of ['min','max'])asset.bounds[end]=asset.bounds[end].map((n,i)=>n+asset.position[i]);
-}
+await buildLandmarks();
 const northBuildings=north.buildings.map(b=>{
  const id=b.osm==='302226353'?'1':'N'+b.name.match(/[0-9]+/)[0].padStart(3,'0');
  return {...b,id,dorm:true};
@@ -775,7 +805,9 @@ for(const [id,w,d] of [['2',9.6,10.4],['6N',11.2,14.4]]){
  northBuildings.push({id,name,dorm:false,ring:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[x+u*w/2,z+v*d/2])});
 }
 const names={extraSouth:'南侧住宅与附属建筑',extraAcademic:'南侧教学区附属建筑',north1:'北区西北组团',north2:'北区东组团',north3:'北区西南组团',avenues:'光华大道与日月路等校园道路',academic:'邯郸路南侧教学区',sports:'正大体育馆、南区泳池与一期宿舍',residences:'南区食堂、学活与宿舍',landscape:'南区道路与绿化',xianghui:'相辉堂南立面与花境',science:'理科图书馆与化学楼入口'};
+const planted=['avenues','landscape','science','xianghui'];
 for(const [key,name] of Object.entries(names)){
+ if(landmarksOnly&&!planted.includes(key))continue;
  const tiers=[],id=['xianghui','science'].includes(key)?'landscape-front-'+key:'south-'+key;
  for(tier=0;tier<3;tier++){
   doc=new Document();scene=doc.createScene(name);buffer=doc.createBuffer();batches=new Map();
@@ -821,6 +853,20 @@ for(const [key,name] of Object.entries(names)){
  lod.assets.push({...registration,name,labelPosition:null,position:[0,0,0],rotation:[0,0,0],
   bounds:getBounds(scene),nearDistance:105,mediumDistance:240,tiers});
  console.log(key,tiers.map(t=>[t.triangles,t.bytes]));
+}
+if(landmarksOnly){
+ // Preserve all unrelated registrations, including manually reviewed models.
+ const original=read('campus-lod.json'),sources=read('campus-manifest.json');
+ for(const a of lod.assets){
+  const source=manifest.shared.find(m=>a.id==='shared-'+m.id&&planted.some(key=>a.tiers[2].url==='models/handan/'+key+'-near.glb'));
+  if(!source&&!['shared-01','shared-02','buildings-5','buildings-7','buildings-56','buildings-65'].includes(a.id))continue;
+  if(source)Object.assign(sources.shared.find(m=>m.id===source.id),source);
+  const {tiers,bounds,sourceRevision}=a;
+  Object.assign(original.assets.find(m=>m.id===a.id),{tiers,bounds,sourceRevision});
+ }
+ for(const [key,data] of [['campus-manifest',sources],['campus-lod',original]])
+  fs.writeFileSync(new URL(key+'.json',pub),JSON.stringify(data,null,2)+'\n');
+ process.exit(0);
 }
 for(const [file,data] of Object.entries({'campus-manifest':manifest,'campus-lod':lod,buildings:labels}))
  fs.writeFileSync(new URL(file+'.json',pub),JSON.stringify(data,null,2)+'\n');
